@@ -2,113 +2,93 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/admission",
+      "source": "/admission/",
       "destination": "/apply/",
       "permanent": true
     },
     {
-      "source": "/application",
+      "source": "/application/",
       "destination": "/apply/",
       "permanent": true
     },
     {
-      "source": "/subject",
+      "source": "/subject/",
       "destination": "/programmes/",
       "permanent": true
     },
     {
-      "source": "/courses",
+      "source": "/courses/",
       "destination": "/programmes/",
       "permanent": true
     },
     {
-      "source": "/overview",
+      "source": "/overview/",
       "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/about-iame",
+      "source": "/about-iame/",
       "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/leadership",
+      "source": "/leadership/",
       "destination": "/about/leadership/",
       "permanent": true
     },
     {
-      "source": "/subject/about-iame",
+      "source": "/subject/about-iame/",
       "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/subject/:slug",
-      "destination": "/:slug",
+      "source": "/subject/:slug/",
+      "destination": "/:slug/",
       "permanent": true
     },
     {
-      "source": "/placements/overview",
+      "source": "/placements/overview/",
       "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/pre-placements",
+      "source": "/pre-placements/",
       "destination": "/placements/#training",
       "permanent": true
     },
     {
-      "source": "/training-and-support",
+      "source": "/training-and-support/",
       "destination": "/placements/#training",
       "permanent": true
     },
     {
-      "source": "/gallery",
+      "source": "/gallery/",
       "destination": "/events/",
       "permanent": true
     },
     {
-      "source": "/tm_pg_album/:slug",
+      "source": "/tm_pg_album/:slug/",
       "destination": "/events/",
       "permanent": true
     },
     {
-      "source": "/global-mba",
+      "source": "/global-mba/",
       "destination": "/programmes/global-mba/",
       "permanent": true
     },
     {
-      "source": "/corporate-mba",
+      "source": "/corporate-mba/",
       "destination": "/programmes/corporate-mba/",
       "permanent": true
     },
     {
-      "source": "/bba",
+      "source": "/bba/",
       "destination": "/programmes/bba/",
       "permanent": true
     },
     {
-      "source": "/bcom",
+      "source": "/bcom/",
       "destination": "/programmes/bcom/",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/apply/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/contact-us",
-      "destination": "/apply/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/faculty",
-      "destination": "/about/faculty/",
-      "permanent": true
-    },
-    {
-      "source": "/admissions/",
-      "destination": "/apply/",
       "permanent": true
     },
     {
@@ -117,8 +97,18 @@
       "permanent": true
     },
     {
+      "source": "/contact-us/",
+      "destination": "/apply/#contact",
+      "permanent": true
+    },
+    {
       "source": "/faculty/",
       "destination": "/about/faculty/",
+      "permanent": true
+    },
+    {
+      "source": "/admissions/",
+      "destination": "/apply/",
       "permanent": true
     },
     {

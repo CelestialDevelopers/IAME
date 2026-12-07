@@ -2,7 +2,7 @@
 //   node build.mjs          → builds ./site
 // Then serve ./site with any static host (Vercel, Netlify, Apache, nginx) or locally:
 //   npx serve site   |   python3 -m http.server 8080 -d site
-import { mkdirSync, rmSync, writeFileSync, cpSync, existsSync, readdirSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,8 +74,27 @@ const redirects = [
   ['/admissions/', '/apply/'], ['/contact/', '/apply/#contact'], ['/faculty/', '/about/faculty/'], ['/alumni/', '/student-life/#voices'],
   ['/campus-life/', '/student-life/'], ['/campus-life/guest-lectures/', '/about/guest-lectures/'], ['/campus-life/:slug/', '/student-life/:slug/'],
 ];
-writeFileSync(join(OUT, 'vercel.json'), JSON.stringify({ trailingSlash: true, redirects: redirects.map(([source, destination]) => ({ source, destination, permanent: true })) }, null, 2));
-writeFileSync(join(OUT, '_redirects'), redirects.map(([a, b]) => `${a}  ${b}  301`).join('\n') + '\n/*  /404.html  404\n');
+// Vercel: with trailingSlash, /old is redirected to /old/ before redirect rules run, and rule sources match
+// strictly, so every source (and path destination) needs the trailing slash. Collapse the duplicates that creates.
+const slash = (p) => (p.endsWith('/') || p.includes('#') ? p : p + '/');
+const vercelRedirects = [];
+for (const [from, to] of redirects) {
+  const source = slash(from), destination = slash(to);
+  const prev = vercelRedirects.find((r) => r.source === source);
+  if (prev && prev.destination !== destination) throw new Error(`Conflicting redirects for ${source}`);
+  if (!prev) vercelRedirects.push({ source, destination, permanent: true });
+}
+const vercelRouting = { trailingSlash: true, redirects: vercelRedirects };
+// site/vercel.json serves a Vercel project whose Root Directory is iame-website/site.
+writeFileSync(join(OUT, 'vercel.json'), JSON.stringify(vercelRouting, null, 2) + '\n');
+// Vercel reads vercel.json only from the project root, never from the output folder. If the repository root has
+// one (build + output settings), keep its routing in sync with this list and leave its other settings alone.
+const rootVercel = join(ROOT, '..', 'vercel.json');
+if (existsSync(rootVercel)) {
+  const current = JSON.parse(readFileSync(rootVercel, 'utf8'));
+  writeFileSync(rootVercel, JSON.stringify({ ...current, ...vercelRouting }, null, 2) + '\n');
+}
+writeFileSync(join(OUT, '_redirects'),redirects.map(([a, b]) => `${a}  ${b}  301`).join('\n') + '\n/*  /404.html  404\n');
 
 // ── Print sources for PDFs ──────────────────────────────────────────────────
 rmSync(PRINT, { recursive: true, force: true });

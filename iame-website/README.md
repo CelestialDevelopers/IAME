@@ -15,6 +15,8 @@ npm run serve     # serve the last build at http://localhost:3000
 Deploy the `site/` folder to any static host. `site/vercel.json` (Vercel) and `site/_redirects` (Netlify) contain
 301 redirects from the old site's URLs (`/admission`, `/application`, `/subject/...`, `/gallery`, …) and from this build's
 earlier structure (`/admissions/`, `/contact/`, `/faculty/`, `/campus-life/...`). Redirects only run on the host, not on `npm run serve`.
+On Vercel, the repository-root `vercel.json` builds the site and serves `iame-website/site`; `npm run build` keeps its
+`trailingSlash` and `redirects` in sync with the list in `build.mjs`, so edit redirects there, not in either `vercel.json`.
 
 ---
 
