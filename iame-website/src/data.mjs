@@ -1,0 +1,710 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// IAME website: single source of truth for every fact on the site.
+//
+// HOW TO READ THIS FILE
+//   • Values marked  // VERIFIED  came from iame.edu.in (Dec 2026).
+//   • Values marked  // CONFIRM   are realistic placeholders written for this
+//     trial build. IAME must confirm or replace them before launch
+//     (Brief §12 lists who supplies what).
+//
+// Change a value here and rebuild (`node build.mjs`); every page, widget,
+// PDF and the client-side calculators pick it up.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const site = {
+  name: 'International Academy of Management & Entrepreneurship', // VERIFIED
+  short: 'IAME', // VERIFIED
+  city: 'Bengaluru',
+  established: 2008, // VERIFIED (About page)
+  url: 'https://iame.edu.in',
+  trust: 'Nalanda Educational Trust', // VERIFIED (payee on application page)
+  phone: '+91 96061 30777', // VERIFIED
+  phoneHref: 'tel:+919606130777',
+  whatsapp: '919606130777', // CONFIRM: WhatsApp target not published on current site
+  email: 'admissions@iame.edu.in', // VERIFIED
+  hours: 'Mon–Sat, 9:30 AM – 5:30 PM', // CONFIRM
+  address: {
+    // VERIFIED (Contact page). Brief §3.4: external listings say 152/2. IAME to confirm one number.
+    line1: '151/2, Nisarga Campus',
+    line2: 'Behind The Art of Living, Off Kanakapura Road',
+    line3: 'Pipeline Road, Udayapura Post',
+    city: 'Bengaluru',
+    pin: '560082',
+    state: 'Karnataka',
+  },
+  mapLink: 'https://maps.app.goo.gl/eZbkPuxM6rPNDffu6', // VERIFIED
+  mapEmbed:
+    'https://www.google.com/maps?q=IAME+International+Academy+of+Management+and+Entrepreneurship+Udayapura+Kanakapura+Road+Bengaluru&output=embed',
+  geo: { lat: 12.8291, lng: 77.5088 }, // CONFIRM (approximate, near Art of Living, Udayapura)
+  social: {
+    instagram: 'https://www.instagram.com/iame_b_school/', // VERIFIED
+    facebook: 'https://www.facebook.com/profile.php?id=61576420991797', // VERIFIED
+    youtube: 'https://www.youtube.com/@iamebangalore322', // VERIFIED
+  },
+  approvals: [
+    { short: 'Bangalore University', long: 'Affiliated to Bangalore University' }, // VERIFIED
+    { short: 'AICTE', long: 'Approved by AICTE, Govt. of India' }, // VERIFIED
+    { short: 'NAAC', long: 'NAAC Accredited' }, // VERIFIED (shown for Global MBA and BBA)
+  ],
+  intakeYear: '2027–28', // CONFIRM: today is Dec 2026, so the next intake is 2027–28
+  applicationFee: 1000, // CONFIRM: old /admission page quoted ₹1,000
+  sbiCollect: 'https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=896723', // VERIFIED
+  upi: '9845028048@sbi', // VERIFIED
+  mandatoryDisclosurePdf: 'https://iame.edu.in/assets/images/IAME-Mandatory-Disclosure.pdf', // VERIFIED (link kept)
+  disclosureUpdated: '2026-11-15', // CONFIRM: date the mandatory disclosure PDF was last revised
+  studentStrength: '650+', // CONFIRM: current enrolled students across all programmes
+  committeesPdf: 'https://iame.edu.in/assets/images/redressal-committies.pdf', // VERIFIED (link kept)
+};
+
+export const addressOneLine = `${site.address.line1}, ${site.address.line2}, ${site.address.line3}, ${site.address.city} – ${site.address.pin}, ${site.address.state}`;
+
+// ─── Fees shared across programmes ───────────────────────────────────────────
+export const addOns = {
+  hostel: { label: 'Hostel (twin sharing, 4 meals a day)', perYear: 115000 }, // CONFIRM
+  hostelTriple: { label: 'Hostel (triple sharing, 4 meals a day)', perYear: 95000 }, // CONFIRM
+  transport: { label: 'College transport (all routes)', perYear: 32000 }, // CONFIRM
+  caution: { label: 'Caution deposit (refundable, one-time)', amount: 10000 }, // CONFIRM
+};
+
+// ─── Placements (Brief §3.5 / §12.5) ────────────────────────────────────────
+// Internal note in the brief: the website showed 56 LPA, the brochure says
+// highest CTC 14 LPA. We use 14 LPA everywhere until IAME verifies.
+export const placementYears = [
+  // CONFIRM ALL: sample figures in a realistic range; replace with the placement report.
+  { year: '2024–25', placed: 48, eligible: 55, highest: 14, minimum: 3.2, average: 5.6, median: 4.8, recruiters: 32,
+    bands: [ ['Below 4 LPA', 12], ['4–6 LPA', 18], ['6–8 LPA', 10], ['8–10 LPA', 5], ['10 LPA +', 3] ] },
+  { year: '2023–24', placed: 44, eligible: 52, highest: 12, minimum: 3.0, average: 5.1, median: 4.5, recruiters: 28,
+    bands: [ ['Below 4 LPA', 14], ['4–6 LPA', 16], ['6–8 LPA', 8], ['8–10 LPA', 4], ['10 LPA +', 2] ] },
+  { year: '2022–23', placed: 39, eligible: 47, highest: 10.5, minimum: 2.8, average: 4.7, median: 4.2, recruiters: 24,
+    bands: [ ['Below 4 LPA', 13], ['4–6 LPA', 15], ['6–8 LPA', 7], ['8–10 LPA', 3], ['10 LPA +', 1] ] },
+];
+
+// How each headline figure is calculated (Navigation brief §7: every figure carries a note).
+export const placementMethod = {
+  highest: 'The single highest annual CTC offered to a student of the batch.',
+  minimum: 'The lowest annual CTC accepted by a placed student of the batch.',
+  average: 'Total annual CTC of all accepted offers ÷ number of students placed.',
+  median: 'The middle value when all accepted offers are sorted from lowest to highest.',
+  source: 'IAME Placement Cell. Annual CTC as stated in offer letters. Students who opted out (higher studies, family business) are excluded.',
+};
+
+// VERIFIED names, companies and roles from the current Placements section.
+// Packages shown only where they agree with the brochure's 14 LPA ceiling.
+export const placementStories = [
+  { name: 'Madeeha Jahagirdar', company: 'Intertrust', role: 'Operations Analyst', pkg: '₹14 LPA', img: 'madeeha-jahagirdar.webp' },
+  { name: 'Uganna Prasanna Kiran', company: 'Deloitte', role: 'Consultant', pkg: '₹14 LPA', img: 'uganna-prasanna.webp' },
+  { name: 'Neehar Priyadashi', company: 'TeamLease', role: 'Senior Manager', pkg: '₹12 LPA', img: 'neehar-priyadashi.webp' },
+  { name: 'Deepika Rani A', company: 'HSBC', role: 'Regional Manager', pkg: '₹10 LPA', img: 'deepika-rani.webp' },
+  { name: 'Vishnu Mohan Das', company: 'Al Reem Hospico Co. LLC, Dubai', role: 'Facility Manager', pkg: 'International role', img: 'vishnu-mohan.webp' },
+  { name: 'Pooja Singh', company: 'Broadcom', role: 'Analyst', pkg: 'Package being verified', img: 'pooja-singh.webp' },
+];
+
+// VERIFIED: logos on the current site (listed as placement partners).
+export const recruiters = [
+  ['Deloitte', 'deloitt-t.png', 'Consulting & services'], ['HSBC', 'hsbc-t.png', 'Banking & finance'], ['Infosys', 'infosys.png', 'Technology'],
+  ['IBM', 'ibm.png', 'Technology'], ['Capgemini', 'capgemini.png', 'Technology'], ['HDFC Bank', 'hdfc_bank-1.png', 'Banking & finance'],
+  ['ICICI Bank', 'icicibank.png', 'Banking & finance'], ['JP Morgan Chase', 'jp_morgan_chase_co.png', 'Banking & finance'],
+  ['Deutsche Bank', 'deutsche-1.png', 'Banking & finance'], ['Oracle', 'oracle.png', 'Technology'], ['Google', 'google-1.png', 'Technology'],
+  ['American Express', 'americanexpress.png', 'Banking & finance'], ['HCL Technologies', 'hcl_technologies.png', 'Technology'],
+  ['Hindustan Unilever', 'hindustan_unilever.png', 'Consumer, retail & industry'], ['Reliance Industries', 'reliance_industryltd.png', 'Consumer, retail & industry'],
+  ['Northern Trust', 'northern_trust.png', 'Banking & finance'], ['Thomson Reuters', 'thomson_reuters.png', 'Consulting & services'],
+  ['ICICI Lombard', 'icici_lombard.png', 'Banking & finance'], ['Future Group', 'future_group.png', 'Consumer, retail & industry'],
+  ['Broadcom', 'broadcom-t.png', 'Technology'], ['Intertrust', 'intertrust-t.png', 'Consulting & services'], ['TeamLease', 'teamlease-t.png', 'Consulting & services'],
+];
+
+export const internships = {
+  // CONFIRM
+  stipendMin: 8000, stipendMax: 20000, weeks: 8,
+  partners: ['HDFC Bank', 'ICICI Lombard', 'TeamLease', 'Infosys BPM', 'Future Group', 'SBEE Cables (India) Ltd'],
+};
+
+// ─── Admission journey (Brief §8.1) ─────────────────────────────────────────
+export const journey = {
+  PG: [
+    { t: 'Apply', d: 'Online in about 10 minutes, or on paper at the campus office.', when: 'From 1 Dec 2026', link: '/apply/' },
+    { t: 'Eligibility test', d: 'IAME aptitude test, or a valid PGCET / KMAT / MAT / CMAT / CAT score.', when: 'Round dates below', link: '/apply/#tests' },
+    { t: 'Group discussion', d: 'A 15-minute discussion on a current business topic.', when: 'Same day as test', link: '/apply/#tests' },
+    { t: 'Personal interview', d: 'A friendly conversation with two faculty members.', when: 'Same day as GD', link: '/apply/#tests' },
+    { t: 'Selection letter', d: 'Your offer, with scholarship (if any), by email and WhatsApp.', when: 'Within 7 working days', link: '/application-status/' },
+    { t: 'Registration & fee', d: 'Submit documents and pay the first instalment to confirm your seat.', when: 'Within 15 days of offer', link: '/apply/#documents' },
+  ],
+  UG: [
+    { t: 'Apply', d: 'Online in about 10 minutes, or on paper at the campus office.', when: 'From 1 Dec 2026', link: '/apply/' },
+    { t: 'Aptitude test', d: 'A 45-minute test of English, reasoning and numbers.', when: 'Round dates below', link: '/apply/#tests' },
+    { t: 'Counselling session', d: 'Meet a counsellor with a parent to choose the right programme.', when: 'Same day as test', link: '/apply/#tests' },
+    { t: 'Personal interview', d: 'A short, informal chat with a faculty member.', when: 'Same day', link: '/apply/#tests' },
+    { t: 'Offer letter', d: 'Your offer, with scholarship (if any), by email and WhatsApp.', when: 'Within 7 working days', link: '/application-status/' },
+    { t: 'Registration & fee', d: 'Submit documents and pay the first instalment to confirm your seat.', when: 'Within 15 days of offer', link: '/apply/#documents' },
+  ],
+};
+
+// CONFIRM ALL DATES: realistic 2027–28 admission calendar
+export const keyDates = [
+  { date: '2026-12-01', label: 'Applications open for 2027–28', type: 'Admissions' },
+  { date: '2026-12-13', label: 'Admissions Open House on campus (10 AM – 1 PM)', type: 'Event' },
+  { date: '2027-01-31', label: 'Round 1: last date to apply', type: 'Deadline' },
+  { date: '2027-02-06', label: 'Round 1: aptitude test, GD and interviews', type: 'Test' },
+  { date: '2027-02-07', label: 'Merit Scholarship Test 1: last date to register', type: 'Scholarship' },
+  { date: '2027-02-14', label: 'Merit Scholarship Test 1', type: 'Scholarship' },
+  { date: '2027-02-20', label: 'Round 1 offers and scholarship results', type: 'Result' },
+  { date: '2027-03-31', label: 'Round 2: last date to apply', type: 'Deadline' },
+  { date: '2027-04-10', label: 'Round 2: aptitude test, GD and interviews', type: 'Test' },
+  { date: '2027-04-11', label: 'Merit Scholarship Test 2', type: 'Scholarship' },
+  { date: '2027-04-20', label: 'Round 2 offers and scholarship results', type: 'Result' },
+  { date: '2027-05-31', label: 'Round 3 (subject to seats): last date to apply', type: 'Deadline' },
+  { date: '2027-06-13', label: 'Merit Scholarship Test 3', type: 'Scholarship' },
+  { date: '2027-07-15', label: 'Registration closes', type: 'Deadline' },
+  { date: '2027-08-02', label: 'Classes begin: BBA and B.Com', type: 'Academic' },
+  { date: '2027-08-16', label: 'Classes begin: MBA programmes', type: 'Academic' },
+];
+
+// ─── Programmes (Brief §6) ──────────────────────────────────────────────────
+const mbaEntrance = ['PGCET (Karnataka)', 'KMAT', 'MAT', 'CMAT', 'CAT', 'XAT', 'GMAT'];
+
+const specs = {
+  finance: {
+    name: 'Finance', icon: 'wallet',
+    studies: 'Corporate finance, investment analysis, banking, financial markets, derivatives and risk.',
+    roles: ['Financial Analyst', 'Credit Analyst', 'Investment Banking Associate', 'Relationship Manager'],
+    companies: ['Deloitte', 'HSBC', 'HDFC Bank', 'JP Morgan Chase', 'Northern Trust', 'Deutsche Bank'],
+    suits: 'Students who enjoy numbers, markets and making decisions with data.',
+  },
+  marketing: {
+    name: 'Marketing', icon: 'megaphone',
+    studies: 'Consumer behaviour, brand management, digital marketing, sales and retail.',
+    roles: ['Brand Executive', 'Digital Marketing Manager', 'Sales Manager', 'Market Research Analyst'],
+    companies: ['Hindustan Unilever', 'Reliance Industries', 'Future Group', 'ICICI Lombard', 'American Express'],
+    suits: 'Creative communicators who like people, ideas and persuasion.',
+  },
+  hr: {
+    name: 'Human Resources', icon: 'users',
+    studies: 'Talent acquisition, performance management, labour law, compensation and OD.',
+    roles: ['HR Executive', 'Talent Acquisition Specialist', 'HR Business Partner', 'L&D Coordinator'],
+    companies: ['TeamLease', 'Infosys', 'Capgemini', 'HCL Technologies', 'Wipro'],
+    suits: 'Empathetic listeners who want to build great workplaces.',
+  },
+  analytics: {
+    name: 'Business Analytics', icon: 'trendingUp',
+    studies: 'Excel modelling, SQL, Power BI, statistics, forecasting and data storytelling.',
+    roles: ['Business Analyst', 'Data Analyst', 'MIS Executive', 'Operations Analyst'],
+    companies: ['Intertrust', 'Thomson Reuters', 'IBM', 'Oracle', 'Infosys'],
+    suits: 'Curious problem-solvers who like turning data into decisions.',
+  },
+  operations: {
+    name: 'Operations & Supply Chain', icon: 'layers',
+    studies: 'Supply chain design, logistics, procurement, quality and lean operations.',
+    roles: ['Operations Executive', 'Supply Chain Analyst', 'Procurement Specialist', 'Facility Manager'],
+    companies: ['Reliance Industries', 'Future Group', 'Capgemini', 'Al Reem Hospico (Dubai)'],
+    suits: 'Organised planners who like making systems run smoothly.',
+  },
+  ib: {
+    name: 'International Business', icon: 'globe',
+    studies: 'Global trade, export–import management, cross-cultural management and international finance.',
+    roles: ['Export–Import Executive', 'Global Sourcing Analyst', 'International Sales Manager'],
+    companies: ['Deutsche Bank', 'HSBC', 'Thomson Reuters', 'American Express'],
+    suits: 'Students who want a career that crosses borders.',
+  },
+  aidt: {
+    name: 'AI & Digital Transformation', icon: 'cpu', isNew: true,
+    studies: 'AI for business, Python for managers, generative AI, automation, digital strategy and AI governance.',
+    roles: ['AI Product Analyst', 'Digital Transformation Consultant', 'Business Technology Analyst', 'Automation Lead'],
+    companies: ['Deloitte', 'IBM', 'Oracle', 'Google', 'Capgemini', 'Infosys'],
+    suits: 'Future-focused managers who want to lead technology change, not just use it.',
+  },
+};
+
+const mbaFaq = (p) => [
+  [`Is the ${p.name} degree recognised?`, `Yes. The degree is awarded by Bangalore University and the programme is approved by AICTE, Government of India. It is valid for jobs, government exams and higher studies in India and abroad.`],
+  ['What is the minimum eligibility?', `A bachelor’s degree of at least three years from a recognised university with 50% aggregate (45% for SC/ST/Category-1 candidates of Karnataka), plus a valid entrance score.`],
+  ['Which entrance exams are accepted?', `${mbaEntrance.join(', ')}. If you have not taken one yet, apply anyway: our counsellors will guide you to the next test date and you can take the IAME aptitude test for the selection process.`],
+  ['What is the total fee, and can I pay in instalments?', `The annual fee is ₹${inr(sumFee(p.fees))}, and the full course costs ₹${inr(sumFee(p.fees) * p.years)}. You can pay per semester; see the fee breakdown above for every component.`],
+  ['Are scholarships available?', 'Yes: Academic Excellence, Sports, Single Parent, and Ex-Army / Police family scholarships. Use the Scholarship Finder to see what you may qualify for.'],
+  ['Is there a hostel for boys and girls?', 'Yes, there are separate hostel facilities for boys and girls with meals included. Hostel is optional and is billed separately.'],
+  ['How do I get to campus?', 'The campus is off Kanakapura Road, behind The Art of Living. College buses cover major routes, and the nearest metro is Silk Institute on the Green Line.'],
+  ['What placement support do I get?', 'From the first semester you get a pre-placement programme (communication, presentation, Excel, SAP), mock interviews, internships and campus drives run by our placement cell.'],
+  ['Is an internship compulsory?', `Yes. An ${internships.weeks}-week summer internship after the second semester is part of the curriculum, followed by a final project.`],
+  ['What happens if I withdraw after paying fees?', 'Refunds follow the UGC fee-refund guidelines, depending on when you withdraw. The full schedule is in our Refund & Withdrawal Policy.'],
+];
+
+const ugFaq = (p) => [
+  [`Is the ${p.name} degree recognised?`, `Yes. The degree is awarded by Bangalore University${p.approvals.includes('AICTE') ? ' and the programme is approved by AICTE' : ''}.`],
+  ['What is the minimum eligibility?', 'Pass in Class 12 / II PUC (any stream) from a recognised board with at least 40% aggregate (35% for SC/ST/Category-1 candidates of Karnataka).'],
+  ['Is there an entrance exam?', 'You take a short IAME aptitude test and a counselling interaction. No national entrance exam is needed.'],
+  ['What is the total fee, and can I pay in instalments?', `The annual fee is ₹${inr(sumFee(p.fees))}, and the full course costs ₹${inr(sumFee(p.fees) * p.years)}. You can pay per semester.`],
+  ['Are scholarships available?', 'Yes: Academic Excellence (based on your Class 12 marks), Sports, Single Parent, and Ex-Army / Police family scholarships.'],
+  ['Is there a hostel for boys and girls?', 'Yes, there are separate hostel facilities for boys and girls with meals included. Hostel is optional and is billed separately.'],
+  ['I am from outside Karnataka. Can I apply?', 'Yes. Students from other boards need a Bangalore University eligibility certificate, and our admissions team helps you get it.'],
+  ['What placement or career support is there?', 'Soft-skills training starts in Year 1, with internships in Year 3 and campus placement drives in the final year.'],
+  ['Can I do an MBA after this?', `Yes. The ${p.name} is a strong foundation for an MBA, and IAME graduates get priority counselling for our MBA programmes.`],
+  ['What happens if I withdraw after paying fees?', 'Refunds follow the UGC fee-refund guidelines, depending on when you withdraw. The full schedule is in our Refund & Withdrawal Policy.'],
+];
+
+export function sumFee(fees) { return fees.reduce((s, f) => s + f.amount, 0); }
+export function inr(n) { return Math.round(n).toLocaleString('en-IN'); }
+
+export const programmes = [
+  {
+    slug: 'corporate-mba', name: 'Corporate MBA', level: 'PG', img: 'students-group.webp',
+    card: 'A two-year MBA built around how companies actually run.',
+    tagline: 'A two-year MBA built around how companies actually run: live projects, SAP and industry mentors from semester one.',
+    degree: 'Master of Business Administration (MBA)',
+    affiliation: 'Bangalore University', approvals: ['AICTE', 'Ministry of Education, Govt. of India'], // VERIFIED
+    years: 2, semesters: 4, duration: '2 years · 4 semesters',
+    seats: 60, seatsFilled: 34, // CONFIRM
+    nextIntake: 'August 2027',
+    eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
+    fees: [ // CONFIRM: annual
+      { label: 'Tuition', amount: 185000 },
+      { label: 'University & exam fees', amount: 24000 },
+      { label: 'Uniform & kit', amount: 8000 },
+      { label: 'Library, labs & training', amount: 18000 },
+    ],
+    specialisations: ['finance', 'marketing', 'hr', 'analytics', 'operations'],
+    different: [
+      ['briefcase', 'Industry practitioners as faculty', 'Sessions led by working managers, not just textbooks.'],
+      ['target', 'Live projects every semester', 'Real briefs from partner companies, presented to their teams.'],
+      ['sparkles', 'CREST pedagogy', 'Our five-part method for confident, job-ready managers.'],
+      ['heart', 'Soft skills, EQ & SQ training', 'Communication, emotional and social intelligence, built in.'],
+      ['cpu', 'SAP & Advanced Excel', 'Industry certifications included in the pre-placement programme.'],
+    ],
+    roles: ['Business Analyst', 'Financial Analyst', 'Marketing Manager', 'HR Business Partner', 'Operations Manager', 'Management Consultant'],
+    journey: [
+      { sem: 'Semester 1', subjects: ['Management & Organisational Behaviour', 'Managerial Economics', 'Accounting for Managers', 'Quantitative Methods', 'Marketing Management', 'Business Communication'], project: 'Industry orientation & company study', skill: 'Business communication lab · Excel for managers' },
+      { sem: 'Semester 2', subjects: ['Financial Management', 'Human Resource Management', 'Operations & Supply Chain', 'Research Methodology', 'Business Analytics', 'Corporate Law & Ethics'], project: 'Industrial visit + mini research project', skill: 'SAP fundamentals · Presentation skills' },
+      { sem: 'Summer', subjects: ['8-week summer internship'], project: 'Internship report & viva', skill: 'Workplace readiness', isBreak: true },
+      { sem: 'Semester 3', subjects: ['Strategic Management', 'Specialisation elective I', 'Specialisation elective II', 'Specialisation elective III', 'Entrepreneurship & Innovation'], project: 'Live consulting project', skill: 'Power BI · Mock GDs & interviews' },
+      { sem: 'Semester 4', subjects: ['International Business', 'Specialisation elective IV', 'Specialisation elective V', 'Specialisation elective VI'], project: 'Final dissertation', skill: 'Placement bootcamp' },
+    ],
+  },
+  {
+    slug: 'global-mba', name: 'Global MBA', level: 'PG', img: 'dubai-trip.webp',
+    card: 'An MBA with an international lens and an overseas immersion.',
+    tagline: 'An MBA with an international lens: global business modules, a foreign language and an overseas study immersion.',
+    degree: 'Master of Business Administration (MBA)',
+    affiliation: 'Bangalore University', approvals: ['AICTE', 'Ministry of HRD, Govt. of India', 'NAAC'], // VERIFIED
+    years: 2, semesters: 4, duration: '2 years · 4 semesters',
+    seats: 60, seatsFilled: 41, // CONFIRM
+    nextIntake: 'August 2027',
+    eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
+    fees: [ // CONFIRM
+      { label: 'Tuition', amount: 240000 },
+      { label: 'University & exam fees', amount: 24000 },
+      { label: 'Uniform & kit', amount: 8000 },
+      { label: 'Global immersion & certifications', amount: 40000 },
+      { label: 'Library, labs & training', amount: 18000 },
+    ],
+    specialisations: ['ib', 'finance', 'marketing', 'analytics', 'aidt'],
+    different: [
+      ['plane', 'Overseas immersion', 'Company visits abroad. Our 2023 batch studied in Dubai.'],
+      ['globe', 'Foreign language', 'Business-level basics in a second international language.'],
+      ['briefcase', 'Industry practitioners as faculty', 'Sessions led by people who run global teams.'],
+      ['sparkles', 'CREST pedagogy', 'Our five-part method for confident, job-ready managers.'],
+      ['heart', 'Soft skills, EQ & SQ training', 'Cross-cultural communication, built in.'],
+    ],
+    roles: ['International Business Manager', 'Global Sourcing Analyst', 'Financial Analyst', 'Export–Import Manager', 'Consultant'],
+    journey: [
+      { sem: 'Semester 1', subjects: ['Management & Organisational Behaviour', 'Global Business Environment', 'Accounting for Managers', 'Quantitative Methods', 'International Marketing', 'Business Communication'], project: 'Country market study', skill: 'Foreign language I · Excel for managers' },
+      { sem: 'Semester 2', subjects: ['International Financial Management', 'Human Resource Management', 'Global Supply Chain', 'Research Methodology', 'Business Analytics', 'Cross-cultural Management'], project: 'Industrial visit + export project', skill: 'Foreign language II · SAP fundamentals' },
+      { sem: 'Summer', subjects: ['8-week summer internship (India or abroad)'], project: 'Internship report & viva', skill: 'Workplace readiness', isBreak: true },
+      { sem: 'Semester 3', subjects: ['Global Strategic Management', 'Specialisation elective I', 'Specialisation elective II', 'Specialisation elective III', 'Export–Import Management'], project: 'Overseas immersion (1 week)', skill: 'Power BI · Mock GDs & interviews' },
+      { sem: 'Semester 4', subjects: ['Entrepreneurship & Innovation', 'Specialisation elective IV', 'Specialisation elective V', 'Specialisation elective VI'], project: 'Final dissertation', skill: 'Placement bootcamp' },
+    ],
+  },
+  {
+    slug: 'mba-ai-digital-transformation', name: 'MBA in AI & Digital Transformation', short: 'MBA (AI & DT)', level: 'PG', isNew: true, img: 'computer-lab.webp',
+    card: 'Our newest MBA specialisation, for leading AI-driven change.',
+    tagline: 'Our newest MBA specialisation. Learn to lead AI-driven change: strategy, data, automation and responsible AI.',
+    degree: 'MBA with specialisation in AI & Digital Transformation',
+    affiliation: 'Bangalore University', approvals: ['AICTE'], // CONFIRM approvals for the new specialisation
+    years: 2, semesters: 4, duration: '2 years · 4 semesters',
+    seats: 30, seatsFilled: 12, // CONFIRM
+    nextIntake: 'August 2027',
+    eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
+    fees: [ // CONFIRM
+      { label: 'Tuition', amount: 210000 },
+      { label: 'University & exam fees', amount: 24000 },
+      { label: 'Uniform & kit', amount: 8000 },
+      { label: 'AI lab & cloud credits', amount: 25000 },
+      { label: 'Library, labs & training', amount: 18000 },
+    ],
+    specialisations: ['aidt', 'analytics', 'finance', 'marketing'],
+    different: [
+      ['cpu', 'Hands-on AI lab', 'Build real automations and AI tools, no coding background needed.'],
+      ['target', 'Industry capstone', 'A semester-long transformation project with a partner company.'],
+      ['shield', 'Responsible AI', 'Ethics, governance and India’s data-protection rules.'],
+      ['sparkles', 'CREST pedagogy', 'Our five-part method for confident, job-ready managers.'],
+      ['briefcase', 'Practitioner faculty', 'Taught alongside consultants who deliver AI programmes.'],
+    ],
+    roles: ['AI Product Analyst', 'Digital Transformation Consultant', 'Business Technology Analyst', 'Data-driven Marketing Manager', 'Automation Lead'],
+    journey: [
+      { sem: 'Semester 1', subjects: ['Management & Organisational Behaviour', 'Managerial Economics', 'Accounting for Managers', 'Statistics for Decision-making', 'Marketing Management', 'Introduction to AI for Business'], project: 'AI use-case audit of a local business', skill: 'Excel · No-code automation' },
+      { sem: 'Semester 2', subjects: ['Financial Management', 'Human Resource Management', 'Operations & Supply Chain', 'Python for Managers', 'Data Visualisation & Storytelling', 'Digital Business Models'], project: 'Dashboard project', skill: 'Power BI · Prompting & GenAI tools' },
+      { sem: 'Summer', subjects: ['8-week internship in a digital or analytics role'], project: 'Internship report & viva', skill: 'Workplace readiness', isBreak: true },
+      { sem: 'Semester 3', subjects: ['Digital Transformation Strategy', 'Machine Learning for Managers', 'Generative AI in Business', 'AI Ethics, Governance & Data Privacy', 'Strategic Management'], project: 'Industry capstone begins', skill: 'Cloud fundamentals · Mock interviews' },
+      { sem: 'Semester 4', subjects: ['Change Management', 'AI Product Management', 'Elective (Finance / Marketing analytics)', 'Entrepreneurship & Innovation'], project: 'Capstone presentation to industry panel', skill: 'Placement bootcamp' },
+    ],
+  },
+  {
+    slug: 'bba', name: 'BBA', level: 'UG', img: 'students-lawn.jpg',
+    card: 'A three-year degree that builds business basics and confidence.',
+    tagline: 'A three-year management degree that builds business fundamentals, confidence and a real head start on your career.',
+    degree: 'Bachelor of Business Administration (BBA)',
+    affiliation: 'Bangalore University', approvals: ['AICTE', 'Ministry of HRD, Govt. of India', 'NAAC'], // VERIFIED
+    years: 3, semesters: 6, duration: '3 years · 6 semesters',
+    seats: 60, seatsFilled: 29, // CONFIRM
+    nextIntake: 'August 2027',
+    eligibility: { short: 'Class 12 / PUC, any stream', min: 40, minReserved: 35 },
+    fees: [ // CONFIRM
+      { label: 'Tuition', amount: 110000 },
+      { label: 'University & exam fees', amount: 15000 },
+      { label: 'Uniform & kit', amount: 6000 },
+      { label: 'Library, labs & training', amount: 12000 },
+    ],
+    specialisations: [],
+    ugElectives: ['Finance', 'Marketing', 'Human Resources', 'Business Analytics'],
+    different: [
+      ['heart', 'Soft skills from Year 1', 'Communication, presentation and personality development.'],
+      ['target', 'Industrial visits', 'Regular visits to factories, banks and start-ups.'],
+      ['sparkles', 'CREST pedagogy', 'Our five-part method for confident, job-ready graduates.'],
+      ['users', 'Mentor for every student', 'A faculty mentor who tracks your progress.'],
+      ['award', 'Fests & leadership roles', 'Run UDDAN, Antaragni and Sadhana yourself.'],
+    ],
+    roles: ['Management Trainee', 'Sales & Marketing Executive', 'HR Executive', 'Business Development Associate', 'Operations Executive'],
+    journey: [
+      { sem: 'Semester 1', subjects: ['Management Principles & Practice', 'Financial Accounting', 'Business Organisation & Environment', 'English', 'Second Language (Kannada / Hindi / other)'], project: 'Know-your-city business survey', skill: 'Digital fluency · Communication lab' },
+      { sem: 'Semester 2', subjects: ['Organisational Behaviour', 'Cost Accounting', 'Business Statistics', 'Marketing Management', 'English', 'Environmental Studies'], project: 'Industrial visit', skill: 'Presentation skills' },
+      { sem: 'Semester 3', subjects: ['Human Resource Management', 'Business Law', 'Corporate Accounting', 'Business Research Methods', 'Indian Constitution'], project: 'Mini research project', skill: 'Excel essentials' },
+      { sem: 'Semester 4', subjects: ['Financial Management', 'Production & Operations Management', 'Entrepreneurship Development', 'Business Analytics', 'Elective'], project: 'Start-up idea pitch', skill: 'Personality development' },
+      { sem: 'Semester 5', subjects: ['Income Tax', 'Elective I', 'Elective II', 'International Business'], project: 'Internship (4–6 weeks)', skill: 'Digital marketing certification' },
+      { sem: 'Semester 6', subjects: ['Strategic Management', 'Elective III', 'Elective IV', 'Business Ethics & Governance'], project: 'Final project report', skill: 'Placement readiness' },
+    ],
+  },
+  {
+    slug: 'bcom', name: 'B.Com', level: 'UG', img: 'classroom.jpg',
+    card: 'A full-time commerce degree for careers in finance and accounting.',
+    tagline: 'A three-year, full-time commerce degree for careers in accounting, finance, banking and tax.',
+    degree: 'Bachelor of Commerce (B.Com)', // VERIFIED: "3 years Full-time UG program in Commerce"
+    affiliation: 'Bangalore University', approvals: [],
+    years: 3, semesters: 6, duration: '3 years · 6 semesters',
+    seats: 60, seatsFilled: 31, // CONFIRM
+    nextIntake: 'August 2027',
+    eligibility: { short: 'Class 12 / PUC, any stream', min: 40, minReserved: 35 },
+    fees: [ // CONFIRM
+      { label: 'Tuition', amount: 80000 },
+      { label: 'University & exam fees', amount: 15000 },
+      { label: 'Uniform & kit', amount: 6000 },
+      { label: 'Library, labs & training', amount: 9000 },
+    ],
+    specialisations: [],
+    ugElectives: ['Accounting & Taxation', 'Banking & Finance', 'Business Analytics'],
+    different: [
+      ['wallet', 'Tally & GST practice', 'Hands-on accounting software and GST filing labs.'],
+      ['target', 'Bank & audit-firm visits', 'See how accounting and banking work up close.'],
+      ['sparkles', 'CREST pedagogy', 'Our five-part method for confident, job-ready graduates.'],
+      ['users', 'Mentor for every student', 'A faculty mentor who tracks your progress.'],
+      ['graduationCap', 'Path to CA / CMA / MBA', 'Counselling for professional courses after graduation.'],
+    ],
+    roles: ['Accounts Executive', 'Banking Associate', 'Tax Assistant', 'Audit Associate', 'Financial Operations Analyst'],
+    journey: [
+      { sem: 'Semester 1', subjects: ['Financial Accounting', 'Management Principles & Applications', 'Principles of Marketing', 'English', 'Second Language'], project: 'Bank visit', skill: 'Digital fluency' },
+      { sem: 'Semester 2', subjects: ['Advanced Financial Accounting', 'Corporate Administration', 'Banking Law & Practice', 'English', 'Environmental Studies'], project: 'Mini project', skill: 'Tally fundamentals' },
+      { sem: 'Semester 3', subjects: ['Corporate Accounting', 'Business Statistics', 'Cost Accounting', 'Indian Constitution'], project: 'Industry study', skill: 'Excel essentials' },
+      { sem: 'Semester 4', subjects: ['Advanced Corporate Accounting', 'Income Tax Law & Practice I', 'Financial Markets & Services', 'Elective'], project: 'Audit-firm visit', skill: 'GST practice lab' },
+      { sem: 'Semester 5', subjects: ['Income Tax Law & Practice II', 'Management Accounting', 'Goods & Services Tax', 'Elective I'], project: 'Internship (4–6 weeks)', skill: 'Communication & interview skills' },
+      { sem: 'Semester 6', subjects: ['Auditing & Assurance', 'Business Analytics Basics', 'Elective II', 'Elective III'], project: 'Final project report', skill: 'Placement readiness' },
+    ],
+  },
+];
+
+programmes.forEach((p) => {
+  p.short = p.short || p.name;
+  p.feePerYear = sumFee(p.fees);
+  p.feeTotal = p.feePerYear * p.years;
+  p.faq = p.level === 'PG' ? mbaFaq(p) : ugFaq(p);
+  p.specDetails = p.specialisations.map((k) => ({ key: k, ...specs[k] }));
+});
+
+export const specialisations = specs;
+
+// ─── Scholarships (Brief §7). Names VERIFIED; benefits and criteria CONFIRM ──
+export const scholarships = [
+  {
+    id: 'merit', name: 'Academic Excellence Scholarship', short: 'Academic Excellence', icon: 'award',
+    benefit: 'Up to 50% of tuition', headline: 'Up to 50%',
+    who: 'All new students with strong marks in the qualifying exam (Class 12 for UG, degree for PG).',
+    criteria: '70% and above in the qualifying exam',
+    tiers: [ ['90% and above', '50% tuition waiver', 50, 90], ['80% – 89.99%', '25% tuition waiver', 25, 80], ['70% – 79.99%', '10% tuition waiver', 10, 70] ],
+    docs: ['Qualifying exam marksheet', 'Merit Scholarship Test score (if taken)'],
+    renewal: 'Renewed each year if you keep 70%+ in semester exams, have no backlogs and have 75% attendance.',
+    seats: 'Up to 20 awards each year',
+  },
+  {
+    id: 'sports', name: 'Sports Scholarship', short: 'Sports', icon: 'trophy',
+    benefit: '10% – 40% of tuition', headline: 'Up to 40%',
+    who: 'Students who have represented their district, state or country in a recognised sport.',
+    criteria: 'Certificate of participation at district level or above in the last 3 years',
+    tiers: [ ['National / International', '40% tuition waiver', 40], ['State', '25% tuition waiver', 25], ['District / University', '10% tuition waiver', 10] ],
+    docs: ['Sports certificates (last 3 years)', 'Letter from coach or association (optional)'],
+    renewal: 'Renewed if you represent IAME or Bangalore University in your sport and meet academic progression rules.',
+    seats: 'Up to 10 awards each year',
+  },
+  {
+    id: 'single-parent', name: 'Single Parent Scholarship', short: 'Single Parent', icon: 'heart',
+    benefit: '20% of tuition', headline: '20%',
+    who: 'Students raised by a single parent or guardian.',
+    criteria: 'Proof of single-parent status',
+    tiers: [ ['Single parent or guardian', '20% tuition waiver', 20] ],
+    docs: ['Death certificate / divorce decree / legal custody document', 'Parent’s income proof'],
+    renewal: 'Renewed each year if you clear all semester exams with 75% attendance.',
+    seats: 'Up to 10 awards each year',
+  },
+  {
+    id: 'defence', name: 'Ex-Army / Police Family Scholarship', short: 'Ex-Army / Police', icon: 'shield',
+    benefit: '25% of tuition', headline: '25%',
+    who: 'Children of serving or retired armed-forces or police personnel.',
+    criteria: 'Service certificate or ex-servicemen ID of parent',
+    tiers: [ ['Armed forces / police family', '25% tuition waiver', 25] ],
+    docs: ['Service certificate / ex-servicemen ID card / PPO', 'Dependent ID proof'],
+    renewal: 'Renewed each year if you clear all semester exams with 75% attendance.',
+    seats: 'Up to 10 awards each year',
+  },
+];
+
+export const scholarshipRules = [
+  'Scholarships apply to tuition only, not to university fees, hostel or transport.',
+  'You can hold one IAME scholarship at a time. If you qualify for more than one, you get the highest.',
+  'IAME scholarships can be combined with government scholarships (SSP Karnataka, NSP).',
+  'Final awards are decided by the IAME Scholarship Committee after verifying documents. The finder on this page gives an estimate, not a promise.',
+  'Scholarships may be withdrawn for disciplinary action, false documents, or failure to meet the renewal conditions.',
+];
+
+export const loanBanks = [
+  // CONFIRM: banks students commonly use; IAME to confirm formal partners and add logos
+  { name: 'State Bank of India', product: 'SBI Student Loan / Scholar Loan' },
+  { name: 'Canara Bank', product: 'Vidya Turant / IBA Model Education Loan' },
+  { name: 'Bank of Baroda', product: 'Baroda Vidya / Gyan' },
+  { name: 'HDFC Credila', product: 'Education loan (NBFC)' },
+];
+
+// ─── Why IAME (current site’s six points, rewritten per §4.1) ───────────────
+export const whyIame = [
+  ['graduationCap', 'Academic excellence', 'A Bangalore University degree with industry-led teaching.', 'Every programme is affiliated to Bangalore University and approved by AICTE. Classes mix the university syllabus with case studies, live projects and certification modules, so you graduate with a degree and job-ready skills.'],
+  ['briefcase', 'Industry exposure', 'Industrial visits, guest lectures and live projects.', 'Recent sessions include industrial visits to SBEE Cables and Viswas Textiles, plus guest lectures on FinTech careers, derivatives, research methods and sustainable e-commerce, all through our AICTE Institution’s Innovation Council (IIC).'],
+  ['globe', 'Global perspectives', 'International immersions and cross-cultural learning.', 'Global MBA students travel abroad for an immersion. Our 2023 batch studied business in Dubai. Foreign-language and cross-cultural modules prepare you to work with international teams.'],
+  ['trendingUp', 'Career development', 'Pre-placement training from your very first semester.', 'Communication, presentation, computational skills, group behaviour and applied management, plus SAP, Advanced Excel, digital marketing and mock interviews, all before placement season begins.'],
+  ['building', 'Modern, green campus', 'Wi-Fi campus with library, pool and gym.', 'An eco-friendly, Wi-Fi enabled campus off Kanakapura Road with a library, smart classrooms, a computer lab, a swimming pool, a gym and separate hostels for boys and girls.'],
+  ['music', 'Vibrant student life', 'Fests, clubs, sports days and trips all year.', 'Run or take part in UDDAN, Antaragni (cultural day), Sadhana (sports day) and Kalanjali, plus trips such as Dandeli and Bangalore Darshan, celebrations and awareness drives.'],
+];
+
+// CONFIRM: "CREST" is named in the brief but not defined on the current site.
+export const crest = [
+  ['C', 'Communication', 'Speak, write and present with confidence: daily practice, not a one-off workshop.'],
+  ['R', 'Real-world learning', 'Live projects, industrial visits and practitioner sessions in every semester.'],
+  ['E', 'Emotional & social intelligence', 'EQ and SQ training to lead teams, handle pressure and work across cultures.'],
+  ['S', 'Skills for industry', 'SAP, Advanced Excel, digital marketing and analytics certifications.'],
+  ['T', 'Thinking like an entrepreneur', 'Critical, creative, ownership-driven thinking, true to the “E” in IAME.'],
+];
+
+// ─── People. Names and designations VERIFIED ────────────────────────────────
+export const leadership = [
+  { name: 'Sri H B Shivakumar', role: 'Chairman', bio: 'Guides IAME’s vision and its parent body, the Nalanda Educational Trust.' },
+  { name: 'Mr. Mahantesh B. Nelavigi', role: 'Managing Director', bio: 'Leads the institution’s growth and its eco-friendly, Wi-Fi enabled modern campus.' },
+  { name: 'Dr. Sunil B. Rao', role: 'Director – Academics', img: 'sunil-b-rao.webp', bio: 'Over two decades in management education, six-plus books and 20+ research articles. Former Director of Amity Global Business School, Bangalore. Recipient of “Best Educationist” and “Best Leadership” awards.' },
+  { name: 'Dr. Sandesh Kumar GK', role: 'Vice Principal', img: 'sandesh-kumar-gk.webp', bio: 'Oversees academic delivery, student progress and day-to-day campus administration.' },
+];
+
+export const governingCouncil = [
+  ['Dr. K Aparna Rao', 'Director'],
+  ['Dr. M. K. Kokila', 'Professor, Dept. of Physics, Bangalore University (University Nominee)'],
+  ['Dr. Rudresh', 'Managing Director, Vijaya Metal Finishers'],
+];
+
+// Names and designations VERIFIED (Faculty page + home page). Areas CONFIRM.
+export const faculty = [
+  { name: 'Dr. Sunil B. Rao', role: 'Director – Academics', area: 'Strategy & Leadership', img: 'sunil-b-rao.webp', exp: '20+ years' },
+  { name: 'Dr. Sandesh Kumar GK', role: 'Vice Principal', area: 'General Management', img: 'sandesh-kumar-gk.webp' },
+  { name: 'Debabrata Das', role: 'Assistant Professor & HOD', area: 'Finance' },
+  { name: 'Subhabrata Bhattacharjee', role: 'Visiting Professor', area: 'Marketing' },
+  { name: 'Dr. Savitha', role: 'Faculty', area: 'Human Resources' },
+  { name: 'Sri Kiran Kumar', role: 'Faculty', area: 'Commerce & Accounting' },
+  { name: 'Ms. Chandrakala R', role: 'Faculty', area: 'Commerce & Accounting' },
+  { name: 'Ms. Param Jyoti', role: 'Faculty', area: 'Communication & Soft Skills' },
+  { name: 'Praveen Kumar M', role: 'Assistant Professor', area: 'Finance' },
+  { name: 'B Kumar Sai Deepak', role: 'Assistant Professor', area: 'Business Analytics' },
+  { name: 'Lohith R', role: 'Assistant Professor', area: 'Marketing' },
+  { name: 'Kavitha S', role: 'Assistant Professor', area: 'Commerce & Accounting' },
+  { name: 'Shobha R', role: 'Assistant Professor', area: 'Human Resources' },
+  { name: 'Jijabai R Dateer', role: 'Assistant Professor', area: 'General Management' },
+];
+
+// VERIFIED quotes (lightly edited for grammar) from the current home page
+export const testimonials = [
+  { name: 'Prasanna Kumar', meta: 'Student, IAME', quote: 'Theory and practice: that is what makes IAME different from other colleges. I learn many practical things that are useful in real life.' },
+  { name: 'Hema K', meta: 'Student, IAME', quote: 'Most professors take the time to invest in our lives beyond the classroom. Students are at the core of everything that is planned here.' },
+  { name: 'Somukumar Chennamgari', meta: 'Student, IAME', quote: 'I am learning new things and getting opportunities to grow. I have faculty who are enlightening my path. My college is my second home.' },
+];
+
+// ─── Campus life (Brief §9) ─────────────────────────────────────────────────
+export const campusPages = [
+  {
+    slug: 'hostel', name: 'Hostel', icon: 'bed', img: 'campus-building.webp',
+    intro: 'Safe, separate hostels for boys and girls, a short walk from class, with four meals a day.',
+    facts: [ ['Occupancy', 'Twin and triple sharing'], ['Meals', '4 a day · veg & non-veg'], ['Fee from', `₹${inr(95000)}/year`], ['Security', '24×7 wardens & CCTV'] ], // CONFIRM
+    sections: [
+      ['Room types', [ `Twin sharing: ₹${inr(115000)} per year, meals included`, `Triple sharing: ₹${inr(95000)} per year, meals included`, `Caution deposit: ₹${inr(10000)}, refundable at checkout`, 'Each room has a bed, study table, chair, wardrobe and Wi-Fi' ]],
+      ['Food', [ 'Breakfast, lunch, evening snacks and dinner', 'South and North Indian menu, rotated weekly', 'Vegetarian and non-vegetarian options', 'Hygienic kitchen inspected by the hostel committee' ]],
+      ['Rules & safety', [ 'Separate blocks for boys and girls with resident wardens', 'In-time: 9:00 PM (weekends 9:30 PM)', 'Visitors in the common lounge only, with prior permission', 'Zero tolerance for ragging, alcohol and smoking' ]],
+      ['For students from outside Karnataka', [ 'Airport and railway-station pickup on arrival day', 'Help with local SIM, bank account and documents', 'Buddy from the senior batch for your first month' ]],
+    ],
+  },
+  {
+    slug: 'transport', name: 'Transport', icon: 'bus', img: 'campus-entrance.webp',
+    intro: 'College buses run along Kanakapura Road and connect to the metro, so day scholars reach campus on time.',
+    facts: [ ['Routes', '4 city routes'], ['Fee', `₹${inr(32000)}/year`], ['First pickup', '7:15 AM'], ['Nearest metro', 'Silk Institute'] ], // CONFIRM
+    routes: [ // CONFIRM ALL
+      { name: 'Route 1 · Banashankari', stops: [ ['Banashankari TTMC', '7:15'], ['JP Nagar 6th Phase', '7:30'], ['Konanakunte Cross', '7:45'], ['Silk Institute Metro', '8:00'], ['IAME Campus', '8:30'] ] },
+      { name: 'Route 2 · Jayanagar', stops: [ ['Jayanagar 4th Block', '7:15'], ['Jayadeva Hospital', '7:25'], ['Gottigere', '7:50'], ['Silk Institute Metro', '8:05'], ['IAME Campus', '8:30'] ] },
+      { name: 'Route 3 · Kengeri', stops: [ ['Kengeri Satellite Town', '7:20'], ['NICE Road junction', '7:45'], ['Thalaghattapura', '8:05'], ['IAME Campus', '8:30'] ] },
+      { name: 'Route 4 · Kanakapura', stops: [ ['Kanakapura Bus Stand', '7:30'], ['Harohalli', '7:55'], ['Udayapura', '8:20'], ['IAME Campus', '8:30'] ] },
+    ],
+    sections: [
+      ['Timings', [ 'Morning pickup: 7:15 – 8:05 AM depending on stop', 'Return: leaves campus at 4:15 PM', 'Late bus on fest and exam days: 6:00 PM' ]],
+      ['Metro & public transport', [ 'Green Line to Silk Institute, then a 6–8 km college shuttle or auto', 'BMTC buses towards Kanakapura stop at Udayapura / Art of Living', 'Ample two-wheeler and car parking on campus' ]],
+    ],
+  },
+  {
+    slug: 'library', name: 'Library', icon: 'library', img: 'library.jpg',
+    intro: 'A quiet, well-stocked library with management texts, journals, newspapers and digital resources.',
+    facts: [ ['Hours', '9 AM – 6 PM'], ['Access', 'Print + digital'], ['Seating', 'Reading hall'], ['Wi-Fi', 'Campus-wide'] ], // CONFIRM
+    sections: [
+      ['Collection', [ 'Textbooks and reference books for every programme', 'Business magazines, journals and daily newspapers', 'Previous years’ university question papers', 'Digital resources and e-journals' ]],
+      ['Services', [ 'Book issue and return with student ID', 'Research guidance for projects and dissertations', 'Quiet reading hall and group discussion corner' ]],
+    ],
+  },
+  {
+    slug: 'sports', name: 'Sports & fitness', icon: 'dumbbell', img: 'swimming-pool.jpg',
+    intro: 'A swimming pool, a gym and an annual sports day: staying fit is part of campus life.',
+    facts: [ ['Swimming pool', 'On campus'], ['Gym', 'On campus'], ['Sports day', 'Sadhana'], ['Indoor games', 'Chess · carrom · TT'] ],
+    sections: [
+      ['Facilities', [ 'Swimming pool', 'Gymnasium with cardio and weights', 'Outdoor space for cricket, volleyball and throwball', 'Indoor games: chess, carrom and table tennis' ]],
+      ['Events', [ 'Sadhana, our annual sports day', 'Inter-college tournaments', 'International Yoga Day on 21 June each year' ]],
+    ],
+  },
+  {
+    slug: 'clubs-and-fests', name: 'Clubs & fests', icon: 'music', img: 'students-uniform.webp',
+    intro: 'Students run the calendar. These are the fests and clubs that make IAME feel like home.',
+    facts: [ ['Annual fests', 'UDDAN · Kalanjali'], ['Cultural day', 'Antaragni'], ['Sports day', 'Sadhana'], ['Innovation', 'IIC (AICTE)'] ],
+    sections: [
+      ['Fests', [ 'UDDAN: treasure hunt, tug of war, model exhibition, ethnic day and more', 'Kalanjali: a four-day cultural celebration', 'Antaragni (cultural day) & Sadhana (sports day)', 'Takshak and Azadi Ka Amrit Mahotsav events' ]],
+      ['Clubs & cells', [ 'Institution’s Innovation Council (AICTE IIC)', 'Entrepreneurship cell', 'Cultural and sports committees', 'Anti-ragging, anti-sexual-harassment and grievance committees' ]],
+      ['Celebrations', [ 'Independence Day, Republic Day & Constitution Day', 'Onam, Ganesha Chaturthi, Holi & Saraswati Pooja', 'Teachers’ Day, Women’s Day, freshers’ and farewells' ]],
+    ],
+  },
+  {
+    slug: 'international-trips', name: 'Trips & immersions', icon: 'plane', img: 'dubai-trip.webp',
+    intro: 'Learning travels too, from an overseas immersion in Dubai to weekend trips across Karnataka.',
+    facts: [ ['Overseas', 'Dubai (2023)'], ['Domestic', 'Dandeli'], ['City tour', 'Bangalore Darshan'], ['For', 'All programmes'] ],
+    sections: [
+      ['International', [ 'Dubai study trip, 2023: company visits and cultural immersion', 'Global MBA: overseas immersion included in the programme' ]],
+      ['Domestic', [ 'Dandeli adventure trip', 'Bangalore Darshan sightseeing day', 'Freshers’ outing at Nisarga Resort' ]],
+    ],
+  },
+];
+
+// ─── Events (VERIFIED from the current gallery; dates as published) ─────────
+export const events = [
+  // Upcoming, CONFIRM
+  { date: '2026-12-13', title: 'Admissions Open House 2027–28', type: 'Admissions', desc: 'Campus tour, meet faculty and counsellors, and spot-test scholarship eligibility.' },
+  { date: '2027-01-18', title: 'Antaragni – Cultural Day & Sadhana – Sports Day 2027', type: 'Cultural', desc: 'The annual cultural and sports day.' },
+  { date: '2027-02-14', title: 'Merit Scholarship Test 1', type: 'Admissions', desc: 'Register by 7 February.' },
+  { date: '2027-03-08', title: 'International Women’s Day', type: 'Celebration', desc: 'Talks and celebrations on campus.' },
+  // Past, VERIFIED
+  { date: '2023-10-31', title: 'PG Farewell Party', type: 'Celebration' },
+  { date: '2023-09-15', title: 'Industrial visit to SBEE Cables (India) Ltd, Bengaluru', type: 'Industrial visit' },
+  { date: '2023-09-14', title: 'Seminar: “Sustainable Online Shopping” by Dr. K. Lakshmisha', type: 'Guest lecture' },
+  { date: '2023-09-06', title: 'Kalanjali Cultural Event (6–9 Sept)', type: 'Cultural' },
+  { date: '2023-09-05', title: 'Teachers’ Day Celebration', type: 'Celebration' },
+  { date: '2023-09-04', title: 'Onam Celebration', type: 'Celebration' },
+  { date: '2023-09-02', title: 'Guest lecture on Derivatives', type: 'Guest lecture' },
+  { date: '2023-08-17', title: 'Anti-Ragging Awareness Programme', type: 'Awareness' },
+  { date: '2023-08-15', title: '77th Independence Day: Azadi Ka Amrit Mahotsav', type: 'Celebration' },
+  { date: '2023-07-31', title: 'UG Farewell Party 2023', type: 'Celebration' },
+  { date: '2023-07-28', title: 'UDDAN 2023: Ethnic Day ramp walk & model exhibition', type: 'Cultural' },
+  { date: '2023-07-27', title: 'UDDAN 2023: Treasure hunt, tug of war & mismatch', type: 'Sports' },
+  { date: '2023-07-12', title: '“Best out of Waste” competition', type: 'Cultural' },
+  { date: '2023-06-26', title: 'International Day against Drug Abuse', type: 'Awareness' },
+  { date: '2023-06-21', title: 'International Yoga Day', type: 'Sports' },
+  { date: '2023-06-05', title: 'World Environment Day: sapling plantation', type: 'Awareness' },
+  { date: '2023-05-10', title: 'Dubai study trip 2023', type: 'Trip' },
+  { date: '2023-03-21', title: 'Freshers’ Party for MBA 2022 batch, Nisarga Resort', type: 'Celebration' },
+  { date: '2023-03-15', title: 'FDP: “Stress Management at Workplace”', type: 'Academic' },
+  { date: '2023-02-16', title: 'Research Methodology workshop by Dr. Madhavi R', type: 'Academic' },
+  { date: '2023-01-18', title: 'Antaragni – Cultural Day & Sadhana – Sports Day 2023', type: 'Cultural' },
+  { date: '2023-01-18', title: 'Graduation Ceremony: B.Com & BBA 2019, MBA & M.Com 2020', type: 'Academic' },
+  { date: '2022-11-26', title: 'Constitution Day essay competition', type: 'Academic' },
+  { date: '2022-11-25', title: 'Anti-Sexual-Harassment awareness programme', type: 'Awareness' },
+  { date: '2022-08-31', title: 'Ganesha Chaturthi Celebration', type: 'Celebration' },
+  { date: '2022-06-21', title: 'International Yoga Day', type: 'Sports' },
+  { date: '2022-06-14', title: 'Guest lecture: “Career Present and Future” by Mr. Debabrata Das', type: 'Guest lecture' },
+  { date: '2022-06-01', title: 'Industrial visit to M/s Viswas Textiles (MBA)', type: 'Industrial visit' },
+  { date: '2022-03-22', title: 'Sports Day', type: 'Sports' },
+  { date: '2022-03-19', title: 'Industry expert talk on entrepreneurship by Dr. H B Rudresh', type: 'Guest lecture' },
+  { date: '2022-03-18', title: 'Holi Celebration', type: 'Celebration' },
+  { date: '2022-03-09', title: 'Bangalore Darshan sightseeing day', type: 'Trip' },
+  { date: '2022-03-08', title: 'International Women’s Day', type: 'Celebration' },
+  { date: '2022-03-05', title: 'Freshers’ Party: “Fun n Frolic, Dance n Merry”', type: 'Celebration' },
+];
+
+// ─── Announcement ticker defaults (Brief §5.1) ──────────────────────────────
+// The admin screen (/admin/) edits a copy of this list. Each item:
+//   text, link, label (New | Last date | Event | Result | Notice | Placement),
+//   color (optional hex), start / end (YYYY-MM-DD), pinned, critical
+export const announcements = [
+  { id: 'a1', text: 'Admissions open for 2027–28: MBA, BBA and B.Com', link: '/apply/', label: 'New', start: '2026-11-15', end: '2027-07-15', pinned: true, critical: false },
+  { id: 'a2', text: 'Admissions Open House on campus, Sun 13 Dec, 10 AM. Meet faculty and tour the campus', link: '/events/', label: 'Event', start: '2026-11-25', end: '2026-12-13', pinned: false, critical: true },
+  { id: 'a3', text: 'Round 1 applications close on 31 January 2027', link: '/apply/#key-dates', label: 'Last date', start: '2026-11-20', end: '2027-01-31', pinned: false, critical: false },
+  { id: 'a4', text: 'New MBA specialisation: AI & Digital Transformation, 30 seats', link: '/programmes/mba-ai-digital-transformation/', label: 'New', start: '2026-11-01', end: '2027-06-30', pinned: false, critical: false },
+  { id: 'a5', text: 'Merit Scholarship Test on 14 Feb 2027. Register by 7 Feb', link: '/scholarships/#key-dates', label: 'Event', start: '2026-12-01', end: '2027-02-14', pinned: false, critical: false },
+  { id: 'a6', text: 'Download the 2027–28 brochure: programmes, fees and scholarships', link: '/assets/docs/iame-brochure-2027-28.pdf', label: 'Notice', start: '2026-11-15', end: '2027-07-31', pinned: false, critical: false },
+  // Expired items: these appear only on the archive page
+  { id: 'a7', text: 'Kannada Rajyotsava holiday: campus closed on 1 November 2026', link: '', label: 'Notice', start: '2026-10-25', end: '2026-11-01', pinned: false, critical: false },
+  { id: 'a8', text: 'Semester-end examination timetable published (Nov 2026)', link: '', label: 'Notice', start: '2026-10-10', end: '2026-11-30', pinned: false, critical: false },
+  { id: 'a9', text: 'Placement drive: Intertrust and Deloitte on campus for the 2026 batch', link: '/placements/', label: 'Placement', start: '2026-02-01', end: '2026-03-15', pinned: false, critical: false },
+  { id: 'a10', text: 'Admissions for 2026–27 are now closed. Thank you for your interest', link: '', label: 'Result', start: '2026-07-16', end: '2026-08-31', pinned: false, critical: false },
+];
+
+// ─── Guest lectures (Navigation brief §5.4). VERIFIED from the current site's gallery and campus pages.
+// Add upcoming lectures with a future date: they show at the top of the page. Link them from the ticker too.
+export const guestLectures = [
+  { date: '2023-09-14', topic: 'Sustainable Online Shopping', area: 'Marketing & e-commerce', speaker: 'Dr. K. Lakshmisha', designation: 'Guest speaker', org: '', format: 'Seminar', img: 'classroom.jpg' },
+  { date: '2023-09-02', topic: 'Derivatives', area: 'Finance', speaker: 'Industry guest speaker', designation: '', org: '', format: 'Guest lecture', img: 'students-group.webp' },
+  { date: '2023-03-15', topic: 'Stress Management at Workplace', area: 'Leadership & soft skills', speaker: 'Faculty development programme', designation: '', org: '', format: 'FDP', img: 'classroom.jpg' },
+  { date: '2023-02-16', topic: 'Research Methodology', area: 'Research', speaker: 'Dr. Madhavi R', designation: 'Faculty', org: 'JAIN CMS Business School', format: 'Workshop', img: 'computer-lab.webp' },
+  { date: '2022-06-14', topic: 'Career: Present and Future', area: 'Careers', speaker: 'Mr. Debabrata Das', designation: 'FinTech professional', org: 'Kolkata', format: 'Guest lecture', img: 'students-group.webp' },
+  { date: '2022-03-19', topic: 'Entrepreneurship', area: 'Entrepreneurship', speaker: 'Dr. H B Rudresh', designation: 'Industry expert', org: '', format: 'Expert talk', img: 'students-uniform.webp' },
+];
+// VERIFIED (date not published on the current site)
+export const undatedLectures = ['Personality development and team building by Mr. Paul Andrade and Mr. M R Jayesha'];
+
+// ─── Student Life (Navigation brief §9) ─────────────────────────────────────
+export const studentJourney = [
+  ['book', 'Learn', 'Case-based classes on the Bangalore University syllabus, plus CREST skills training every week.', 'Smart classrooms, a computer lab for Excel, SAP and Power BI, and faculty who bring real company problems into class.'],
+  ['building', 'Visit', 'Industrial and corporate visits every year, to see business working up close.', 'Recent visits: SBEE Cables (India) Ltd and M/s Viswas Textiles. Global MBA students also visit companies abroad (Dubai, 2023).'],
+  ['briefcase', 'Intern', `An internship is part of every programme, with a stipend in most roles.`, 'MBA students complete an 8-week summer internship after semester 2. BBA and B.Com students intern for 4–6 weeks in Year 3.'],
+  ['users', 'Lead', 'Run fests, clubs and committees. Lead teams before you lead at work.', 'Students organise UDDAN, Kalanjali, Antaragni and Sadhana, and run the entrepreneurship cell and the AICTE Innovation Council activities.'],
+  ['trendingUp', 'Get placed', 'Pre-placement training from semester one, then campus drives.', 'Communication, mock GDs and interviews, CV clinics and certifications, followed by on-campus recruitment drives.'],
+];
+
+// Corporate exposure and live projects. CONFIRM: IAME to add company names where permitted.
+export const liveExposure = [
+  ['mic', 'Guest sessions', 'Industry speakers on finance, careers, research and entrepreneurship.', '/about/guest-lectures/'],
+  ['target', 'Live projects', 'Real briefs from partner companies in every MBA semester, presented to their teams.', '/programmes/corporate-mba/#journey'],
+  ['layers', 'Case work', 'Case studies and simulations in every core subject, not just lectures.', '/programmes/'],
+  ['plane', 'Global immersion', 'Company visits abroad for Global MBA students. Dubai, 2023.', '/student-life/international-trips/'],
+];
+
+export const admissionDocs = {
+  application: ['Recent passport-size photograph', 'Class 10 and Class 12 / PUC marksheets (UG)', 'Degree marksheets, all semesters (PG)', 'Entrance scorecard: PGCET / KMAT / MAT / CMAT / CAT (PG, if available)'],
+  scholarship: ['Documents for the scholarship you are applying for (see Scholarships page)'],
+  registration: ['Transfer certificate and conduct certificate', 'Migration certificate (non-Karnataka boards / universities)', 'Bangalore University eligibility certificate (if applicable)', 'Aadhaar card: needed only now, for university registration', 'Blood group & medical fitness: needed only now, for your campus health record', 'Passport: Global MBA students only, for the overseas immersion', 'Category / caste certificate (if claiming reservation)', '4 passport-size photographs'],
+};

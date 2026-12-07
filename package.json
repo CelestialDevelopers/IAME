@@ -1,0 +1,10 @@
+{
+  "name": "iame",
+  "private": true,
+  "description": "Workspace wrapper: the website lives in ./iame-website",
+  "scripts": {
+    "dev": "npm --prefix iame-website run dev",
+    "build": "npm --prefix iame-website run build",
+    "serve": "npm --prefix iame-website run serve"
+  }
+}

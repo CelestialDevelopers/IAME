@@ -1,0 +1,15 @@
+{
+  "name": "iame-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IAME Bengaluru website: static, zero-dependency build",
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs && echo 'IAME site: http://localhost:3000  (press Ctrl+C to stop)' && python3 -m http.server 3000 -d site",
+    "build": "node build.mjs",
+    "pdfs": "bash scripts/make-pdfs.sh",
+    "check": "node scripts/check-links.mjs",
+    "serve": "python3 -m http.server 3000 -d site",
+    "all": "node build.mjs && bash scripts/make-pdfs.sh && node scripts/check-links.mjs"
+  }
+}

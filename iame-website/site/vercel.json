@@ -1,0 +1,145 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/admission",
+      "destination": "/apply/",
+      "permanent": true
+    },
+    {
+      "source": "/application",
+      "destination": "/apply/",
+      "permanent": true
+    },
+    {
+      "source": "/subject",
+      "destination": "/programmes/",
+      "permanent": true
+    },
+    {
+      "source": "/courses",
+      "destination": "/programmes/",
+      "permanent": true
+    },
+    {
+      "source": "/overview",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-iame",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/leadership",
+      "destination": "/about/leadership/",
+      "permanent": true
+    },
+    {
+      "source": "/subject/about-iame",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/subject/:slug",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/placements/overview",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/pre-placements",
+      "destination": "/placements/#training",
+      "permanent": true
+    },
+    {
+      "source": "/training-and-support",
+      "destination": "/placements/#training",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/tm_pg_album/:slug",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/global-mba",
+      "destination": "/programmes/global-mba/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-mba",
+      "destination": "/programmes/corporate-mba/",
+      "permanent": true
+    },
+    {
+      "source": "/bba",
+      "destination": "/programmes/bba/",
+      "permanent": true
+    },
+    {
+      "source": "/bcom",
+      "destination": "/programmes/bcom/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/apply/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/apply/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/faculty",
+      "destination": "/about/faculty/",
+      "permanent": true
+    },
+    {
+      "source": "/admissions/",
+      "destination": "/apply/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/apply/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/faculty/",
+      "destination": "/about/faculty/",
+      "permanent": true
+    },
+    {
+      "source": "/alumni/",
+      "destination": "/student-life/#voices",
+      "permanent": true
+    },
+    {
+      "source": "/campus-life/",
+      "destination": "/student-life/",
+      "permanent": true
+    },
+    {
+      "source": "/campus-life/guest-lectures/",
+      "destination": "/about/guest-lectures/",
+      "permanent": true
+    },
+    {
+      "source": "/campus-life/:slug/",
+      "destination": "/student-life/:slug/",
+      "permanent": true
+    }
+  ]
+}

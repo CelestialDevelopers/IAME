@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Local tool/session logs
+.gstack/
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
