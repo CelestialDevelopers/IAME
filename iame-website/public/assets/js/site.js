@@ -254,8 +254,9 @@
     var co = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return; co.unobserve(en.target);
-        var el = en.target, to = +el.getAttribute('data-count'), t0 = null, dur = 900;
-        function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+        var el = en.target, raw = el.getAttribute('data-count'), to = +raw, t0 = null, dur = 900;
+        var dec = (raw.split('.')[1] || '').length; // keep decimals such as 6.5
+        function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(step); }
         el.textContent = '0'; requestAnimationFrame(step);
       });
     }, { threshold: .4 });

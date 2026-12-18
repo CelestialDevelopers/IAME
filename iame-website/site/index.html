@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/img/iame-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollegeOrUniversity","name":"International Academy of Management & Entrepreneurship","alternateName":"IAME","url":"https://iame.edu.in","logo":"https://iame.edu.in/assets/img/iame-logo.png","foundingDate":"2008","telephone":"+91 96061 30777","email":"admissions@iame.edu.in","address":{"@type":"PostalAddress","streetAddress":"151/2, Nisarga Campus, Behind The Art of Living, Off Kanakapura Road, Pipeline Road, Udayapura Post","addressLocality":"Bengaluru","postalCode":"560082","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.instagram.com/iame_b_school/","https://www.facebook.com/profile.php?id=61576420991797","https://www.youtube.com/@iamebangalore322"]}</script>
 </head>
@@ -106,177 +106,325 @@
 </div>
 <main id="main" tabindex="-1">
 
-<section class="hero">
-  <div class="hero__fx" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span></div>
-  <span class="hero__ghost" aria-hidden="true">IAME</span>
-  <div class="container hero__grid">
-    <div>
-      <p class="kicker"><i class="live-dot" aria-hidden="true"></i>Admissions open · 2027–28 intake</p>
-      <h1 class="display display--hero">Learn business<br>for <em>what’s next.</em></h1>
-      <p class="lead">MBA (now with AI &amp; Digital Transformation), BBA and B.Com, affiliated to Bangalore University and taught by people from industry. On a green campus off Kanakapura Road since 2008.</p>
-      <div class="btn-row">
-        <a class="btn btn--apply" href="/apply/" data-track="apply_click" data-where="home_hero">Apply Now <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="btn btn--outline" href="/programmes/">Explore Programmes</a>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <img src="/assets/img/hero-banner.webp" alt="" width="1600" height="1048" fetchpriority="high">
+    <span class="hero__blur"></span>
+  </div>
+  <div class="container hero__in">
+    <p class="hero__kicker"><i class="live-dot" aria-hidden="true"></i>Admissions open · 2027–28 intake</p>
+    <h1 class="hero__title" id="hero-title">Learn business<br>for <em>what’s next.</em></h1>
+    <p class="hero__lead">MBA (now with AI &amp; Digital Transformation), BBA and B.Com, affiliated to Bangalore University and taught by people from industry. On a green campus off Kanakapura Road since 2008.</p>
+    <div class="btn-row">
+      <a class="btn btn--apply" href="/apply/" data-track="apply_click" data-where="home_hero">Apply Now <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="btn btn--glass" href="/programmes/">Explore Programmes</a>
+    </div>
+  </div>
+</section>
+<div class="hero__fade" aria-hidden="true"></div>
+
+<section class="qstats" aria-label="Quick stats">
+  <div class="container">
+    <ul class="qstats__grid">
+      <li class="qstat reveal" style="--i:0">
+        <span class="qstat__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span>
+        <p class="qstat__n"><span data-count="19">19</span></p>
+        <p class="qstat__l">Years of academic excellence</p>
+      </li>
+      <li class="qstat reveal" style="--i:1">
+        <span class="qstat__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <p class="qstat__n"><span data-count="6735">6,735</span><small>+</small></p>
+        <p class="qstat__l">Enrolled students</p>
+      </li>
+      <li class="qstat reveal" style="--i:2">
+        <span class="qstat__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <p class="qstat__n">AICTE</p>
+        <p class="qstat__l">Approved institution</p>
+      </li>
+      <li class="qstat reveal" style="--i:3">
+        <span class="qstat__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+        <p class="qstat__n"><span data-count="92">92</span><small>%</small></p>
+        <p class="qstat__l">Placement rate</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section progs" id="programmes" aria-labelledby="progs-title">
+  <div class="container">
+    <div class="progs__head">
+      <h2 class="progs__title" id="progs-title"><span class="progs__mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span>Our <em>Programmes</em></span></h2>
+      <p class="progs__sub">Built for careers,<br><span>that go global.</span></p>
+    </div>
+    
+    <div class="plevel" id="programmes-pg">
+      <div class="plevel__head">
+        <h3 class="plevel__t">Postgraduate</h3>
+        <ul class="plevel__facts"><li>AICTE approved</li><li>Bangalore University</li><li>Eligibility: 50%+ in degree and any one competitive entrance exam</li></ul>
       </div>
-      <ul class="badges" aria-label="Approvals">
-        <li class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Affiliated to Bangalore University</li><li class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Approved by AICTE, Govt. of India</li><li class="badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>NAAC Accredited</li>
-      </ul>
-    </div>
-    <div class="hud" aria-label="Admissions at a glance">
-      <figure class="hud__photo"><img src="/assets/img/students-group.webp" alt="IAME students in uniform reviewing work together" width="600" height="400" fetchpriority="high"><figcaption><span>IAME · Bengaluru</span><span>12.83°N 77.51°E</span></figcaption></figure>
-      <a class="hud__card hud__card--count" href="/apply/#key-dates"><span class="hud__k" data-countdown-label>Round 1 closes in</span><span class="hud__v"><span data-countdown="2027-01-31">61</span><small>days</small></span><span class="hud__s">Last date · 31 Jan 2027</span></a>
-      <a class="hud__card hud__card--pkg" href="/placements/"><span class="hud__k">Highest package · 2024–25</span><span class="hud__v">₹14<small>LPA</small></span><span class="hud__s">48 students placed</span></a>
-      <a class="hud__card hud__card--seats" href="/programmes/"><span class="hud__k">Seats left · updated 1 Dec</span>
-        <ul class="hud__seats"><li><b>26</b><span class="hud__bar"><i style="width:43%"></i></span>Corporate MBA</li><li><b>19</b><span class="hud__bar"><i style="width:32%"></i></span>Global MBA</li><li><b>18</b><span class="hud__bar"><i style="width:60%"></i></span>MBA (AI &amp; DT)</li><li><b>31</b><span class="hud__bar"><i style="width:52%"></i></span>BBA</li><li><b>29</b><span class="hud__bar"><i style="width:48%"></i></span>B.Com</li></ul>
-      </a>
+      <div class="plevel__grid plevel__grid--3">
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="Corporate MBA, MBA + PGPM">
+  <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
+    <div class="rmc-headrow"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    <span class="rmc-t">Corporate MBA</span><span class="rmc-a">MBA + PGPM</span>
+    <div class="rmc-gstats"><div class="rmc-gcell"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span></div></div></div>
+  </div>
+  <div class="rmc-ghost rmc-ghost-b" aria-hidden="true">
+    <div class="rmc-gframe"></div>
+    <div class="rmc-body">
+      <div class="rmc-bhead"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><div class="rmc-headtxt"><span class="rmc-t">Corporate MBA</span><span class="rmc-a">MBA + PGPM</span></div></div>
+      <div class="rmc-syn"><p class="rmc-sum">Master’s in Business Administration + Postgraduate Programme in Management</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Additional certifications</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Foreign language</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IIM immersion programme</li></ul></div>
+      <div class="rmc-foot"><div class="rmc-gstats"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div></div><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
     </div>
   </div>
-</section>
-
-<section aria-label="Quick facts">
-  <div class="container">
-    <div class="stats">
-      <div class="stat"><p class="stat__n">5</p><p class="stat__l">Programmes</p><p class="stat__s">MBA · BBA · B.Com</p></div>
-      <div class="stat"><p class="stat__n">270</p><p class="stat__l">Seats for 2027–28</p><p class="stat__s">Across all programmes</p></div>
-      <div class="stat"><p class="stat__n">₹14<small>LPA</small></p><p class="stat__l">Highest package</p><p class="stat__s">2024–25 batch</p></div>
-      <div class="stat"><p class="stat__n">87<small>%</small></p><p class="stat__l">Students placed</p><p class="stat__s">48 of 55 who opted in, 2024–25</p></div>
-      <div class="stat"><p class="stat__n">₹95<small>k</small></p><p class="stat__l">Hostel per year</p><p class="stat__s">Meals included · boys & girls</p></div>
+  <div class="rmc-frame">
+    <img class="rmc-slide" src="/assets/img/programmes/corporate-mba-1.webp" alt="Glass office towers seen from street level" data-alt="Glass office towers seen from street level" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/corporate-mba-2.webp" alt="" data-alt="A team meeting around a boardroom table with laptops" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/corporate-mba-3.webp" alt="" data-alt="Two colleagues celebrating at a shared desk" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false">
+    <div class="rmc-scrim"></div>
+    <div class="rmc-ctl">
+      <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <div class="rmc-dots"><button type="button" class="rmc-dot" aria-label="Show photo 1 of 3" aria-current="true"></button><button type="button" class="rmc-dot" aria-label="Show photo 2 of 3" aria-current="false"></button><button type="button" class="rmc-dot" aria-label="Show photo 3 of 3" aria-current="false"></button></div>
     </div>
-    <p class="source">Placement figures: IAME Placement Cell, 2024–25 batch. Seats and fees apply to the 2027–28 intake.</p>
   </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    
-<div class="shead">
-  <div>
-    <p class="eyebrow">Programmes</p>
-    <h2 class="h2">Five programmes. <em>One clear path</em> into business.</h2>
-    <p class="shead__lead">Every programme page gives you the fee, seats, eligibility and syllabus up front, so you can compare in minutes.</p>
-  </div>
-  <div class="shead__action"><a class="btn btn--outline" href="/programmes/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Compare programmes</a></div>
+  <div class="rmc-live rmc-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
+  <div class="rmc-live rmc-ink" data-rmc-title><span class="rmc-inkl"><span class="rmc-t">Corporate MBA</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-t">Corporate MBA</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-author><span class="rmc-inkl"><span class="rmc-a">MBA + PGPM</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-a">MBA + PGPM</span></span></div>
+  <div class="rmc-live rmc-syn"><p class="rmc-sum">Master’s in Business Administration + Postgraduate Programme in Management</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Additional certifications</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Foreign language</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IIM immersion programme</li></ul></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat data-rest-only><span class="rmc-inkl"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span></div>
+  <div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div>
+  <div class="rmc-btnshadow" aria-hidden="true"></div>
+  <a class="rmc-btn" href="/programmes/corporate-mba/" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> Corporate MBA</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
 </div>
-    <div class="pcards pcards--5">
-<article class="pcard">
-  <a class="pcard__link" href="/programmes/corporate-mba/" aria-label="Corporate MBA: view programme"></a>
-  <div class="pcard__img"><img src="/assets/img/students-group.webp" alt="" loading="lazy" width="600" height="400"></div>
-  <div class="pcard__body">
-    <div class="pcard__tags"><span class="pill">Postgraduate</span></div>
-    <h3 class="pcard__t">Corporate MBA</h3>
-    <p class="pcard__d">A two-year MBA built around how companies actually run.</p>
-    <dl class="pcard__facts">
-      <div><dt>Duration</dt><dd>2 years</dd></div>
-      <div><dt>Fee from</dt><dd>₹2.35 L/yr</dd></div>
-      <div><dt>Seats</dt><dd>60</dd></div>
-    </dl>
-    <p class="pcard__elig"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><b>Eligibility:</b> Bachelor’s degree, 50%</span></p>
-    <span class="pcard__more">Explore programme <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="Global MBA, MBA + PGPM">
+  <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
+    <div class="rmc-headrow"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    <span class="rmc-t">Global MBA</span><span class="rmc-a">MBA + PGPM</span>
+    <div class="rmc-gstats"><div class="rmc-gcell"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span></div></div></div>
   </div>
-</article>
-<article class="pcard">
-  <a class="pcard__link" href="/programmes/global-mba/" aria-label="Global MBA: view programme"></a>
-  <div class="pcard__img"><img src="/assets/img/dubai-trip.webp" alt="" loading="lazy" width="600" height="400"></div>
-  <div class="pcard__body">
-    <div class="pcard__tags"><span class="pill">Postgraduate</span></div>
-    <h3 class="pcard__t">Global MBA</h3>
-    <p class="pcard__d">An MBA with an international lens and an overseas immersion.</p>
-    <dl class="pcard__facts">
-      <div><dt>Duration</dt><dd>2 years</dd></div>
-      <div><dt>Fee from</dt><dd>₹3.30 L/yr</dd></div>
-      <div><dt>Seats</dt><dd>60</dd></div>
-    </dl>
-    <p class="pcard__elig"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><b>Eligibility:</b> Bachelor’s degree, 50%</span></p>
-    <span class="pcard__more">Explore programme <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+  <div class="rmc-ghost rmc-ghost-b" aria-hidden="true">
+    <div class="rmc-gframe"></div>
+    <div class="rmc-body">
+      <div class="rmc-bhead"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><div class="rmc-headtxt"><span class="rmc-t">Global MBA</span><span class="rmc-a">MBA + PGPM</span></div></div>
+      <div class="rmc-syn"><p class="rmc-sum">Master’s in Business Administration + Postgraduate Programme in Management</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Additional certifications</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Foreign language</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Foreign study trip</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IIM immersion programme</li></ul></div>
+      <div class="rmc-foot"><div class="rmc-gstats"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div></div><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    </div>
   </div>
-</article>
-<article class="pcard">
-  <a class="pcard__link" href="/programmes/mba-ai-digital-transformation/" aria-label="MBA in AI &amp; Digital Transformation: view programme"></a>
-  <div class="pcard__img"><img src="/assets/img/computer-lab.webp" alt="" loading="lazy" width="600" height="400"></div>
-  <div class="pcard__body">
-    <div class="pcard__tags"><span class="pill">Postgraduate</span><span class="pill pill--new">New</span></div>
-    <h3 class="pcard__t">MBA in AI &amp; Digital Transformation</h3>
-    <p class="pcard__d">Our newest MBA specialisation, for leading AI-driven change.</p>
-    <dl class="pcard__facts">
-      <div><dt>Duration</dt><dd>2 years</dd></div>
-      <div><dt>Fee from</dt><dd>₹2.85 L/yr</dd></div>
-      <div><dt>Seats</dt><dd>30</dd></div>
-    </dl>
-    <p class="pcard__elig"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><b>Eligibility:</b> Bachelor’s degree, 50%</span></p>
-    <span class="pcard__more">Explore programme <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+  <div class="rmc-frame">
+    <img class="rmc-slide" src="/assets/img/programmes/global-mba-1.webp" alt="City lights across the Earth at night, seen from orbit" data-alt="City lights across the Earth at night, seen from orbit" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/dubai-trip.webp" alt="" data-alt="IAME Global MBA students on their study trip to Dubai" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/global-mba-2.webp" alt="" data-alt="An aircraft wing above the clouds at sunset" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false">
+    <div class="rmc-scrim"></div>
+    <div class="rmc-ctl">
+      <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <div class="rmc-dots"><button type="button" class="rmc-dot" aria-label="Show photo 1 of 3" aria-current="true"></button><button type="button" class="rmc-dot" aria-label="Show photo 2 of 3" aria-current="false"></button><button type="button" class="rmc-dot" aria-label="Show photo 3 of 3" aria-current="false"></button></div>
+    </div>
   </div>
-</article>
-<article class="pcard">
-  <a class="pcard__link" href="/programmes/bba/" aria-label="BBA: view programme"></a>
-  <div class="pcard__img"><img src="/assets/img/students-lawn.jpg" alt="" loading="lazy" width="600" height="400"></div>
-  <div class="pcard__body">
-    <div class="pcard__tags"><span class="pill">Undergraduate</span></div>
-    <h3 class="pcard__t">BBA</h3>
-    <p class="pcard__d">A three-year degree that builds business basics and confidence.</p>
-    <dl class="pcard__facts">
-      <div><dt>Duration</dt><dd>3 years</dd></div>
-      <div><dt>Fee from</dt><dd>₹1.43 L/yr</dd></div>
-      <div><dt>Seats</dt><dd>60</dd></div>
-    </dl>
-    <p class="pcard__elig"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><b>Eligibility:</b> Class 12 / PUC, any stream</span></p>
-    <span class="pcard__more">Explore programme <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+  <div class="rmc-live rmc-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+  <div class="rmc-live rmc-ink" data-rmc-title><span class="rmc-inkl"><span class="rmc-t">Global MBA</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-t">Global MBA</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-author><span class="rmc-inkl"><span class="rmc-a">MBA + PGPM</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-a">MBA + PGPM</span></span></div>
+  <div class="rmc-live rmc-syn"><p class="rmc-sum">Master’s in Business Administration + Postgraduate Programme in Management</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Additional certifications</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Foreign language</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Foreign study trip</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IIM immersion programme</li></ul></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat data-rest-only><span class="rmc-inkl"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span></div>
+  <div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div>
+  <div class="rmc-btnshadow" aria-hidden="true"></div>
+  <a class="rmc-btn" href="/programmes/global-mba/" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> Global MBA</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+</div>
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="Professional MBA, MBA + PGPM">
+  <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
+    <div class="rmc-headrow"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    <span class="rmc-t">Professional MBA</span><span class="rmc-a">MBA + PGPM</span>
+    <div class="rmc-gstats"><div class="rmc-gcell"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span></div></div></div>
   </div>
-</article>
-<article class="pcard">
-  <a class="pcard__link" href="/programmes/bcom/" aria-label="B.Com: view programme"></a>
-  <div class="pcard__img"><img src="/assets/img/classroom.jpg" alt="" loading="lazy" width="600" height="400"></div>
-  <div class="pcard__body">
-    <div class="pcard__tags"><span class="pill">Undergraduate</span></div>
-    <h3 class="pcard__t">B.Com</h3>
-    <p class="pcard__d">A full-time commerce degree for careers in finance and accounting.</p>
-    <dl class="pcard__facts">
-      <div><dt>Duration</dt><dd>3 years</dd></div>
-      <div><dt>Fee from</dt><dd>₹1.10 L/yr</dd></div>
-      <div><dt>Seats</dt><dd>60</dd></div>
-    </dl>
-    <p class="pcard__elig"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span><b>Eligibility:</b> Class 12 / PUC, any stream</span></p>
-    <span class="pcard__more">Explore programme <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+  <div class="rmc-ghost rmc-ghost-b" aria-hidden="true">
+    <div class="rmc-gframe"></div>
+    <div class="rmc-body">
+      <div class="rmc-bhead"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><div class="rmc-headtxt"><span class="rmc-t">Professional MBA</span><span class="rmc-a">MBA + PGPM</span></div></div>
+      <div class="rmc-syn"><p class="rmc-sum">Master’s in Business Administration + Postgraduate Programme in Management</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IIM immersion programme</li></ul></div>
+      <div class="rmc-foot"><div class="rmc-gstats"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div></div><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    </div>
   </div>
-</article></div>
+  <div class="rmc-frame">
+    <img class="rmc-slide" src="/assets/img/programmes/professional-mba-1.webp" alt="A professional in a suit buttoning his jacket" data-alt="A professional in a suit buttoning his jacket" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/professional-mba-2.webp" alt="" data-alt="Colleagues discussing work over a laptop" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/professional-mba-3.webp" alt="" data-alt="A manager presenting to her team on a screen" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false">
+    <div class="rmc-scrim"></div>
+    <div class="rmc-ctl">
+      <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <div class="rmc-dots"><button type="button" class="rmc-dot" aria-label="Show photo 1 of 3" aria-current="true"></button><button type="button" class="rmc-dot" aria-label="Show photo 2 of 3" aria-current="false"></button><button type="button" class="rmc-dot" aria-label="Show photo 3 of 3" aria-current="false"></button></div>
+    </div>
+  </div>
+  <div class="rmc-live rmc-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
+  <div class="rmc-live rmc-ink" data-rmc-title><span class="rmc-inkl"><span class="rmc-t">Professional MBA</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-t">Professional MBA</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-author><span class="rmc-inkl"><span class="rmc-a">MBA + PGPM</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-a">MBA + PGPM</span></span></div>
+  <div class="rmc-live rmc-syn"><p class="rmc-sum">Master’s in Business Administration + Postgraduate Programme in Management</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>IIM immersion programme</li></ul></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">2 yrs</span><span class="rmc-sl">Duration</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">4</span><span class="rmc-sl">Semesters</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">50%+</span><span class="rmc-sl">Eligibility</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat data-rest-only><span class="rmc-inkl"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">AICTE</span><span class="rmc-sl">Approved</span></span></div>
+  <div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div>
+  <div class="rmc-btnshadow" aria-hidden="true"></div>
+  <a class="rmc-btn" href="/programmes/" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> Professional MBA</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+</div></div>
+      <div class="pnote">
+        <span class="pnote__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></span>
+        <div>
+          <p class="pnote__t"><span class="pill pill--new">New</span>AI and Digital Transformation specialisation, available in the MBA programme</p>
+          <p class="pnote__list"><b>MBA specialisations:</b> Marketing <span aria-hidden="true">·</span> HR <span aria-hidden="true">·</span> Finance <span aria-hidden="true">·</span> Business Analytics <span aria-hidden="true">·</span> AI and Digital Transformation <span aria-hidden="true">·</span> Innovation and Entrepreneurship <span aria-hidden="true">·</span> Logistics and Supply Chain <span aria-hidden="true">·</span> Healthcare Management</p>
+        </div>
+      </div>
+    </div>
+    <div class="plevel" id="programmes-ug">
+      <div class="plevel__head">
+        <h3 class="plevel__t">Undergraduate</h3>
+        <ul class="plevel__facts"><li>Bangalore University</li><li>Eligibility: PUC or equivalent (45%)</li></ul>
+      </div>
+      <div class="plevel__grid plevel__grid--2">
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="BBA, Bachelor of Business Administration">
+  <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
+    <div class="rmc-headrow"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M6 21V5"/><path d="m3 8 3-3 3 3"/><path d="M12 21v-8"/><path d="m9 16 3-3 3 3"/><path d="M18 21V9"/><path d="m15 12 3-3 3 3"/></svg></span><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    <span class="rmc-t">BBA</span><span class="rmc-a">Bachelor of Business Administration</span>
+    <div class="rmc-gstats"><div class="rmc-gcell"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">45%</span><span class="rmc-sl">Eligibility</span></span></div></div></div>
+  </div>
+  <div class="rmc-ghost rmc-ghost-b" aria-hidden="true">
+    <div class="rmc-gframe"></div>
+    <div class="rmc-body">
+      <div class="rmc-bhead"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M6 21V5"/><path d="m3 8 3-3 3 3"/><path d="M12 21v-8"/><path d="m9 16 3-3 3 3"/><path d="M18 21V9"/><path d="m15 12 3-3 3 3"/></svg></span><div class="rmc-headtxt"><span class="rmc-t">BBA</span><span class="rmc-a">Bachelor of Business Administration</span></div></div>
+      <div class="rmc-syn"><p class="rmc-sum">Eligibility: PUC or equivalent with 45%.</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>AICTE approved</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Bangalore University</li></ul></div>
+      <div class="rmc-foot"><div class="rmc-gstats"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span></div></div><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    </div>
+  </div>
+  <div class="rmc-frame">
+    <img class="rmc-slide" src="/assets/img/programmes/bba-1.webp" alt="Students working together on laptops" data-alt="Students working together on laptops" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/bba-2.webp" alt="" data-alt="A class planning a project with sticky notes on a whiteboard" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/bba-3.webp" alt="" data-alt="Students talking around a table" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false">
+    <div class="rmc-scrim"></div>
+    <div class="rmc-ctl">
+      <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <div class="rmc-dots"><button type="button" class="rmc-dot" aria-label="Show photo 1 of 3" aria-current="true"></button><button type="button" class="rmc-dot" aria-label="Show photo 2 of 3" aria-current="false"></button><button type="button" class="rmc-dot" aria-label="Show photo 3 of 3" aria-current="false"></button></div>
+    </div>
+  </div>
+  <div class="rmc-live rmc-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M6 21V5"/><path d="m3 8 3-3 3 3"/><path d="M12 21v-8"/><path d="m9 16 3-3 3 3"/><path d="M18 21V9"/><path d="m15 12 3-3 3 3"/></svg></div>
+  <div class="rmc-live rmc-ink" data-rmc-title><span class="rmc-inkl"><span class="rmc-t">BBA</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-t">BBA</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-author><span class="rmc-inkl"><span class="rmc-a">Bachelor of Business Administration</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-a">Bachelor of Business Administration</span></span></div>
+  <div class="rmc-live rmc-syn"><p class="rmc-sum">Eligibility: PUC or equivalent with 45%.</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>AICTE approved</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Bangalore University</li></ul></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat data-rest-only><span class="rmc-inkl"><span class="rmc-sv">45%</span><span class="rmc-sl">Eligibility</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">45%</span><span class="rmc-sl">Eligibility</span></span></div>
+  <div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div>
+  <div class="rmc-btnshadow" aria-hidden="true"></div>
+  <a class="rmc-btn" href="/programmes/bba/" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> BBA</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+</div>
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="BCom, Bachelor of Commerce">
+  <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
+    <div class="rmc-headrow"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    <span class="rmc-t">BCom</span><span class="rmc-a">Bachelor of Commerce</span>
+    <div class="rmc-gstats"><div class="rmc-gcell"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span></div></div><div class="rmc-gcell"><span class="rmc-gdiv"></span><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">45%</span><span class="rmc-sl">Eligibility</span></span></div></div></div>
+  </div>
+  <div class="rmc-ghost rmc-ghost-b" aria-hidden="true">
+    <div class="rmc-gframe"></div>
+    <div class="rmc-body">
+      <div class="rmc-bhead"><span class="rmc-gic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><div class="rmc-headtxt"><span class="rmc-t">BCom</span><span class="rmc-a">Bachelor of Commerce</span></div></div>
+      <div class="rmc-syn"><p class="rmc-sum">Eligibility: PUC or equivalent with 45%.</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Bangalore University</li></ul></div>
+      <div class="rmc-foot"><div class="rmc-gstats"><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span></div><div class="rmc-gstat"><span class="rmc-gs"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span></div></div><span class="rmc-gbtn">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+    </div>
+  </div>
+  <div class="rmc-frame">
+    <img class="rmc-slide" src="/assets/img/programmes/bcom-1.webp" alt="A calculator on a desk covered in accounts and receipts" data-alt="A calculator on a desk covered in accounts and receipts" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/bcom-2.webp" alt="" data-alt="A laptop showing a sales analytics dashboard" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false"><img class="rmc-slide" src="/assets/img/programmes/bcom-3.webp" alt="" data-alt="A share price chart on a trading screen" aria-hidden="true" width="900" height="1100" loading="lazy" decoding="async" draggable="false">
+    <div class="rmc-scrim"></div>
+    <div class="rmc-ctl">
+      <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <div class="rmc-dots"><button type="button" class="rmc-dot" aria-label="Show photo 1 of 3" aria-current="true"></button><button type="button" class="rmc-dot" aria-label="Show photo 2 of 3" aria-current="false"></button><button type="button" class="rmc-dot" aria-label="Show photo 3 of 3" aria-current="false"></button></div>
+    </div>
+  </div>
+  <div class="rmc-live rmc-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div>
+  <div class="rmc-live rmc-ink" data-rmc-title><span class="rmc-inkl"><span class="rmc-t">BCom</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-t">BCom</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-author><span class="rmc-inkl"><span class="rmc-a">Bachelor of Commerce</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-a">Bachelor of Commerce</span></span></div>
+  <div class="rmc-live rmc-syn"><p class="rmc-sum">Eligibility: PUC or equivalent with 45%.</p><ul class="rmc-feats"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Bangalore University</li></ul></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">3 yrs</span><span class="rmc-sl">Duration</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">6</span><span class="rmc-sl">Semesters</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat><span class="rmc-inkl"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">60</span><span class="rmc-sl">Seats</span></span></div>
+  <div class="rmc-live rmc-ink" data-rmc-stat data-rest-only><span class="rmc-inkl"><span class="rmc-sv">45%</span><span class="rmc-sl">Eligibility</span></span><span class="rmc-inkd" aria-hidden="true"><span class="rmc-sv">45%</span><span class="rmc-sl">Eligibility</span></span></div>
+  <div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div><div class="rmc-live rmc-div" aria-hidden="true"></div>
+  <div class="rmc-btnshadow" aria-hidden="true"></div>
+  <a class="rmc-btn" href="/programmes/bcom/" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><span class="sr"> BCom</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">Explore<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+</div></div>
+      <div class="pnote">
+        
+        <div>
+          
+          <p class="pnote__list"><b>Specialisations:</b> Marketing <span aria-hidden="true">·</span> Human Resources <span aria-hidden="true">·</span> Finance <span aria-hidden="true">·</span> Business Analytics</p>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row progs__foot">
+      <a class="btn btn--outline" href="/programmes/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Compare programmes</a>
+      <a class="link" href="/assets/docs/iame-brochure-2027-28.pdf" data-brochure><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Download the brochure</a>
+    </div>
   </div>
 </section>
 
-<section class="section section--alt">
+
+<section class="section section--alt whyiame" id="why-iame" aria-labelledby="why-title">
   <div class="container">
-    
-<div class="shead">
-  <div>
-    <p class="eyebrow">Why IAME</p>
-    <h2 class="h2">Small enough to know you. <em>Serious</em> about where you go next.</h2>
-    <p class="shead__lead">Tap any tile for the details.</p>
-  </div>
-  
-</div>
-    <div class="tiles">
-      <details class="tile">
-        <summary><svg class="ic tile__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><h3 class="tile__t">Academic excellence</h3><p class="tile__line">A Bangalore University degree with industry-led teaching.</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
-        <p class="tile__detail">Every programme is affiliated to Bangalore University and approved by AICTE. Classes mix the university syllabus with case studies, live projects and certification modules, so you graduate with a degree and job-ready skills.</p>
-      </details>
-      <details class="tile">
-        <summary><svg class="ic tile__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><h3 class="tile__t">Industry exposure</h3><p class="tile__line">Industrial visits, guest lectures and live projects.</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
-        <p class="tile__detail">Recent sessions include industrial visits to SBEE Cables and Viswas Textiles, plus guest lectures on FinTech careers, derivatives, research methods and sustainable e-commerce, all through our AICTE Institution’s Innovation Council (IIC).</p>
-      </details>
-      <details class="tile">
-        <summary><svg class="ic tile__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><h3 class="tile__t">Global perspectives</h3><p class="tile__line">International immersions and cross-cultural learning.</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
-        <p class="tile__detail">Global MBA students travel abroad for an immersion. Our 2023 batch studied business in Dubai. Foreign-language and cross-cultural modules prepare you to work with international teams.</p>
-      </details>
-      <details class="tile">
-        <summary><svg class="ic tile__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><h3 class="tile__t">Career development</h3><p class="tile__line">Pre-placement training from your very first semester.</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
-        <p class="tile__detail">Communication, presentation, computational skills, group behaviour and applied management, plus SAP, Advanced Excel, digital marketing and mock interviews, all before placement season begins.</p>
-      </details>
-      <details class="tile">
-        <summary><svg class="ic tile__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg><h3 class="tile__t">Modern, green campus</h3><p class="tile__line">Wi-Fi campus with library, pool and gym.</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
-        <p class="tile__detail">An eco-friendly, Wi-Fi enabled campus off Kanakapura Road with a library, smart classrooms, a computer lab, a swimming pool, a gym and separate hostels for boys and girls.</p>
-      </details>
-      <details class="tile">
-        <summary><svg class="ic tile__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3 class="tile__t">Vibrant student life</h3><p class="tile__line">Fests, clubs, sports days and trips all year.</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></summary>
-        <p class="tile__detail">Run or take part in UDDAN, Antaragni (cultural day), Sadhana (sports day) and Kalanjali, plus trips such as Dandeli and Bangalore Darshan, celebrations and awareness drives.</p>
-      </details>
+    <p class="whyiame__tag">Why IAME</p>
+    <h2 class="whyiame__title" id="why-title">Your career. Your city.<br><em>Your campus.</em></h2>
+    <ul class="wstats">
+      <li class="wstat reveal" style="--i:0"><p class="wstat__n"><span data-count="19">19</span> <span class="wstat__unit">years</span></p><p class="wstat__l">of academic excellence</p></li>
+      <li class="wstat reveal" style="--i:1"><p class="wstat__n"><span data-count="7">7</span> <span class="wstat__unit">States</span></p><p class="wstat__l">students come from</p></li>
+      <li class="wstat reveal" style="--i:2"><p class="wstat__n"><span class="wstat__pre">₹</span><span data-count="14">14</span> <span class="wstat__unit">LPA</span></p><p class="wstat__l">highest package 2025</p></li>
+      <li class="wstat reveal" style="--i:3"><p class="wstat__n"><span class="wstat__pre">₹</span><span data-count="6.5">6.5</span> <span class="wstat__unit">LPA</span></p><p class="wstat__l">average package 2025</p></li>
+    </ul>
+    <div class="flow" data-flow>
+      <div class="flow__rail" aria-hidden="true"><span class="flow__draw"></span><span class="flow__dot"></span></div>
+      <ol class="flow__steps">
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">1</span></span>
+          <div class="flow__card">
+            <span class="flow__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/><path d="M13 17V9"/><path d="M18 17V5"/></svg></span>
+            <div><h3 class="flow__t"><span class="flow__no">01</span>Job-ready from semester 1</h3><p class="flow__x">Pre-placement training starts in your first semester, with aptitude tests, mock interviews and more.</p></div>
+          </div>
+        </li>
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">2</span></span>
+          <div class="flow__card">
+            <span class="flow__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3"/><path d="M6.5 14a5.5 5.5 0 0 1 11 0"/><rect x="5" y="13.5" width="14" height="5" rx="1"/><path d="M3 21h18"/></svg></span>
+            <div><h3 class="flow__t"><span class="flow__no">02</span>Paid internships</h3><p class="flow__x">Earn while you learn: a stipend of up to ₹20K per month.</p></div>
+          </div>
+        </li>
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">3</span></span>
+          <div class="flow__card">
+            <span class="flow__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 3.5-5 2.25 5 2.25 5-2.25z"/><path d="M12 7v2.2c1.8 1.2 4.2 1.2 6 0V7"/><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/></svg></span>
+            <div><h3 class="flow__t"><span class="flow__no">03</span>Scholarships and loans</h3><p class="flow__x">Merit scholarships up to 100%, semester-wise payment and education loans.</p></div>
+          </div>
+        </li>
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">4</span></span>
+          <div class="flow__card">
+            <span class="flow__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
+            <div><h3 class="flow__t"><span class="flow__no">04</span>Corporate connect</h3><p class="flow__x">Meet corporate leaders, intern with real companies and get job leads from our placement team, all before you graduate.</p></div>
+          </div>
+        </li>
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">5</span></span>
+          <div class="flow__card">
+            <span class="flow__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
+            <div><h3 class="flow__t"><span class="flow__no">05</span>Learn from industry</h3><p class="flow__x">Industrial visits, live projects and sessions by industry experts.</p></div>
+          </div>
+        </li>
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">6</span></span>
+          <div class="flow__card">
+            <span class="flow__ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>
+            <div><h3 class="flow__t"><span class="flow__no">06</span>Stay on campus</h3><p class="flow__x">Separate hostels for boys and girls, with dining and kitchen facilities.</p></div>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -756,6 +904,7 @@
 </dialog>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/site.js"></script>
-
+<script src="/assets/js/morph-card.js"></script>
+<script src="/assets/js/why-flow.js"></script>
 </body>
 </html>

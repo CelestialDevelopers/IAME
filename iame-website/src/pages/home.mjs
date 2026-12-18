@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
-import { site, programmes, whyIame, journey, scholarships, placementYears, placementStories, recruiters, testimonials, addOns, leadership, events, inr } from '../data.mjs';
-import { esc, head, tracker, programmeCard, logoWall, ctaSection, waLink, fmtDate, BUILD_DATE, applyBtn, applyNudge } from '../layout.mjs';
+import { site, quickStats, programmeShowcase, whyIameSection, journey, scholarships, placementYears, placementStories, recruiters, testimonials, leadership, events, inr } from '../data.mjs';
+import { esc, head, tracker, logoWall, ctaSection, waLink, BUILD_DATE, applyBtn, applyNudge } from '../layout.mjs';
 
 export function reachBlock({ contactLink = true } = {}) {
   return `
@@ -91,71 +91,149 @@ export function eventMini(e) {
   return `<a class="emini" href="/events/${eventSlug(e)}/"><span class="emini__img"><img src="/assets/img/${eventCover(e)}" alt="" loading="lazy" width="400" height="260"></span><span class="emini__body"><span class="emini__d"><b>${d.getDate()}</b>${d.toLocaleDateString('en-IN', { month: 'short' })} ${e.date.slice(0, 4)}</span><span><span class="pill">${esc(e.type)}</span><b class="emini__t">${esc(e.title)}</b>${e.desc ? `<span class="emini__x">${esc(e.desc)}</span>` : ''}</span></span></a>`;
 }
 
+// "Our Programmes" cards: markup for the programme morph card (vanilla port of 21st.dev's Reading Morph Card).
+// Both faces are laid out as hidden "ghost" layouts; /assets/js/morph-card.js measures them and moves the
+// live layers between the two. Without JavaScript the card shows its dark face, with a working Explore link.
+const rmcArrow = (d) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+export function morphCard(c) {
+  const name = esc(c.name), sub = esc(c.sub);
+  const stat = (s) => `<span class="rmc-sv">${esc(s.value)}</span><span class="rmc-sl">${esc(s.label)}</span>`;
+  const ink = (inner, attr = '') => `<div class="rmc-live rmc-ink"${attr}><span class="rmc-inkl">${inner}</span><span class="rmc-inkd" aria-hidden="true">${inner}</span></div>`;
+  const chip = `<span class="rmc-gic">${icon(c.icon)}</span>`;
+  const label = `Explore${icon('arrowUpRight')}`;
+  const detail = `<p class="rmc-sum">${esc(c.summary)}</p><ul class="rmc-feats">${c.features.map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('')}</ul>`;
+  const n = c.scenes.length;
+  return `
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="${name}, ${sub}">
+  <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
+    <div class="rmc-headrow">${chip}<span class="rmc-gbtn">${label}</span></div>
+    <span class="rmc-t">${name}</span><span class="rmc-a">${sub}</span>
+    <div class="rmc-gstats">${c.stats.map((s, i) => `<div class="rmc-gcell">${i ? '<span class="rmc-gdiv"></span>' : ''}<div class="rmc-gstat"><span class="rmc-gs">${stat(s)}</span></div></div>`).join('')}</div>
+  </div>
+  <div class="rmc-ghost rmc-ghost-b" aria-hidden="true">
+    <div class="rmc-gframe"></div>
+    <div class="rmc-body">
+      <div class="rmc-bhead">${chip}<div class="rmc-headtxt"><span class="rmc-t">${name}</span><span class="rmc-a">${sub}</span></div></div>
+      <div class="rmc-syn">${detail}</div>
+      <div class="rmc-foot"><div class="rmc-gstats">${c.stats.filter((s) => !s.restOnly).map((s) => `<div class="rmc-gstat"><span class="rmc-gs">${stat(s)}</span></div>`).join('')}</div><span class="rmc-gbtn">${label}</span></div>
+    </div>
+  </div>
+  <div class="rmc-frame">
+    ${c.scenes.map((sc, j) => `<img class="rmc-slide" src="${sc.src}" alt="${j ? '' : esc(sc.alt)}" data-alt="${esc(sc.alt)}"${j ? ' aria-hidden="true"' : ''} width="900" height="1100" loading="lazy" decoding="async" draggable="false">`).join('')}
+    <div class="rmc-scrim"></div>
+    <div class="rmc-ctl">
+      <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo">${rmcArrow('M10 3.5 5.5 8l4.5 4.5')}</button>
+      <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo">${rmcArrow('M6 3.5 10.5 8 6 12.5')}</button>
+      <div class="rmc-dots">${c.scenes.map((_, j) => `<button type="button" class="rmc-dot" aria-label="Show photo ${j + 1} of ${n}" aria-current="${j ? 'false' : 'true'}"></button>`).join('')}</div>
+    </div>
+  </div>
+  <div class="rmc-live rmc-icon" aria-hidden="true">${icon(c.icon)}</div>
+  ${ink(`<span class="rmc-t">${name}</span>`, ' data-rmc-title')}
+  ${ink(`<span class="rmc-a">${sub}</span>`, ' data-rmc-author')}
+  <div class="rmc-live rmc-syn">${detail}</div>
+  ${c.stats.map((s) => ink(stat(s), ` data-rmc-stat${s.restOnly ? ' data-rest-only' : ''}`)).join('\n  ')}
+  ${c.stats.slice(1).map(() => '<div class="rmc-live rmc-div" aria-hidden="true"></div>').join('')}
+  <div class="rmc-btnshadow" aria-hidden="true"></div>
+  <a class="rmc-btn" href="${c.href}" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">${label}<span class="sr"> ${name}</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">${label}</span></a>
+</div>`;
+}
+
+function programmesShowcase() {
+  return `
+<section class="section progs" id="programmes" aria-labelledby="progs-title">
+  <div class="container">
+    <div class="progs__head">
+      <h2 class="progs__title" id="progs-title"><span class="progs__mark">${icon('gradCap')}</span><span>Our <em>Programmes</em></span></h2>
+      <p class="progs__sub">Built for careers,<br><span>that go global.</span></p>
+    </div>
+    ${programmeShowcase.map((g) => `
+    <div class="plevel" id="programmes-${g.id}">
+      <div class="plevel__head">
+        <h3 class="plevel__t">${esc(g.label)}</h3>
+        <ul class="plevel__facts">${g.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      </div>
+      <div class="plevel__grid plevel__grid--${g.cards.length}">${g.cards.map(morphCard).join('')}</div>
+      <div class="pnote">
+        ${g.note.icon ? `<span class="pnote__ic">${icon(g.note.icon)}</span>` : ''}
+        <div>
+          ${g.note.text ? `<p class="pnote__t"><span class="pill pill--new">${esc(g.note.tag)}</span>${esc(g.note.text)}</p>` : ''}
+          <p class="pnote__list"><b>${esc(g.note.label)}:</b> ${g.note.items.map(esc).join(' <span aria-hidden="true">·</span> ')}</p>
+        </div>
+      </div>
+    </div>`).join('')}
+    <div class="btn-row progs__foot">
+      <a class="btn btn--outline" href="/programmes/">${icon('layers')} Compare programmes</a>
+      <a class="link" href="/assets/docs/iame-brochure-2027-28.pdf" data-brochure>${icon('download', 'ic-sm')} Download the brochure</a>
+    </div>
+  </div>
+</section>`;
+}
+
+// "Why IAME": four brochure figures, then the six-step flowchart. /assets/js/why-flow.js draws the rail,
+// pops each node as the line reaches it and sends a small dot along it; without it, everything is shown as is.
+function whySection() {
+  const w = whyIameSection;
+  const num = (st) => `${st.prefix ? `<span class="wstat__pre">${esc(st.prefix)}</span>` : ''}<span data-count="${st.count}">${st.count}</span> <span class="wstat__unit">${esc(st.unit)}</span>`;
+  return `
+<section class="section section--alt whyiame" id="why-iame" aria-labelledby="why-title">
+  <div class="container">
+    <p class="whyiame__tag">Why IAME</p>
+    <h2 class="whyiame__title" id="why-title">${esc(w.title)}<br><em>${esc(w.titleEm)}</em></h2>
+    <ul class="wstats">${w.stats.map((st, i) => `
+      <li class="wstat reveal" style="--i:${i}"><p class="wstat__n">${num(st)}</p><p class="wstat__l">${esc(st.label)}</p></li>`).join('')}
+    </ul>
+    <div class="flow" data-flow>
+      <div class="flow__rail" aria-hidden="true"><span class="flow__draw"></span><span class="flow__dot"></span></div>
+      <ol class="flow__steps">${w.steps.map((st, i) => `
+        <li class="flow__step">
+          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">${i + 1}</span></span>
+          <div class="flow__card">
+            <span class="flow__ic">${icon(st.icon)}</span>
+            <div><h3 class="flow__t"><span class="flow__no">${String(i + 1).padStart(2, '0')}</span>${esc(st.title)}</h3><p class="flow__x">${esc(st.text)}</p></div>
+          </div>
+        </li>`).join('')}
+      </ol>
+    </div>
+  </div>
+</section>`;
+}
+
 export default function home() {
   const py = placementYears[0];
-  const placedPct = Math.round((py.placed / py.eligible) * 100);
-  const totalSeats = programmes.reduce((s, p) => s + p.seats, 0);
-  const daysToR1 = Math.round((Date.parse('2027-01-31') - Date.parse(BUILD_DATE)) / 864e5);
 
   const body = `
-<section class="hero">
-  <div class="hero__fx" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span></div>
-  <span class="hero__ghost" aria-hidden="true">IAME</span>
-  <div class="container hero__grid">
-    <div>
-      <p class="kicker"><i class="live-dot" aria-hidden="true"></i>Admissions open · ${site.intakeYear} intake</p>
-      <h1 class="display display--hero">Learn business<br>for <em>what’s next.</em></h1>
-      <p class="lead">MBA (now with AI &amp; Digital Transformation), BBA and B.Com, affiliated to Bangalore University and taught by people from industry. On a green campus off Kanakapura Road since ${site.established}.</p>
-      <div class="btn-row">
-        ${applyBtn({ where: 'home_hero' })}
-        <a class="btn btn--outline" href="/programmes/">Explore Programmes</a>
-      </div>
-      <ul class="badges" aria-label="Approvals">
-        ${site.approvals.map((a) => `<li class="badge">${icon('checkCircle')}${esc(a.long)}</li>`).join('')}
-      </ul>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <img src="/assets/img/hero-banner.webp" alt="" width="1600" height="1048" fetchpriority="high">
+    <span class="hero__blur"></span>
+  </div>
+  <div class="container hero__in">
+    <p class="hero__kicker"><i class="live-dot" aria-hidden="true"></i>Admissions open · ${site.intakeYear} intake</p>
+    <h1 class="hero__title" id="hero-title">Learn business<br>for <em>what’s next.</em></h1>
+    <p class="hero__lead">MBA (now with AI &amp; Digital Transformation), BBA and B.Com, affiliated to Bangalore University and taught by people from industry. On a green campus off Kanakapura Road since ${site.established}.</p>
+    <div class="btn-row">
+      ${applyBtn({ where: 'home_hero' })}
+      <a class="btn btn--glass" href="/programmes/">Explore Programmes</a>
     </div>
-    <div class="hud" aria-label="Admissions at a glance">
-      <figure class="hud__photo"><img src="/assets/img/students-group.webp" alt="IAME students in uniform reviewing work together" width="600" height="400" fetchpriority="high"><figcaption><span>IAME · Bengaluru</span><span>${site.geo.lat.toFixed(2)}°N ${site.geo.lng.toFixed(2)}°E</span></figcaption></figure>
-      <a class="hud__card hud__card--count" href="/apply/#key-dates"><span class="hud__k" data-countdown-label>Round 1 closes in</span><span class="hud__v"><span data-countdown="2027-01-31">${daysToR1}</span><small>days</small></span><span class="hud__s">Last date · 31 Jan 2027</span></a>
-      <a class="hud__card hud__card--pkg" href="/placements/"><span class="hud__k">Highest package · ${py.year}</span><span class="hud__v">₹${py.highest}<small>LPA</small></span><span class="hud__s">${py.placed} students placed</span></a>
-      <a class="hud__card hud__card--seats" href="/programmes/"><span class="hud__k">Seats left · updated ${fmtDate(BUILD_DATE, { day: 'numeric', month: 'short' })}</span>
-        <ul class="hud__seats">${programmes.map((p) => { const left = p.seats - p.seatsFilled; return `<li><b>${left}</b><span class="hud__bar"><i style="width:${Math.round(left / p.seats * 100)}%"></i></span>${esc(p.short)}</li>`; }).join('')}</ul>
-      </a>
-    </div>
+  </div>
+</section>
+<div class="hero__fade" aria-hidden="true"></div>
+
+<section class="qstats" aria-label="Quick stats">
+  <div class="container">
+    <ul class="qstats__grid">${quickStats.map((q, i) => `
+      <li class="qstat reveal" style="--i:${i}">
+        <span class="qstat__ic">${icon(q.icon)}</span>
+        <p class="qstat__n">${q.text ? esc(q.text) : `<span data-count="${q.count}">${q.count.toLocaleString('en-IN')}</span>${q.suffix ? `<small>${esc(q.suffix)}</small>` : ''}`}</p>
+        <p class="qstat__l">${esc(q.label)}</p>
+      </li>`).join('')}
+    </ul>
   </div>
 </section>
 
-<section aria-label="Quick facts">
-  <div class="container">
-    <div class="stats">
-      <div class="stat"><p class="stat__n">${programmes.length}</p><p class="stat__l">Programmes</p><p class="stat__s">MBA · BBA · B.Com</p></div>
-      <div class="stat"><p class="stat__n">${totalSeats}</p><p class="stat__l">Seats for ${site.intakeYear}</p><p class="stat__s">Across all programmes</p></div>
-      <div class="stat"><p class="stat__n">₹${py.highest}<small>LPA</small></p><p class="stat__l">Highest package</p><p class="stat__s">${py.year} batch</p></div>
-      <div class="stat"><p class="stat__n">${placedPct}<small>%</small></p><p class="stat__l">Students placed</p><p class="stat__s">${py.placed} of ${py.eligible} who opted in, ${py.year}</p></div>
-      <div class="stat"><p class="stat__n">₹${Math.round(addOns.hostelTriple.perYear / 1000)}<small>k</small></p><p class="stat__l">Hostel per year</p><p class="stat__s">Meals included · boys & girls</p></div>
-    </div>
-    <p class="source">Placement figures: IAME Placement Cell, ${py.year} batch. Seats and fees apply to the ${site.intakeYear} intake.</p>
-  </div>
-</section>
+${programmesShowcase()}
 
-<section class="section">
-  <div class="container">
-    ${head({ eyebrow: 'Programmes', title: 'Five programmes. <em>One clear path</em> into business.', lead: 'Every programme page gives you the fee, seats, eligibility and syllabus up front, so you can compare in minutes.', action: `<a class="btn btn--outline" href="/programmes/">${icon('layers')} Compare programmes</a>` })}
-    <div class="pcards pcards--5">${programmes.map(programmeCard).join('')}</div>
-  </div>
-</section>
-
-<section class="section section--alt">
-  <div class="container">
-    ${head({ eyebrow: 'Why IAME', title: 'Small enough to know you. <em>Serious</em> about where you go next.', lead: 'Tap any tile for the details.' })}
-    <div class="tiles">${whyIame.map(([ic, t, line, detail]) => `
-      <details class="tile">
-        <summary>${icon(ic, 'tile__ic')}<h3 class="tile__t">${t}</h3><p class="tile__line">${line}</p><span class="tile__more"><span class="when-closed">Know more</span><span class="when-open">Show less</span>${icon('plus', 'ic-sm')}</span></summary>
-        <p class="tile__detail">${detail}</p>
-      </details>`).join('')}
-    </div>
-  </div>
-</section>
+${whySection()}
 
 <section class="section">
   <div class="container" data-tabs>
@@ -234,5 +312,6 @@ ${ctaSection()}
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
     description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
+    scripts: ['morph-card.js', 'why-flow.js'],
   }];
 }

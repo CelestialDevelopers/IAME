@@ -56,6 +56,90 @@ export const site = {
   committeesPdf: 'https://iame.edu.in/assets/images/redressal-committies.pdf', // VERIFIED (link kept)
 };
 
+// ─── Home page quick stats (the four boxes under the hero banner) ───────────
+// Figures as given in the Dec 2026 redesign brief. `count` animates up from 0; `text` is shown as is.
+export const quickStats = [
+  { icon: 'award', count: 19, label: 'Years of academic excellence' }, // CONFIRM: site.established is 2008, which is 18 years in 2026
+  { icon: 'users', count: 6735, suffix: '+', label: 'Enrolled students' }, // CONFIRM: site.studentStrength says 650+
+  { icon: 'shield', text: 'AICTE', label: 'Approved institution' }, // VERIFIED (see approvals)
+  { icon: 'trendingUp', count: 92, suffix: '%', label: 'Placement rate' }, // CONFIRM: placementYears 2024–25 gives 48 of 55 = 87%
+];
+
+// ─── Home page "Our Programmes" cards (Dec 2026 redesign) ────────────────────
+// Facts from the 2027–28 brochure, "Choose your program" (p. 3). Only the home page section reads this;
+// the programme pages still use `programmes` below. Stats with `restOnly` show on the dark face only.
+// Photos are placeholders (Unsplash, plus IAME's own Dubai trip photo) until IAME supplies its own.
+const PG_LONG = 'Master’s in Business Administration + Postgraduate Programme in Management';
+const pgStats = [
+  { value: '2 yrs', label: 'Duration' },
+  { value: '4', label: 'Semesters' },
+  { value: '50%+', label: 'Eligibility' },
+  { value: 'AICTE', label: 'Approved', restOnly: true },
+];
+const ugStats = [
+  { value: '3 yrs', label: 'Duration' },
+  { value: '6', label: 'Semesters' },
+  { value: '60', label: 'Seats' },
+  { value: '45%', label: 'Eligibility', restOnly: true },
+];
+const shot = (slug, n, alt) => ({ src: `/assets/img/programmes/${slug}-${n}.webp`, alt });
+export const programmeShowcase = [
+  {
+    id: 'pg', label: 'Postgraduate',
+    facts: ['AICTE approved', 'Bangalore University', 'Eligibility: 50%+ in degree and any one competitive entrance exam'],
+    cards: [
+      { slug: 'corporate-mba', name: 'Corporate MBA', sub: 'MBA + PGPM', icon: 'building2', href: '/programmes/corporate-mba/',
+        summary: PG_LONG, features: ['Additional certifications', 'Foreign language', 'IIM immersion programme'], stats: pgStats,
+        scenes: [shot('corporate-mba', 1, 'Glass office towers seen from street level'), shot('corporate-mba', 2, 'A team meeting around a boardroom table with laptops'), shot('corporate-mba', 3, 'Two colleagues celebrating at a shared desk')] },
+      { slug: 'global-mba', name: 'Global MBA', sub: 'MBA + PGPM', icon: 'globe', href: '/programmes/global-mba/',
+        summary: PG_LONG, features: ['Additional certifications', 'Foreign language', 'Foreign study trip', 'IIM immersion programme'], stats: pgStats,
+        scenes: [shot('global-mba', 1, 'City lights across the Earth at night, seen from orbit'), { src: '/assets/img/dubai-trip.webp', alt: 'IAME Global MBA students on their study trip to Dubai' }, shot('global-mba', 2, 'An aircraft wing above the clouds at sunset')] },
+      // CONFIRM: there is no Professional MBA page yet, so this card links to the programmes overview.
+      { slug: 'professional-mba', name: 'Professional MBA', sub: 'MBA + PGPM', icon: 'briefcaseBiz', href: '/programmes/',
+        summary: PG_LONG, features: ['IIM immersion programme'], stats: pgStats,
+        scenes: [shot('professional-mba', 1, 'A professional in a suit buttoning his jacket'), shot('professional-mba', 2, 'Colleagues discussing work over a laptop'), shot('professional-mba', 3, 'A manager presenting to her team on a screen')] },
+    ],
+    note: { icon: 'brain', tag: 'New', text: 'AI and Digital Transformation specialisation, available in the MBA programme',
+      label: 'MBA specialisations', items: ['Marketing', 'HR', 'Finance', 'Business Analytics', 'AI and Digital Transformation', 'Innovation and Entrepreneurship', 'Logistics and Supply Chain', 'Healthcare Management'] },
+  },
+  {
+    id: 'ug', label: 'Undergraduate',
+    facts: ['Bangalore University', 'Eligibility: PUC or equivalent (45%)'],
+    cards: [
+      // CONFIRM: the brochure says 45% in PUC; programmes (bba, bcom) eligibility.min says 40%.
+      { slug: 'bba', name: 'BBA', sub: 'Bachelor of Business Administration', icon: 'growth', href: '/programmes/bba/',
+        summary: 'Eligibility: PUC or equivalent with 45%.', features: ['AICTE approved', 'Bangalore University'], stats: ugStats,
+        scenes: [shot('bba', 1, 'Students working together on laptops'), shot('bba', 2, 'A class planning a project with sticky notes on a whiteboard'), shot('bba', 3, 'Students talking around a table')] },
+      { slug: 'bcom', name: 'BCom', sub: 'Bachelor of Commerce', icon: 'calculator', href: '/programmes/bcom/',
+        summary: 'Eligibility: PUC or equivalent with 45%.', features: ['Bangalore University'], stats: ugStats,
+        scenes: [shot('bcom', 1, 'A calculator on a desk covered in accounts and receipts'), shot('bcom', 2, 'A laptop showing a sales analytics dashboard'), shot('bcom', 3, 'A share price chart on a trading screen')] },
+    ],
+    // The brochure prints one specialisation bar under both UG cards.
+    note: { label: 'Specialisations', items: ['Marketing', 'Human Resources', 'Finance', 'Business Analytics'] },
+  },
+];
+
+// ─── Home page "Why IAME" (Dec 2026 redesign) ─────────────────────────────────
+// From the 2027–28 brochure's "Why IAME" page: four figures, then six steps drawn as an animated flowchart.
+export const whyIameSection = {
+  title: 'Your career. Your city.', titleEm: 'Your campus.',
+  stats: [
+    { count: 19, unit: 'years', label: 'of academic excellence' }, // same figure as quickStats (hero)
+    { count: 7, unit: 'States', label: 'students come from' }, // CONFIRM
+    { prefix: '₹', count: 14, unit: 'LPA', label: 'highest package 2025' }, // matches placementYears[0].highest
+    { prefix: '₹', count: 6.5, unit: 'LPA', label: 'average package 2025' }, // CONFIRM: placementYears 2024–25 average is 5.6
+  ],
+  steps: [
+    { icon: 'chartBar', title: 'Job-ready from semester 1', text: 'Pre-placement training starts in your first semester, with aptitude tests, mock interviews and more.' },
+    { icon: 'laptopUser', title: 'Paid internships', text: 'Earn while you learn: a stipend of up to ₹20K per month.' },
+    // CONFIRM: the scholarships page and `scholarships` say merit awards go up to 50% of tuition.
+    { icon: 'handCap', title: 'Scholarships and loans', text: 'Merit scholarships up to 100%, semester-wise payment and education loans.' },
+    { icon: 'handshake', title: 'Corporate connect', text: 'Meet corporate leaders, intern with real companies and get job leads from our placement team, all before you graduate.' },
+    { icon: 'lightbulb', title: 'Learn from industry', text: 'Industrial visits, live projects and sessions by industry experts.' },
+    { icon: 'building', title: 'Stay on campus', text: 'Separate hostels for boys and girls, with dining and kitchen facilities.' },
+  ],
+};
+
 export const addressOneLine = `${site.address.line1}, ${site.address.line2}, ${site.address.line3}, ${site.address.city} – ${site.address.pin}, ${site.address.state}`;
 
 // ─── Fees shared across programmes ───────────────────────────────────────────
