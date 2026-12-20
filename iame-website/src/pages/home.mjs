@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
-import { site, quickStats, programmeShowcase, whyIameSection, journey, scholarships, placementYears, placementStories, recruiters, testimonials, leadership, events, inr } from '../data.mjs';
-import { esc, head, tracker, logoWall, ctaSection, waLink, BUILD_DATE, applyBtn, applyNudge } from '../layout.mjs';
+import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, journey, scholarships, placementYears, placementStories, testimonials, leadership, events, inr } from '../data.mjs';
+import { esc, head, tracker, ctaSection, waLink, BUILD_DATE, applyBtn } from '../layout.mjs';
 
 export function reachBlock({ contactLink = true } = {}) {
   return `
@@ -121,11 +121,11 @@ export function morphCard(c) {
   <div class="rmc-frame">
     ${c.scenes.map((sc, j) => `<img class="rmc-slide" src="${sc.src}" alt="${j ? '' : esc(sc.alt)}" data-alt="${esc(sc.alt)}"${j ? ' aria-hidden="true"' : ''} width="900" height="1100" loading="lazy" decoding="async" draggable="false">`).join('')}
     <div class="rmc-scrim"></div>
-    <div class="rmc-ctl">
+    <div class="rmc-ctl">${n > 1 ? `
       <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo">${rmcArrow('M10 3.5 5.5 8l4.5 4.5')}</button>
       <button type="button" class="rmc-arrow rmc-next" aria-label="Next photo">${rmcArrow('M6 3.5 10.5 8 6 12.5')}</button>
       <div class="rmc-dots">${c.scenes.map((_, j) => `<button type="button" class="rmc-dot" aria-label="Show photo ${j + 1} of ${n}" aria-current="${j ? 'false' : 'true'}"></button>`).join('')}</div>
-    </div>
+    ` : ''}</div>
   </div>
   <div class="rmc-live rmc-icon" aria-hidden="true">${icon(c.icon)}</div>
   ${ink(`<span class="rmc-t">${name}</span>`, ' data-rmc-title')}
@@ -169,6 +169,94 @@ function programmesShowcase() {
 </section>`;
 }
 
+// "Our campus": a slowly turning 3D ring of campus photos above a low podium (the Obsidian Blade gallery, but on a
+// timer instead of scroll), then the copy, four figures and eight facilities. /assets/js/campus-ring.js turns the
+// ring. The markup already places every photo in its resting pose, so without JavaScript, or with reduced motion,
+// the ring simply stands still with the first photo in front.
+const RING_LEAN = 38, RING_FOG = 0.5; // keep in step with campus-ring.js
+const ringPose = (deg) => {
+  const a = (deg * Math.PI) / 180, s = Math.sin(a), c = Math.cos(a);
+  return `--s:${s.toFixed(4)};--c:${c.toFixed(4)};--g:${(RING_LEAN * s).toFixed(2)};--fog:${(((1 - c) / 2) * RING_FOG).toFixed(3)}`;
+};
+function campusSection() {
+  const t = campusTour, n = t.slides.length;
+  const years = quickStats.find((q) => /years/i.test(q.label));
+  const rate = quickStats.find((q) => /placement/i.test(q.label));
+  const stats = [
+    [years.count, '', 'Years of excellence'],
+    [programmeShowcase.reduce((k, g) => k + g.cards.length, 0), '', 'Programmes'],
+    [placementYears[0].recruiters, '+', 'Recruiting partners'],
+    [rate.count, rate.suffix, 'Placement rate'],
+  ];
+  return `
+<section class="section section--alt ctour" id="campus" aria-labelledby="ctour-title">
+  <div class="container ctour__grid">
+    <div class="ctour__stage" data-cring>
+      <div class="cring">
+        <ul class="cring__ring" aria-label="Photos of the IAME campus">${t.slides.map((s, i) => `
+          <li class="cring__card" style="${ringPose((360 / n) * i)}">
+            <figure class="cring__photo">
+              <img src="/assets/img/campus-tour/${s.src}" alt="${esc(s.alt)}" width="600" height="800" loading="lazy" decoding="async" draggable="false">
+              <figcaption class="cring__cap"><span class="cring__tag">${esc(s.tag)}</span><span class="cring__t">${esc(s.title)}</span></figcaption>
+            </figure>
+          </li>`).join('')}
+        </ul>
+      </div>
+      <span class="cring__podium" aria-hidden="true"></span>
+      <button type="button" class="cring__toggle" aria-pressed="false" hidden>${icon('pause', 'ic-sm cring__ic-pause')}${icon('play', 'ic-sm cring__ic-play')}<span class="sr">Pause the campus photos</span></button>
+    </div>
+    <div class="ctour__copy">
+      <p class="ctour__eyebrow">${esc(t.eyebrow)}</p>
+      <h2 class="ctour__title" id="ctour-title">${esc(t.title)} <em>${esc(t.titleEm)}</em></h2>
+      <p class="ctour__text">${esc(t.text)}</p>
+      <ul class="ctour__stats">${stats.map(([v, suf, l]) => `
+        <li><b><span data-count="${v}">${v}</span>${esc(suf || '')}</b><span>${esc(l)}</span></li>`).join('')}
+      </ul>
+      <ul class="ctour__pts">${t.points.map((p) => `
+        <li><span class="ctour__tick">${icon('check')}</span>${esc(p)}</li>`).join('')}
+      </ul>
+      <a class="ctour__link" href="${t.link.href}">${esc(t.link.label)} ${icon('arrowRight', 'ic-sm')}</a>
+    </div>
+  </div>
+</section>`;
+}
+
+// "Built on recognised foundations": the blue academic-status card, then one card per approving body.
+function accreditationsSection() {
+  const a = accreditations, s = a.status;
+  return `
+<section class="section accr" id="accreditations" aria-labelledby="accr-title">
+  <div class="container">
+    <div class="accr__head">
+      <p class="eyebrow">${esc(a.eyebrow)}</p>
+      <h2 class="accr__title" id="accr-title">${esc(a.title)} <em>${esc(a.titleEm)}</em> ${esc(a.titleEnd)}</h2>
+      <p class="accr__lead">${esc(a.lead)}</p>
+    </div>
+    <div class="accr__grid">
+      <article class="astatus reveal" aria-labelledby="astatus-title">
+        <span class="astatus__rings" aria-hidden="true"></span>
+        <p class="astatus__tag"><span class="astatus__ic">${icon('landmark')}</span>${esc(s.tag)}</p>
+        <h3 class="astatus__t" id="astatus-title">${esc(s.title)} <em>${esc(s.titleEm)}</em></h3>
+        <p class="astatus__x">${esc(s.text)}</p>
+        <ul class="astatus__pts">${s.points.map(([b, t]) => `<li><b>${esc(b)}</b> — ${esc(t)}</li>`).join('')}</ul>
+        <ul class="astatus__stats">${s.stats.map(([n, l]) => `<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('')}</ul>
+      </article>
+      <ul class="accr__list">${a.bodies.map((b, i) => `
+        <li class="abody reveal" style="--i:${i + 1}">
+          <img class="abody__wm" src="/assets/img/accreditations/${b.logo}" alt="" width="${b.w}" height="${b.h}" loading="lazy" decoding="async">
+          <span class="abody__logo"><img src="/assets/img/accreditations/${b.logo}" alt="" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></span>
+          <div class="abody__txt">
+            <h3 class="abody__n">${esc(b.name)}</h3>
+            <p class="abody__f">${esc(b.full)}</p>
+            <span class="abody__badge abody__badge--${b.tone}">${esc(b.status)}</span>
+          </div>
+        </li>`).join('')}
+      </ul>
+    </div>
+  </div>
+</section>`;
+}
+
 // "Why IAME": four brochure figures, then the six-step flowchart. /assets/js/why-flow.js draws the rail,
 // pops each node as the line reaches it and sends a small dot along it; without it, everything is shown as is.
 function whySection() {
@@ -198,9 +286,36 @@ function whySection() {
 </section>`;
 }
 
-export default function home() {
-  const py = placementYears[0];
+// "Placements": an editorial photo with a text card overlapping its lower-left corner (after Yale's home-page
+// feature), and the old site's "Our Placement Partners" grid beside it: same 20 logos, same order, in colour.
+function placementsSection() {
+  const p = placementSpotlight, py = placementYears[0];
+  return `
+<section class="section pspot" id="placements" aria-labelledby="pspot-title">
+  <div class="container pspot__grid">
+    <div class="pspot__media reveal">
+      <figure class="pspot__photo">
+        <img src="/assets/img/${p.img.src}" alt="${esc(p.img.alt)}" width="${p.img.w}" height="${p.img.h}" loading="lazy" decoding="async">
+        <a class="pspot__tab" href="${p.tab.href}" data-track="placement_report_download" data-where="home_placements">${esc(p.tab.label)}</a>
+      </figure>
+      <div class="pspot__card">
+        <p class="pspot__eyebrow">${esc(p.eyebrow)}</p>
+        <h2 class="pspot__title" id="pspot-title">${esc(p.title)}</h2>
+        <p class="pspot__text">Training from your first semester, then recruiters on campus. In ${py.year}, ${py.placed} of ${py.eligible} eligible students were placed, with offers of up to ₹${py.highest} LPA.</p>
+        <a class="pspot__btn" href="${p.button.href}" data-track="placements_cta" data-where="home_placements">${esc(p.button.label)}</a>
+      </div>
+    </div>
+    <div class="pspot__partners">
+      <h3 class="pspot__h">${esc(p.partnersTitle)}</h3>
+      <ul class="pspot__logos">${p.partners.map(([n, f]) => `
+        <li><img src="/assets/img/logos/${f}" alt="${esc(n)}" width="200" height="80" loading="lazy" decoding="async"></li>`).join('')}
+      </ul>
+    </div>
+  </div>
+</section>`;
+}
 
+export default function home() {
   const body = `
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
@@ -231,9 +346,15 @@ export default function home() {
   </div>
 </section>
 
+${accreditationsSection()}
+
 ${programmesShowcase()}
 
+${campusSection()}
+
 ${whySection()}
+
+${placementsSection()}
 
 <section class="section">
   <div class="container" data-tabs>
@@ -249,24 +370,6 @@ ${whySection()}
     ${head({ eyebrow: 'Scholarships & loans', title: 'Find out what you’ll <em>actually pay</em>', lead: 'Four IAME scholarships, government schemes and education-loan help. Answer five quick questions to see what you may qualify for.', action: `<a class="btn btn--brand" href="/scholarships/#finder" data-track="scholarship_cta">Check what you may get ${icon('arrowRight')}</a>` })}
     ${scholarshipCards(false)}
     <p class="small mt-24">Also see: <a class="link" href="/scholarships/#calculator">Fee-after-scholarship calculator</a> · <a class="link" href="/scholarships/#loans">Education loans</a> · <a class="link" href="/student-life/hostel/">Hostel fees</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    ${head({ eyebrow: `Placements · ${py.year}`, title: 'Where IAME graduates <em>go to work</em>', action: `<a class="btn btn--outline" href="/placements/">Placement report ${icon('arrowRight')}</a>` })}
-    <div class="kpis">
-      <div class="kpi"><b>₹${py.highest} LPA</b><span>Highest package</span></div>
-      <div class="kpi"><b>₹${py.average} LPA</b><span>Average package</span></div>
-      <div class="kpi"><b>₹${py.median} LPA</b><span>Median package</span></div>
-      <div class="kpi"><b>${py.placed}</b><span>Students placed</span></div>
-      <div class="kpi"><b>${py.recruiters}</b><span>Recruiters on campus</span></div>
-    </div>
-    <h3 class="h4 mt-48" style="margin-bottom:16px">Our recruiters and placement partners</h3>
-    ${logoWall(recruiters, { limit: 12 })}
-    <h3 class="h4 mt-48" style="margin-bottom:16px">Recent success stories</h3>
-    ${storiesBlock(placementStories, 3)}
-    ${applyNudge('Join the next batch that gets placed.', { where: 'home_placements', extra: `<a class="link" href="/placements/">See all placement figures ${icon('arrowRight', 'ic-sm')}</a>` })}
   </div>
 </section>
 
@@ -312,6 +415,6 @@ ${ctaSection()}
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
     description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
-    scripts: ['morph-card.js', 'why-flow.js'],
+    scripts: ['morph-card.js', 'campus-ring.js', 'why-flow.js'],
   }];
 }

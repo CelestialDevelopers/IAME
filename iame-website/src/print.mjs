@@ -5,16 +5,16 @@ import { esc, fmtDate } from './layout.mjs';
 const css = `
 @page { size: A4; margin: 18mm 16mm; }
 * { box-sizing: border-box; }
-body { font: 10.5pt/1.55 'Manrope', system-ui, sans-serif; color: #2B3649; margin: 0; }
-h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #0E1A2F; margin: 0; }
-h1 { font-size: 34pt; line-height: 1.05; }
-h1 em, h2 em { color: #1D4C9A; }
-h2 { font-size: 20pt; margin: 22pt 0 8pt; padding-top: 8pt; border-top: 1px solid #E4DED2; }
+body { font: 10.5pt/1.55 'Geist', system-ui, sans-serif; color: #2B3649; margin: 0; }
+h1, h2 { font-family: 'Geist', system-ui, sans-serif; font-weight: 600; letter-spacing: -.02em; color: #0E1A2F; margin: 0; }
+h1 { font-size: 28pt; line-height: 1.1; }
+h1 em, h2 em { font-family: 'Literata', Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: 0; color: #1D4C9A; }
+h2 { font-size: 16pt; margin: 22pt 0 8pt; padding-top: 8pt; border-top: 1px solid #E4DED2; }
 h3 { font-size: 11pt; color: #0E1A2F; margin: 14pt 0 4pt; }
 p { margin: 0 0 6pt; }
 .top { display: flex; align-items: center; gap: 12px; padding-bottom: 12pt; border-bottom: 2px solid #0E1A2F; margin-bottom: 18pt; }
 .top img { width: 42px; }
-.top b { font-family: 'Instrument Serif', serif; font-size: 20pt; font-weight: 400; color: #0E1A2F; display: block; line-height: 1; }
+.top b { font-family: 'Geist', system-ui, sans-serif; font-size: 17pt; font-weight: 600; color: #0E1A2F; display: block; line-height: 1; }
 .top span { font-size: 8pt; color: #5B6476; }
 .eyebrow { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: #1D4C9A; font-weight: 700; margin-bottom: 6pt; }
 .lead { font-size: 12pt; color: #2B3649; margin-top: 8pt; }
@@ -27,7 +27,7 @@ tfoot td { font-weight: 700; color: #0E1A2F; background: #F7F4EE; }
 ul { margin: 4pt 0 8pt; padding-left: 14pt; } li { margin: 2pt 0; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
 .box { border: 1px solid #E4DED2; border-radius: 6pt; padding: 8pt 10pt; }
-.box b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 18pt; color: #0E1A2F; line-height: 1.1; }
+.box b { display: block; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; font-size: 15pt; color: #0E1A2F; line-height: 1.1; }
 .box span { font-size: 8pt; color: #5B6476; }
 .foot { margin-top: 20pt; padding-top: 8pt; border-top: 1px solid #E4DED2; font-size: 8pt; color: #5B6476; }
 .pb { page-break-before: always; }
@@ -35,7 +35,7 @@ ul { margin: 4pt 0 8pt; padding-left: 14pt; } li { margin: 2pt 0; }
 `;
 
 const shell = (title, inner) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;700&display=swap"><style>${css}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Literata:opsz,wght@7..72,400&display=swap"><style>${css}</style></head><body>
 <div class="top"><img src="../public/assets/img/iame-logo.png" alt=""><div><b>IAME</b><span>${esc(site.name)} · Bengaluru · Est. ${site.established}</span></div></div>
 ${inner}
 <p class="foot">${esc(addressOneLine)} · ${site.phone} · ${site.email} · iame.edu.in<br>Affiliated to Bangalore University · Approved by AICTE. Fees and dates apply to the ${site.intakeYear} intake and may be revised. See iame.edu.in for the latest.</p>

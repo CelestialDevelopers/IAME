@@ -4,7 +4,7 @@
    At rest a card is a dark, full-bleed photo: icon and Explore pill on top, title, then four stats along the bottom.
    Hover it (or tab to it, or tap it) and it turns light: the photo insets into a rounded frame that becomes a carousel,
    the title moves under it and grows, the pill drops to the bottom right as a solid button, three stats sit beside it,
-   and the course details and carousel controls settle in last.
+   and the course details and carousel controls (only when it has more than one photo) settle in last.
 
    How the morph works: both faces are laid out for real, in flow, as hidden "ghost" layouts inside the card (the markup
    comes from src/pages/home.mjs). Their boxes are measured, and every live layer is driven between its two boxes from
@@ -219,15 +219,18 @@
       tg.s = index;
       kick();
     }
-    function go(d) { setIndex(index + d); }
+    // A card with one photo has no controls, and the arrow keys leave it alone.
+    function go(d) { if (n > 1) setIndex(index + d); }
     function goTo(j) {
       var cur = ((index % n) + n) % n, d = j - cur;
       if (d > n / 2) d -= n;
       if (d < -n / 2) d += n;
       setIndex(index + d);
     }
-    one('.rmc-prev').addEventListener('click', function () { go(-1); });
-    one('.rmc-next').addEventListener('click', function () { go(1); });
+    if (n > 1) {
+      one('.rmc-prev').addEventListener('click', function () { go(-1); });
+      one('.rmc-next').addEventListener('click', function () { go(1); });
+    }
     L.dots.forEach(function (d, j) { d.addEventListener('click', function () { goTo(j); }); });
 
     // ---- interaction -------------------------------------------------------------------

@@ -1,5 +1,21 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { icon } from './icons.mjs';
 import { site, addressOneLine, programmes, announcements, campusPages, inr } from './data.mjs';
+
+// Cache-busting: stamp each CSS/JS link with a short hash of the file, so browsers fetch it again whenever it
+// changes instead of pairing fresh HTML with a stale cached copy. data.js is generated from data.mjs, so it
+// takes that file's hash.
+const SRC = new URL('../', import.meta.url);
+const versions = new Map();
+export function asset(path) {
+  if (!versions.has(path)) {
+    const file = new URL('public' + path, SRC);
+    const from = existsSync(file) ? file : new URL('src/data.mjs', SRC);
+    versions.set(path, createHash('sha1').update(readFileSync(from)).digest('hex').slice(0, 8));
+  }
+  return `${path}?v=${versions.get(path)}`;
+}
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const BUILD_DATE = '2026-12-01';
@@ -282,8 +298,8 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <link rel="icon" href="/assets/img/iame-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Literata:opsz,wght@7..72,400&display=swap">
+<link rel="stylesheet" href="${asset('/assets/css/site.css')}">
 ${lds.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body class="${bodyClass}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
@@ -292,9 +308,9 @@ ${header(path)}
 ${body}
 </main>
 ${footer()}
-<script src="/assets/js/data.js"></script>
-<script src="/assets/js/site.js"></script>
-${scripts.map((s) => `<script src="/assets/js/${s}"></script>`).join('\n')}
+<script src="${asset('/assets/js/data.js')}"></script>
+<script src="${asset('/assets/js/site.js')}"></script>
+${scripts.map((s) => `<script src="${asset('/assets/js/' + s)}"></script>`).join('\n')}
 </body>
 </html>`;
 }

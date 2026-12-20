@@ -53,7 +53,7 @@ and contextual buttons after fees, scholarships and placement figures. Every cli
 
 **"Clear" theme, light.** White pages with soft grey-blue alternate sections (`#F6F8FC`), deep navy text (`#0B1530`),
 **IAME blue** from the logo (`#1F4FD8`) for links and brand accents, and one warm orange (`#D1430F`) used only for Apply Now
-(white text on it passes WCAG AA). Two typefaces: Plus Jakarta Sans for headings and Inter for everything else.
+(white text on it passes WCAG AA). One type pairing: Geist (sans) for everything, and Literata (serif) only for the accent words in headings (their `<em>`). Both are free (SIL OFL) and load from Google Fonts; the PDFs use the same pair.
 Cards use thin borders and soft shadows; recruiter logos are greyscale until hovered; the header shrinks on scroll.
 
 **Subtle motion only.** Sections fade in once, placement counters count up, and the announcement ticker scrolls.

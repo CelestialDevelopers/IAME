@@ -65,10 +65,36 @@ export const quickStats = [
   { icon: 'trendingUp', count: 92, suffix: '%', label: 'Placement rate' }, // CONFIRM: placementYears 2024–25 gives 48 of 55 = 87%
 ];
 
+// ─── Home page "Built on recognised foundations" (between the quick stats and Our Programmes) ─
+// `status` is the blue card on the left. Its copy is PLACEHOLDER text carried over from the design reference
+// (IAME is affiliated to Bangalore University, not autonomous): replace it before launch. // CONFIRM
+// `bodies` are the three approval cards; logos live in /assets/img/accreditations/.
+export const accreditations = {
+  eyebrow: 'Approvals & affiliations',
+  title: 'Built on', titleEm: 'recognised', titleEnd: 'foundations.',
+  lead: 'IAME is approved by AICTE, recognised by the Government of Karnataka and affiliated to Bangalore University, so the degree you earn here counts for jobs, government exams and higher studies, in India and abroad.',
+  status: {
+    tag: 'Academic status',
+    title: 'Autonomous', titleEm: 'Institute.',
+    text: 'Autonomy lets us update curricula with the industry — faster, sharper and more relevant than a fixed syllabus.',
+    points: [
+      ['Own curriculum', 'designed with industry and revised as it changes'],
+      ['Own examinations & evaluation', 'continuous, skill-based assessment'],
+      ['New electives & certifications', 'introduced without waiting for a syllabus cycle'],
+    ],
+    stats: [['A+++', 'Rated B-school'], ['20+', 'Years of excellence'], ['6', 'Institutions']],
+  },
+  bodies: [
+    { name: 'AICTE', full: 'All India Council for Technical Education, Govt. of India', status: 'Approved', tone: 'ok', logo: 'aicte.webp', w: 360, h: 360 }, // VERIFIED (see site.approvals)
+    { name: 'Govt. of Karnataka', full: 'State Government of Karnataka', status: 'Recognised', tone: 'ok', logo: 'karnataka-emblem.webp', w: 360, h: 323 }, // CONFIRM wording
+    { name: 'Bangalore University', full: 'Awards every IAME degree', status: 'Affiliated', tone: 'blue', logo: 'bangalore-university.webp', w: 348, h: 360 }, // VERIFIED
+  ],
+};
+
 // ─── Home page "Our Programmes" cards (Dec 2026 redesign) ────────────────────
 // Facts from the 2027–28 brochure, "Choose your program" (p. 3). Only the home page section reads this;
 // the programme pages still use `programmes` below. Stats with `restOnly` show on the dark face only.
-// Photos are placeholders (Unsplash, plus IAME's own Dubai trip photo) until IAME supplies its own.
+// One photo per card. The B.Com photo is still an Unsplash placeholder.
 const PG_LONG = 'Master’s in Business Administration + Postgraduate Programme in Management';
 const pgStats = [
   { value: '2 yrs', label: 'Duration' },
@@ -82,7 +108,7 @@ const ugStats = [
   { value: '60', label: 'Seats' },
   { value: '45%', label: 'Eligibility', restOnly: true },
 ];
-const shot = (slug, n, alt) => ({ src: `/assets/img/programmes/${slug}-${n}.webp`, alt });
+const shot = (file, alt) => ({ src: `/assets/img/programmes/${file}.webp`, alt });
 export const programmeShowcase = [
   {
     id: 'pg', label: 'Postgraduate',
@@ -90,14 +116,14 @@ export const programmeShowcase = [
     cards: [
       { slug: 'corporate-mba', name: 'Corporate MBA', sub: 'MBA + PGPM', icon: 'building2', href: '/programmes/corporate-mba/',
         summary: PG_LONG, features: ['Additional certifications', 'Foreign language', 'IIM immersion programme'], stats: pgStats,
-        scenes: [shot('corporate-mba', 1, 'Glass office towers seen from street level'), shot('corporate-mba', 2, 'A team meeting around a boardroom table with laptops'), shot('corporate-mba', 3, 'Two colleagues celebrating at a shared desk')] },
+        scenes: [shot('corporate-mba', 'A student presenting a marketing strategy and business plan on a whiteboard to classmates around a meeting table')] },
       { slug: 'global-mba', name: 'Global MBA', sub: 'MBA + PGPM', icon: 'globe', href: '/programmes/global-mba/',
         summary: PG_LONG, features: ['Additional certifications', 'Foreign language', 'Foreign study trip', 'IIM immersion programme'], stats: pgStats,
-        scenes: [shot('global-mba', 1, 'City lights across the Earth at night, seen from orbit'), { src: '/assets/img/dubai-trip.webp', alt: 'IAME Global MBA students on their study trip to Dubai' }, shot('global-mba', 2, 'An aircraft wing above the clouds at sunset')] },
+        scenes: [shot('global-mba', 'IAME Global MBA students on the beach in Dubai, with the Atlantis hotel behind them')] },
       // CONFIRM: there is no Professional MBA page yet, so this card links to the programmes overview.
       { slug: 'professional-mba', name: 'Professional MBA', sub: 'MBA + PGPM', icon: 'briefcaseBiz', href: '/programmes/',
         summary: PG_LONG, features: ['IIM immersion programme'], stats: pgStats,
-        scenes: [shot('professional-mba', 1, 'A professional in a suit buttoning his jacket'), shot('professional-mba', 2, 'Colleagues discussing work over a laptop'), shot('professional-mba', 3, 'A manager presenting to her team on a screen')] },
+        scenes: [shot('professional-mba', 'Three students in business suits reading IAME brochures in a campus corridor')] },
     ],
     note: { icon: 'brain', tag: 'New', text: 'AI and Digital Transformation specialisation, available in the MBA programme',
       label: 'MBA specialisations', items: ['Marketing', 'HR', 'Finance', 'Business Analytics', 'AI and Digital Transformation', 'Innovation and Entrepreneurship', 'Logistics and Supply Chain', 'Healthcare Management'] },
@@ -109,15 +135,35 @@ export const programmeShowcase = [
       // CONFIRM: the brochure says 45% in PUC; programmes (bba, bcom) eligibility.min says 40%.
       { slug: 'bba', name: 'BBA', sub: 'Bachelor of Business Administration', icon: 'growth', href: '/programmes/bba/',
         summary: 'Eligibility: PUC or equivalent with 45%.', features: ['AICTE approved', 'Bangalore University'], stats: ugStats,
-        scenes: [shot('bba', 1, 'Students working together on laptops'), shot('bba', 2, 'A class planning a project with sticky notes on a whiteboard'), shot('bba', 3, 'Students talking around a table')] },
+        scenes: [shot('bba', 'Students laughing together over laptops at a table')] },
       { slug: 'bcom', name: 'BCom', sub: 'Bachelor of Commerce', icon: 'calculator', href: '/programmes/bcom/',
         summary: 'Eligibility: PUC or equivalent with 45%.', features: ['Bangalore University'], stats: ugStats,
-        scenes: [shot('bcom', 1, 'A calculator on a desk covered in accounts and receipts'), shot('bcom', 2, 'A laptop showing a sales analytics dashboard'), shot('bcom', 3, 'A share price chart on a trading screen')] },
+        scenes: [shot('bcom-1', 'A calculator on a desk covered in accounts and receipts')] },
     ],
     // The brochure prints one specialisation bar under both UG cards.
     note: { label: 'Specialisations', items: ['Marketing', 'Human Resources', 'Finance', 'Business Analytics'] },
   },
 ];
+
+// ─── Home page "Our campus" (after Our Programmes) ────────────────────────────
+// Left: a 3D ring of campus photos that turns on its own (/assets/js/campus-ring.js). Right: copy, four figures and
+// eight facilities. The four figures are taken from quickStats, programmeShowcase and placementYears in home.mjs,
+// so they always match the rest of the page. Photos live in /assets/img/campus-tour/ (600×800, 3:4).
+export const campusTour = {
+  eyebrow: 'Our campus',
+  title: 'A campus built for ambition, where learning meets', titleEm: 'nature.',
+  text: 'Tucked away in lush greenery, the IAME campus gives you room to learn, live and grow. Smart classrooms, a well-stocked library and a modern computer lab set the stage for great learning, while the gym, swimming pool, sports courts and yoga and meditation sessions help you recharge. With separate hostels for boys and girls and dedicated college transport, everything you need is right here, waiting for you.',
+  // Two columns of four: the first four fill the left column, the last four the right.
+  points: ['Smart learning spaces', 'Library & computer lab', 'Separate hostels', 'Campus in nature', 'Gym and swimming pool', 'Grounds and courts', 'Yoga and meditation', 'College transport'],
+  link: { href: '/student-life/', label: 'Explore campus life' },
+  slides: [
+    { src: 'main-building.webp', tag: 'Campus', title: 'The main building', alt: 'The IAME main building, with lawns in front and palm trees behind' },
+    { src: 'classroom.webp', tag: 'Learning', title: 'Smart classrooms', alt: 'A tiered classroom with a projector and warm ceiling lights' },
+    { src: 'games-lounge.webp', tag: 'Recreation', title: 'Games lounge', alt: 'Students in formal wear playing foosball in the games lounge' },
+    { src: 'garden-walk.webp', tag: 'Nature', title: 'Garden walkways', alt: 'A paved path through lawns, flower beds and coconut palms on campus' },
+    { src: 'campus-gate.webp', tag: 'Campus life', title: 'Between classes', alt: 'Students in formal wear walking in through the campus gate' },
+  ],
+};
 
 // ─── Home page "Why IAME" (Dec 2026 redesign) ─────────────────────────────────
 // From the 2027–28 brochure's "Why IAME" page: four figures, then six steps drawn as an animated flowchart.
@@ -137,6 +183,29 @@ export const whyIameSection = {
     { icon: 'handshake', title: 'Corporate connect', text: 'Meet corporate leaders, intern with real companies and get job leads from our placement team, all before you graduate.' },
     { icon: 'lightbulb', title: 'Learn from industry', text: 'Industrial visits, live projects and sessions by industry experts.' },
     { icon: 'building', title: 'Stay on campus', text: 'Separate hostels for boys and girls, with dining and kitchen facilities.' },
+  ],
+};
+
+// ─── Home page "Placements" (after Why IAME) ─────────────────────────────────
+// Left: a photo with an overlapping text card (editorial layout). Right: the placement-partner grid from the old
+// site's home page, same 20 logos in the same order (files in /assets/img/logos/). home.mjs builds the card's
+// figures from placementYears[0], so they always match the rest of the site.
+export const placementSpotlight = {
+  eyebrow: 'Placements & careers',
+  title: 'Where our graduates go to work',
+  img: { src: 'computer-lab.webp', w: 500, h: 600, alt: 'IAME students in formal wear working on laptops in the computer lab' }, // the old site's placement photo
+  button: { href: '/placements/', label: 'See placements' },
+  tab: { href: '/assets/docs/placement-report.pdf', label: 'Placement report' },
+  partnersTitle: 'Our Placement Partners',
+  // VERIFIED: the old home page's "Our Placement Partners" grid, in its order.
+  partners: [
+    ['Wipro', 'wipro.png'], ['American Express', 'americanexpress.png'], ['Capgemini', 'capgemini.png'],
+    ['Deutsche Bank', 'deutsche-1.png'], ['Future Group', 'future_group.png'], ['Google', 'google-1.png'],
+    ['HCL Technologies', 'hcl_technologies.png'], ['HDFC Bank', 'hdfc_bank-1.png'], ['Hindustan Unilever', 'hindustan_unilever.png'],
+    ['HSBC', 'hsbc-3.png'], ['IBM', 'ibm.png'], ['ICICI Bank', 'icicibank.png'],
+    ['ICICI Lombard', 'icici_lombard.png'], ['Infosys', 'infosys.png'], ['JP Morgan Chase', 'jp_morgan_chase_co.png'],
+    ['Northern Trust', 'northern_trust.png'], ['Oracle', 'oracle.png'], ['Reliance Industries', 'reliance_industryltd.png'],
+    ['Seventh Sense', 'seventh_sense.png'], ['Thomson Reuters', 'thomson_reuters.png'],
   ],
 };
 
