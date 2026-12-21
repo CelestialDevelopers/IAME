@@ -157,7 +157,7 @@ function admin() {
         <label class="field field--full"><span>Text <i>(keep it under 90 characters)</i></span><input name="text" required maxlength="140"></label>
         <label class="field field--full"><span>Link <i>(page, PDF or form: optional)</i></span><input name="link" placeholder="/apply/ or /assets/docs/file.pdf or https://…"></label>
         <label class="field"><span>Label</span><select name="label"><option>New</option><option>Last date</option><option>Event</option><option>Result</option><option>Notice</option><option>Placement</option></select></label>
-        <label class="field"><span>Label colour <i>(optional)</i></span><input name="color" type="color" value="#1D4C9A"><label class="check mt-8"><input type="checkbox" name="useColor"><span>Use custom colour</span></label></label>
+        <label class="field"><span>Label colour <i>(optional)</i></span><input name="color" type="color" value="#7F6226"><label class="check mt-8"><input type="checkbox" name="useColor"><span>Use custom colour</span></label></label>
         <label class="field"><span>Start date</span><input name="start" type="date" required></label>
         <label class="field"><span>End date <i>(auto-expires after this day)</i></span><input name="end" type="date" required></label>
       </div>
@@ -190,7 +190,7 @@ function notFound() {
 export function sitemapPage(pages) {
   const c = crumbs([['Home', '/'], ['Sitemap', '/sitemap/']]);
   const groups = [
-    ['Main', ['/', '/placements/', '/events/', '/apply/', '/application-status/']],
+    ['Main', ['/', '/placements/', '/events/', '/apply/', '/application-status/', '/brochure/']],
     ['About Us', ['/about/', '/about/leadership/', '/about/faculty/', '/about/guest-lectures/']],
     ['Programs', ['/programmes/', ...pages.filter((p) => p.path.startsWith('/programmes/') && p.path !== '/programmes/').map((p) => p.path), '/scholarships/']],
     ['Student Life', ['/student-life/', ...pages.filter((p) => p.path.startsWith('/student-life/') && p.path !== '/student-life/').map((p) => p.path)]],

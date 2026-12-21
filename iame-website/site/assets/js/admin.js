@@ -37,7 +37,7 @@
     $('[data-a-form-title]').textContent = a ? 'Edit announcement' : 'New announcement';
     var t = U.todayISO(), in30 = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
     f.text.value = a ? a.text : ''; f.link.value = a ? a.link || '' : ''; f.label.value = a ? a.label : 'New';
-    f.useColor.checked = !!(a && a.color); f.color.value = (a && a.color) || '#1D4C9A';
+    f.useColor.checked = !!(a && a.color); f.color.value = (a && a.color) || '#7F6226';
     f.start.value = a ? a.start : t; f.end.value = a ? a.end : in30;
     f.pinned.checked = !!(a && a.pinned); f.critical.checked = !!(a && a.critical);
     $('[data-form-msg]', f).textContent = ''; f.text.focus();

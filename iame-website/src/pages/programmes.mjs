@@ -4,7 +4,7 @@ import { esc, head, pageHero, crumbs, tracker, faq, faqLd, programmeCard, logoWa
 import { storiesBlock } from './home.mjs';
 
 // Light-theme fee palette (kept in step with programme.js)
-const feeColors = ['#1F4FD8', '#5B8DEF', '#9DBCF7', '#0E7490', '#94A3B8'];
+const feeColors = ['#0E1A2B', '#C8A96A', '#7F6226', '#5C6B82', '#D9CBB0'];
 
 const diffLinks = {
   sparkles: '/about/#crest', heart: '/placements/#training', briefcase: '/about/faculty/', target: '/about/guest-lectures/',
@@ -21,15 +21,15 @@ function seatRing(p) {
   <p class="eyebrow">Seat availability</p>
   <div class="seat">
     <div class="ring" role="img" aria-label="${left} of ${p.seats} seats remaining">
-      <svg viewBox="0 0 150 150"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0891B2"/></linearGradient></defs><circle cx="75" cy="75" r="${r}" fill="none" stroke="#E6EBF4" stroke-width="10"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * filled).toFixed(1)} ${c.toFixed(1)}"/></svg>
+      <svg viewBox="0 0 150 150"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7F6226"/><stop offset="1" stop-color="#C8A96A"/></linearGradient></defs><circle cx="75" cy="75" r="${r}" fill="none" stroke="#E8E0D0" stroke-width="10"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * filled).toFixed(1)} ${c.toFixed(1)}"/></svg>
       <div class="ring__c"><b>${left}</b><span>SEATS LEFT</span></div>
     </div>
     <div>
       <h3 class="h3">${left <= p.seats * 0.4 ? 'Limited seats: apply early' : 'Seats are filling up'}</h3>
       <ul class="seat__legend mt-16">
-        <li><span class="dot" style="background:linear-gradient(135deg,#1F4FD8,#0891B2)"></span>${p.seatsFilled} seats offered</li>
-        <li><span class="dot" style="background:#E6EBF4"></span>${left} seats open</li>
-        <li><span class="dot" style="background:transparent;border:1px solid #C9D2E3"></span>Total intake: <b>${p.seats}</b></li>
+        <li><span class="dot" style="background:linear-gradient(135deg,#7F6226,#C8A96A)"></span>${p.seatsFilled} seats offered</li>
+        <li><span class="dot" style="background:#E8E0D0"></span>${left} seats open</li>
+        <li><span class="dot" style="background:transparent;border:1px solid #D3C6AE"></span>Total intake: <b>${p.seats}</b></li>
       </ul>
       <p class="xsmall muted mt-16">Updated by the admissions office · as of ${fmtDate(BUILD_DATE)}</p>
     </div>

@@ -15,6 +15,7 @@ import admissionsPages from './src/pages/admissions.mjs';
 import lifePages from './src/pages/life.mjs';
 import institutePages from './src/pages/institute.mjs';
 import systemPages, { sitemapPage } from './src/pages/system.mjs';
+import brochurePage from './src/pages/brochure.mjs';
 import { printDocs } from './src/print.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -29,7 +30,7 @@ mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'public'), OUT, { recursive: true });
 
 // ── Pages ───────────────────────────────────────────────────────────────────
-const pages = [...home(), ...programmesPages(), ...scholarshipsPage(), ...admissionsPages(), ...lifePages(), ...institutePages(), ...systemPages()];
+const pages = [...home(), ...brochurePage(), ...programmesPages(), ...scholarshipsPage(), ...admissionsPages(), ...lifePages(), ...institutePages(), ...systemPages()];
 pages.push(sitemapPage(pages));
 
 const seen = new Set();

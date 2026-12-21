@@ -5,33 +5,33 @@ import { esc, fmtDate } from './layout.mjs';
 const css = `
 @page { size: A4; margin: 18mm 16mm; }
 * { box-sizing: border-box; }
-body { font: 10.5pt/1.55 'Geist', system-ui, sans-serif; color: #2B3649; margin: 0; }
-h1, h2 { font-family: 'Geist', system-ui, sans-serif; font-weight: 600; letter-spacing: -.02em; color: #0E1A2F; margin: 0; }
+body { font: 10.5pt/1.55 'Geist', system-ui, sans-serif; color: #3A4252; margin: 0; }
+h1, h2 { font-family: 'Geist', system-ui, sans-serif; font-weight: 600; letter-spacing: -.02em; color: #0E1A2B; margin: 0; }
 h1 { font-size: 28pt; line-height: 1.1; }
-h1 em, h2 em { font-family: 'Literata', Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: 0; color: #1D4C9A; }
+h1 em, h2 em { font-family: 'Literata', Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: 0; color: #7F6226; }
 h2 { font-size: 16pt; margin: 22pt 0 8pt; padding-top: 8pt; border-top: 1px solid #E4DED2; }
-h3 { font-size: 11pt; color: #0E1A2F; margin: 14pt 0 4pt; }
+h3 { font-size: 11pt; color: #0E1A2B; margin: 14pt 0 4pt; }
 p { margin: 0 0 6pt; }
-.top { display: flex; align-items: center; gap: 12px; padding-bottom: 12pt; border-bottom: 2px solid #0E1A2F; margin-bottom: 18pt; }
+.top { display: flex; align-items: center; gap: 12px; padding-bottom: 12pt; border-bottom: 2px solid #0E1A2B; margin-bottom: 18pt; }
 .top img { width: 42px; }
-.top b { font-family: 'Geist', system-ui, sans-serif; font-size: 17pt; font-weight: 600; color: #0E1A2F; display: block; line-height: 1; }
-.top span { font-size: 8pt; color: #5B6476; }
-.eyebrow { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: #1D4C9A; font-weight: 700; margin-bottom: 6pt; }
-.lead { font-size: 12pt; color: #2B3649; margin-top: 8pt; }
+.top b { font-family: 'Geist', system-ui, sans-serif; font-size: 17pt; font-weight: 600; color: #0E1A2B; display: block; line-height: 1; }
+.top span { font-size: 8pt; color: #5C6370; }
+.eyebrow { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: #7F6226; font-weight: 700; margin-bottom: 6pt; }
+.lead { font-size: 12pt; color: #3A4252; margin-top: 8pt; }
 table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; page-break-inside: auto; }
 tr { page-break-inside: avoid; }
 th, td { text-align: left; padding: 6pt 8pt; border-bottom: 1px solid #E4DED2; vertical-align: top; }
-thead th { background: #F7F4EE; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: #5B6476; }
+thead th { background: #F7F4EE; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: #5C6370; }
 td.n, th.n { text-align: right; white-space: nowrap; }
-tfoot td { font-weight: 700; color: #0E1A2F; background: #F7F4EE; }
+tfoot td { font-weight: 700; color: #0E1A2B; background: #F7F4EE; }
 ul { margin: 4pt 0 8pt; padding-left: 14pt; } li { margin: 2pt 0; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
 .box { border: 1px solid #E4DED2; border-radius: 6pt; padding: 8pt 10pt; }
-.box b { display: block; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; font-size: 15pt; color: #0E1A2F; line-height: 1.1; }
-.box span { font-size: 8pt; color: #5B6476; }
-.foot { margin-top: 20pt; padding-top: 8pt; border-top: 1px solid #E4DED2; font-size: 8pt; color: #5B6476; }
+.box b { display: block; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; font-size: 15pt; color: #0E1A2B; line-height: 1.1; }
+.box span { font-size: 8pt; color: #5C6370; }
+.foot { margin-top: 20pt; padding-top: 8pt; border-top: 1px solid #E4DED2; font-size: 8pt; color: #5C6370; }
 .pb { page-break-before: always; }
-.small { font-size: 8.5pt; color: #5B6476; }
+.small { font-size: 8.5pt; color: #5C6370; }
 `;
 
 const shell = (title, inner) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>

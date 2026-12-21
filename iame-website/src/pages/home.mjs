@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
-import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, journey, scholarships, placementYears, placementStories, testimonials, leadership, events, inr } from '../data.mjs';
-import { esc, head, tracker, ctaSection, waLink, BUILD_DATE, applyBtn } from '../layout.mjs';
+import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, scholarships, placementYears, placementStories, testimonials, leadership, events, inr, brochure } from '../data.mjs';
+import { esc, head, waLink, BUILD_DATE, applyBtn } from '../layout.mjs';
 
 export function reachBlock({ contactLink = true } = {}) {
   return `
@@ -169,7 +169,7 @@ function programmesShowcase() {
 </section>`;
 }
 
-// "Our campus": a slowly turning 3D ring of campus photos above a low podium (the Obsidian Blade gallery, but on a
+// "Our campus": a slowly turning 3D ring of campus photos (the Obsidian Blade gallery, but on a
 // timer instead of scroll), then the copy, four figures and eight facilities. /assets/js/campus-ring.js turns the
 // ring. The markup already places every photo in its resting pose, so without JavaScript, or with reduced motion,
 // the ring simply stands still with the first photo in front.
@@ -197,13 +197,11 @@ function campusSection() {
           <li class="cring__card" style="${ringPose((360 / n) * i)}">
             <figure class="cring__photo">
               <img src="/assets/img/campus-tour/${s.src}" alt="${esc(s.alt)}" width="600" height="800" loading="lazy" decoding="async" draggable="false">
-              <figcaption class="cring__cap"><span class="cring__tag">${esc(s.tag)}</span><span class="cring__t">${esc(s.title)}</span></figcaption>
+              <figcaption class="cring__cap"><span class="cring__t">${esc(s.title)}</span></figcaption>
             </figure>
           </li>`).join('')}
         </ul>
       </div>
-      <span class="cring__podium" aria-hidden="true"></span>
-      <button type="button" class="cring__toggle" aria-pressed="false" hidden>${icon('pause', 'ic-sm cring__ic-pause')}${icon('play', 'ic-sm cring__ic-play')}<span class="sr">Pause the campus photos</span></button>
     </div>
     <div class="ctour__copy">
       <p class="ctour__eyebrow">${esc(t.eyebrow)}</p>
@@ -257,31 +255,68 @@ function accreditationsSection() {
 </section>`;
 }
 
-// "Why IAME": four brochure figures, then the six-step flowchart. /assets/js/why-flow.js draws the rail,
-// pops each node as the line reaches it and sends a small dot along it; without it, everything is shown as is.
+// "Why IAME" (after an editorial "services" layout): a centred heading and lead, then a tall arched photo with a slowly
+// turning round badge on its corner, the six reasons three either side of it, and the four brochure figures in a row.
 function whySection() {
   const w = whyIameSection;
-  const num = (st) => `${st.prefix ? `<span class="wstat__pre">${esc(st.prefix)}</span>` : ''}<span data-count="${st.count}">${st.count}</span> <span class="wstat__unit">${esc(st.unit)}</span>`;
+  const num = (st) => `${st.prefix ? esc(st.prefix) : ''}<span data-count="${st.count}">${st.count}</span> <span class="why__unit">${esc(st.unit)}</span>`;
+  const item = (st) => `
+        <li class="why__item reveal"><span class="why__ic">${icon(st.icon)}</span><div><h3 class="why__t">${esc(st.title)}</h3><p class="why__x">${esc(st.text)}</p></div></li>`;
+  const ring = `IAME Bengaluru · Est. ${site.established} · `;
   return `
 <section class="section section--alt whyiame" id="why-iame" aria-labelledby="why-title">
   <div class="container">
-    <p class="whyiame__tag">Why IAME</p>
-    <h2 class="whyiame__title" id="why-title">${esc(w.title)}<br><em>${esc(w.titleEm)}</em></h2>
-    <ul class="wstats">${w.stats.map((st, i) => `
-      <li class="wstat reveal" style="--i:${i}"><p class="wstat__n">${num(st)}</p><p class="wstat__l">${esc(st.label)}</p></li>`).join('')}
-    </ul>
-    <div class="flow" data-flow>
-      <div class="flow__rail" aria-hidden="true"><span class="flow__draw"></span><span class="flow__dot"></span></div>
-      <ol class="flow__steps">${w.steps.map((st, i) => `
-        <li class="flow__step">
-          <span class="flow__pin" aria-hidden="true"><span class="flow__stem"></span><span class="flow__node">${i + 1}</span></span>
-          <div class="flow__card">
-            <span class="flow__ic">${icon(st.icon)}</span>
-            <div><h3 class="flow__t"><span class="flow__no">${String(i + 1).padStart(2, '0')}</span>${esc(st.title)}</h3><p class="flow__x">${esc(st.text)}</p></div>
-          </div>
-        </li>`).join('')}
-      </ol>
+    <div class="why__head">
+      <p class="whyiame__tag">Why IAME</p>
+      <h2 class="whyiame__title" id="why-title">${esc(w.title)}<br><em>${esc(w.titleEm)}</em></h2>
+      <p class="why__lead">${esc(w.lead)}</p>
     </div>
+    <div class="why__grid">
+      <ul class="why__list why__list--l">${w.steps.slice(0, 3).map(item).join('')}
+      </ul>
+      <figure class="why__photo reveal">
+        <img src="/assets/img/${w.photo.src}" alt="${esc(w.photo.alt)}" width="${w.photo.w}" height="${w.photo.h}" loading="lazy" decoding="async">
+        <span class="why__badge" aria-hidden="true">
+          <svg class="why__ring" viewBox="0 0 120 120"><defs><path id="why-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#why-ring" textLength="274" lengthAdjust="spacing">${esc(ring.toUpperCase())}</textPath></text></svg>
+          ${icon('sparkles')}
+        </span>
+      </figure>
+      <ul class="why__list why__list--r">${w.steps.slice(3).map(item).join('')}
+      </ul>
+    </div>
+    <ul class="why__stats">${w.stats.map((st) => `
+      <li class="why__stat reveal"><p class="why__n">${num(st)}</p><p class="why__l">${esc(st.label)}</p></li>`).join('')}
+    </ul>
+  </div>
+</section>`;
+}
+
+// "Admissions are open" + the brochure (after a boutique site's catalogue row): the heading on a short rule, then the
+// edition, title, a line on what's inside, "Discover" and Apply Now on the left; on the right the cover twice, tilted and stacked
+// like a book lying on a table, which straightens on hover. Both links open /brochure/, the page-turning preview.
+function brochureSection() {
+  const b = brochure, c = b.cover;
+  const img = (alt) => `<img src="/assets/img/${c.src}" alt="${esc(alt)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async">`;
+  return `
+<section class="bk" id="brochure" aria-labelledby="bk-title">
+  <div class="container">
+    <div class="bk__head"><span class="bk__rule" aria-hidden="true"></span><h2 class="bk__h" id="bk-title">Admissions for ${esc(site.intakeYear)} are open. <span>Your seat is one form away.</span></h2></div>
+    <article class="bk__row reveal">
+      <div class="bk__text">
+        <p class="bk__eyebrow">${esc(b.edition)}</p>
+        <h3 class="bk__title">${esc(b.title)}</h3>
+        <p class="bk__desc">${esc(b.description)}</p>
+        <a class="bk__discover" href="/brochure/"><span class="bk__discoverIcon">${icon('arrowRight')}</span>Discover</a>
+        <div class="bk__apply">${applyBtn({ where: 'home_brochure' })}</div>
+      </div>
+      <a class="bk__bookLink" href="/brochure/" aria-label="Open the IAME brochure">
+        <span class="bk__book">
+          <span class="bk__layer bk__layer--behind" aria-hidden="true">${img('')}</span>
+          <span class="bk__layer bk__layer--front">${img(c.alt)}<span class="bk__sheen" aria-hidden="true"></span></span>
+        </span>
+        <span class="bk__tap">Tap to explore</span>
+      </a>
+    </article>
   </div>
 </section>`;
 }
@@ -311,6 +346,30 @@ function placementsSection() {
         <li><img src="/assets/img/logos/${f}" alt="${esc(n)}" width="200" height="80" loading="lazy" decoding="async"></li>`).join('')}
       </ul>
     </div>
+  </div>
+</section>`;
+}
+
+// "Our visionaries": the four leaders as an editorial row of black-and-white portraits that steps down from left to right,
+// each with a numbered role line, the name and the first sentence of the bio, on a champagne band with the word set
+// large and faint behind it. Each card opens that person's entry on the leadership page.
+const firstSentence = (t) => (String(t).match(/^.+?[.!?](?=\s|$)/) || [t])[0];
+function visionariesSection() {
+  return `
+<section class="section section--alt vis" aria-labelledby="visionaries-title">
+  <div class="vis__type" aria-hidden="true"><span>Visionaries</span><span>Visionaries</span><span>Visionaries</span></div>
+  <div class="container">
+    ${head({ eyebrow: 'Leadership', title: 'Our <em>visionaries</em>', id: 'visionaries-title', action: `<a class="btn btn--outline" href="/about/leadership/">Meet the leadership ${icon('arrowRight')}</a>` })}
+    <ol class="vis__row">${leadership.map((l, i) => `
+      <li class="vis__item reveal">
+        <a class="vis__card" href="/about/leadership/#${slugify(l.name)}">
+          <span class="vis__photo">${l.img ? `<img src="/assets/img/people/${l.img}" alt="" width="400" height="300" loading="lazy" decoding="async"${l.imgPos ? ` style="object-position: ${l.imgPos}"` : ''}>` : `<span class="initials" aria-hidden="true">${initials(l.name)}</span>`}</span>
+          <span class="vis__n">${String(i + 1).padStart(2, '0')} — ${esc(l.role)}</span>
+          <b class="vis__name">${esc(l.name)}</b>
+          <span class="vis__d">${esc(firstSentence(l.bio))}</span>
+        </a>
+      </li>`).join('')}
+    </ol>
   </div>
 </section>`;
 }
@@ -356,14 +415,7 @@ ${whySection()}
 
 ${placementsSection()}
 
-<section class="section">
-  <div class="container" data-tabs>
-    ${head({ eyebrow: 'Admission journey', title: 'From application to your first class, <em>in six steps</em>', action: `<div class="tabs__list" role="tablist" aria-label="Programme level"><button role="tab" id="t-pg" aria-controls="p-pg" aria-selected="true">MBA (PG)</button><button role="tab" id="t-ug" aria-controls="p-ug" aria-selected="false" tabindex="-1">BBA / B.Com (UG)</button></div>` })}
-    <div id="p-pg" role="tabpanel" aria-labelledby="t-pg">${tracker(journey.PG, { id: 'journey-pg' })}</div>
-    <div id="p-ug" role="tabpanel" aria-labelledby="t-ug" hidden>${tracker(journey.UG, { id: 'journey-ug' })}</div>
-    <div class="btn-row mt-32">${applyBtn({ where: 'home_journey' })}<a class="link" href="/apply/#key-dates">Key dates, documents and fees ${icon('arrowRight', 'ic-sm')}</a></div>
-  </div>
-</section>
+${visionariesSection()}
 
 <section class="section section--tint">
   <div class="container">
@@ -373,26 +425,18 @@ ${placementsSection()}
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--alt voices">
+  <picture class="voices__bg" aria-hidden="true">
+    <source media="(max-width: 640px)" srcset="/assets/img/student-voices-phone.webp" width="1080" height="864">
+    <img src="/assets/img/student-voices.webp" alt="" width="2400" height="1000" loading="lazy" decoding="async">
+  </picture>
   <div class="container">
-    ${head({ eyebrow: 'Student Life', title: 'Life beyond <em>the classroom</em>', lead: 'Visits, internships, clubs and campus. Every tile opens a page with details and photos.', action: `<a class="btn btn--outline" href="/student-life/">Explore Student Life ${icon('arrowRight')}</a>` })}
-    ${campusTiles()}
+    ${head({ eyebrow: 'Student voices', title: 'In their <em>own words</em>', action: `<a class="btn btn--outline" href="/student-life/#voices">More from students ${icon('arrowRight')}</a>` })}
+    ${quotes()}
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    ${head({ eyebrow: 'Events', title: 'Coming up <em>on campus</em>', lead: 'Open houses, fests, talks and celebrations. Past events have photo galleries.', action: `<a class="btn btn--outline" href="/events/">All events ${icon('arrowRight')}</a>` })}
-    <div class="ehl">${upcomingEvents().map((e) => eventMini(e)).join('')}</div>
-  </div>
-</section>
-
-<section class="section section--alt">
-  <div class="container">
-    ${head({ eyebrow: 'Leadership', title: 'The people <em>behind IAME</em>', action: `<a class="btn btn--outline" href="/about/leadership/">Meet the leadership ${icon('arrowRight')}</a>` })}
-    <ul class="lstrip">${leadership.map((l) => `<li><a href="/about/leadership/#${slugify(l.name)}"><span class="lstrip__img">${l.img ? `<img src="/assets/img/people/${l.img}" alt="" width="72" height="72" loading="lazy">` : `<span class="initials" aria-hidden="true">${initials(l.name)}</span>`}</span><span><b>${esc(l.name)}</b><small>${esc(l.role)}</small></span></a></li>`).join('')}</ul>
-  </div>
-</section>
+${brochureSection()}
 
 <section class="section">
   <div class="container">
@@ -401,20 +445,13 @@ ${placementsSection()}
   </div>
 </section>
 
-<section class="section section--alt">
-  <div class="container">
-    ${head({ eyebrow: 'Student voices', title: 'In their <em>own words</em>', action: `<a class="btn btn--outline" href="/student-life/#voices">More from students ${icon('arrowRight')}</a>` })}
-    ${quotes()}
-  </div>
-</section>
-
-${ctaSection()}
 `;
   return [{
     path: '/',
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
     description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
-    scripts: ['morph-card.js', 'campus-ring.js', 'why-flow.js'],
+    scripts: ['morph-card.js', 'campus-ring.js'],
+    endCta: false, // the page ends with its own admissions section (brochureSection), so no apply band above the footer
   }];
 }

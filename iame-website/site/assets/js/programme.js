@@ -51,8 +51,8 @@
   }
 
   // ── F. Fee infographic ─────────────────────────────────────────────────────
-  var COLORS = ['#1F4FD8', '#5B8DEF', '#9DBCF7', '#0E7490', '#94A3B8'];
-  var ADD = { hostel: '#F59E0B', transport: '#14B8A6' };
+  var COLORS = ['#0E1A2B', '#C8A96A', '#7F6226', '#5C6B82', '#D9CBB0'];
+  var ADD = { hostel: '#8C5A3C', transport: '#2E6B5E' };
   function initFee() {
     var root = $('[data-fee]'); if (!root) return;
     var p = D.programmes.filter(function (x) { return x.slug === root.dataset.slug; })[0]; if (!p) return;
@@ -69,7 +69,7 @@
       $('[data-fee-total]', root).innerHTML = inr(total) + '<small>' + labels[period] + '</small>';
       $('[data-fee-bar]', root).innerHTML = rows.map(function (r) { return '<span style="width:' + (r.amount / total * 100).toFixed(2) + '%;background:' + r.color + '"></span>'; }).join('');
       $('[data-fee-legend]', root).innerHTML = rows.map(function (r) { return '<li><span class="dot" style="background:' + r.color + '"></span><span>' + U.esc(r.label) + '</span><b>' + inr(r.amount) + '</b></li>'; }).join('') +
-        ($('[data-addon="hostel"]', root).checked && period === 'total' ? '<li><span class="dot" style="background:transparent;border:1px solid #C9D2E3"></span><span>Caution deposit (refundable, one-time)</span><b>' + inr(D.addOns.caution.amount) + '</b></li>' : '');
+        ($('[data-addon="hostel"]', root).checked && period === 'total' ? '<li><span class="dot" style="background:transparent;border:1px solid #D3C6AE"></span><span>Caution deposit (refundable, one-time)</span><b>' + inr(D.addOns.caution.amount) + '</b></li>' : '');
     }
     $$('[data-period]', root).forEach(function (b) {
       b.addEventListener('click', function () {

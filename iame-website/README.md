@@ -54,7 +54,7 @@ and contextual buttons after fees, scholarships and placement figures. Every cli
 **"Clear" theme, light.** White pages with soft grey-blue alternate sections (`#F6F8FC`), deep navy text (`#0B1530`),
 **IAME blue** from the logo (`#1F4FD8`) for links and brand accents, and one warm orange (`#D1430F`) used only for Apply Now
 (white text on it passes WCAG AA). One type pairing: Geist (sans) for everything, and Literata (serif) only for the accent words in headings (their `<em>`). Both are free (SIL OFL) and load from Google Fonts; the PDFs use the same pair.
-Cards use thin borders and soft shadows; recruiter logos are greyscale until hovered; the header shrinks on scroll.
+Cards use thin borders and soft shadows; recruiter logos are greyscale until hovered; the header follows the MIT Sloan layout: at the top of the page a logo block and two rows (main links, then a note on the newest programme, the live updates ticker and Apply Now), transparent over the home hero; once scrolled it folds into one row, and its menu button opens the main links inside that row. Below 1101px the ticker sits as a strip above the bar, and the menu drops a full-width panel from under the bar.
 
 **Subtle motion only.** Sections fade in once, placement counters count up, and the announcement ticker scrolls.
 All of it switches off for reduced-motion users; the ticker also pauses on hover, focus or touch and has a pause button.

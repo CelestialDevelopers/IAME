@@ -1,8 +1,7 @@
 /* "Our campus" photo ring (home page).
    The campus photos stand on a ring seen from slightly above, like the Obsidian Blade portfolio gallery, but the ring
    turns on its own instead of with the scroll. It keeps circling, easing off for a moment as each photo reaches the
-   front, and glides to a stop while the mouse rests on it. The small button under the podium pauses it for good
-   (WCAG 2.2.2), and it also stops while it is off-screen.
+   front, and glides to a stop while the mouse rests on it. It also stops while it is off-screen.
    Each card's place comes from four CSS custom properties that site.css turns into a 3D transform:
    --s and --c (sine and cosine of its angle round the ring), --g (how far it leans out, in degrees) and
    --fog (how far it fades into the background). Without this script, or with prefers-reduced-motion, the ring keeps

@@ -157,18 +157,20 @@ export const campusTour = {
   points: ['Smart learning spaces', 'Library & computer lab', 'Separate hostels', 'Campus in nature', 'Gym and swimming pool', 'Grounds and courts', 'Yoga and meditation', 'College transport'],
   link: { href: '/student-life/', label: 'Explore campus life' },
   slides: [
-    { src: 'main-building.webp', tag: 'Campus', title: 'The main building', alt: 'The IAME main building, with lawns in front and palm trees behind' },
-    { src: 'classroom.webp', tag: 'Learning', title: 'Smart classrooms', alt: 'A tiered classroom with a projector and warm ceiling lights' },
-    { src: 'games-lounge.webp', tag: 'Recreation', title: 'Games lounge', alt: 'Students in formal wear playing foosball in the games lounge' },
-    { src: 'garden-walk.webp', tag: 'Nature', title: 'Garden walkways', alt: 'A paved path through lawns, flower beds and coconut palms on campus' },
-    { src: 'campus-gate.webp', tag: 'Campus life', title: 'Between classes', alt: 'Students in formal wear walking in through the campus gate' },
+    { src: 'main-building.webp', title: 'Main building', alt: 'The IAME main building, with lawns in front and palm trees behind' },
+    { src: 'classroom.webp', title: 'Classrooms', alt: 'A tiered classroom with a projector and warm ceiling lights' },
+    { src: 'games-lounge.webp', title: 'Games lounge', alt: 'Students in formal wear playing foosball in the games lounge' },
+    { src: 'garden-walk.webp', title: 'Gardens', alt: 'A paved path through lawns, flower beds and coconut palms on campus' },
+    { src: 'campus-gate.webp', title: 'Campus life', alt: 'Students in formal wear walking in through the campus gate' },
   ],
 };
 
 // ─── Home page "Why IAME" (Dec 2026 redesign) ─────────────────────────────────
-// From the 2027–28 brochure's "Why IAME" page: four figures, then six steps drawn as an animated flowchart.
+// From the 2027–28 brochure's "Why IAME" page: six reasons, three either side of an arched photo, then four figures.
 export const whyIameSection = {
   title: 'Your career. Your city.', titleEm: 'Your campus.',
+  lead: 'Nineteen years of preparing students for business careers in Bengaluru. Here is what that means for you, from your first semester to your first job.',
+  photo: { src: 'student-portrait.webp', w: 711, h: 1000, alt: 'An IAME student in the college blazer, smiling and holding a programme brochure' },
   stats: [
     { count: 19, unit: 'years', label: 'of academic excellence' }, // same figure as quickStats (hero)
     { count: 7, unit: 'States', label: 'students come from' }, // CONFIRM
@@ -184,6 +186,30 @@ export const whyIameSection = {
     { icon: 'lightbulb', title: 'Learn from industry', text: 'Industrial visits, live projects and sessions by industry experts.' },
     { icon: 'building', title: 'Stay on campus', text: 'Separate hostels for boys and girls, with dining and kitchen facilities.' },
   ],
+};
+
+// ─── The brochure (home "Admissions" section and /brochure/) ─────────────────
+// The printed 2027–28 brochure (16 A4 pages, supplied as "IAME BROUCHURE.pdf"). The page-turning preview shows the
+// cover and four pages, then a contents page for the rest and a back page that sends readers to the full PDF.
+// Page images were rendered from that PDF at 1120 px wide; the home cover at 640 px.
+export const brochure = {
+  pdf: '/assets/docs/iame-brochure-2027-28-full.pdf',
+  edition: '2027–28 Edition',
+  title: 'The IAME Brochure',
+  description: 'Programmes, fees, scholarships, campus life and placements: everything about studying at IAME, gathered into one book. Leaf through a preview here, or download all sixteen pages.',
+  cover: { src: 'brochure/brochure-cover.webp', w: 640, h: 906, alt: 'Cover of the IAME 2027–28 brochure: Build your career. Build your life in Bangalore.' },
+  page: { w: 1120, h: 1585 },
+  pages: [
+    { src: 'brochure/brochure-p01.webp', alt: 'Cover: Build your career. Build your life in Bangalore.' },
+    { src: 'brochure/brochure-p02.webp', alt: 'Page 2, Why IAME: Your career. Your city. Your campus.' },
+    { src: 'brochure/brochure-p03.webp', alt: 'Page 3, Programs: Choose your program.' },
+    { src: 'brochure/brochure-p07.webp', alt: 'Page 7, Campus: A green campus made for learning.' },
+    { src: 'brochure/brochure-p11.webp', alt: 'Page 11, Placements: Where our students go to work.' },
+  ],
+  totalPages: 16,
+  rest: [['04', 'Comparison and inclusions'], ['05', 'Fees and support'], ['06', 'Life in Bangalore'], ['08', 'Sports and wellness'],
+    ['09', 'Leaders and faculty'], ['10', 'Guest lectures'], ['12', 'Student stories'], ['13', 'Trips and tours'],
+    ['14', 'Fests and clubs'], ['15', 'International study trip'], ['16', 'Six steps to your seat']],
 };
 
 // ─── Home page "Placements" (after Why IAME) ─────────────────────────────────
@@ -660,8 +686,8 @@ export const crest = [
 
 // ─── People. Names and designations VERIFIED ────────────────────────────────
 export const leadership = [
-  { name: 'Sri H B Shivakumar', role: 'Chairman', bio: 'Guides IAME’s vision and its parent body, the Nalanda Educational Trust.' },
-  { name: 'Mr. Mahantesh B. Nelavigi', role: 'Managing Director', bio: 'Leads the institution’s growth and its eco-friendly, Wi-Fi enabled modern campus.' },
+  { name: 'Sri H B Shivakumar', role: 'Chairman', img: 'h-b-shivakumar.webp', bio: 'Guides IAME’s vision and its parent body, the Nalanda Educational Trust.' },
+  { name: 'Mr. Mahantesh B. Nelavigi', role: 'Managing Director', img: 'mahantesh-b-nelavigi.webp', imgPos: '50% 22%', bio: 'Leads the institution’s growth and its eco-friendly, Wi-Fi enabled modern campus.' },
   { name: 'Dr. Sunil B. Rao', role: 'Director – Academics', img: 'sunil-b-rao.webp', bio: 'Over two decades in management education, six-plus books and 20+ research articles. Former Director of Amity Global Business School, Bangalore. Recipient of “Best Educationist” and “Best Leadership” awards.' },
   { name: 'Dr. Sandesh Kumar GK', role: 'Vice Principal', img: 'sandesh-kumar-gk.webp', bio: 'Oversees academic delivery, student progress and day-to-day campus administration.' },
 ];

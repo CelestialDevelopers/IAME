@@ -54,27 +54,41 @@
     var text = a.link ? '<a href="' + esc(a.link) + '"' + (hidden ? ' tabindex="-1"' : '') + '>' + esc(a.text) + '</a>' : '<span>' + esc(a.text) + '</span>';
     return '<li class="ticker__item"' + (hidden ? ' aria-hidden="true"' : '') + '><span class="' + tagCls(a.label) + '"' + style + '>' + esc(a.label) + '</span>' + text + '</li>';
   }
+  // There are two copies: one in the header's second row (wide screens) and a strip above the header (small
+  // screens). CSS shows one of them, so each fills its loop only once it is visible and can be measured.
   function initTicker() {
-    var root = $('[data-ticker]'); if (!root) return;
-    var track_ = $('[data-ticker-track]', root), viewport = $('[data-ticker-viewport]', root), btn = $('[data-ticker-toggle]', root);
     var items = announcementList();
+    $$('[data-ticker]').forEach(function (root) { setupTicker(root, items); });
+  }
+  function setupTicker(root, items) {
+    var track_ = $('[data-ticker-track]', root), viewport = $('[data-ticker-viewport]', root);
     if (!items.length) { root.hidden = true; return; }
     var once = items.map(function (a) { return itemHTML(a, false); }).join('');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { root.classList.add('is-static'); track_.innerHTML = once; return; }
     track_.innerHTML = once;
-    // Repeat the set until it is wider than the viewport, then duplicate it for a seamless loop.
-    var guard = 0;
-    while (track_.scrollWidth < viewport.clientWidth * 1.2 && guard++ < 6) track_.innerHTML += items.map(function (a) { return itemHTML(a, true); }).join('');
-    var setHTML = track_.innerHTML;
-    track_.innerHTML = setHTML + setHTML.replace(/<li class="ticker__item">/g, '<li class="ticker__item" aria-hidden="true">').replace(/<a href/g, '<a tabindex="-1" href');
-    var speed = window.innerWidth < 700 ? 45 : 60; // px per second, readable on mobile
-    track_.style.setProperty('--ticker-dur', Math.max(18, (track_.scrollWidth / 2) / speed) + 's');
-    track_.classList.add('is-running');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('is-static'); return; }
+    function fill() {
+      if (!viewport.clientWidth) return false;
+      track_.innerHTML = once;
+      // Repeat the set until it is wider than the viewport, then duplicate it for a seamless loop.
+      var guard = 0;
+      while (track_.scrollWidth < viewport.clientWidth * 1.2 && guard++ < 6) track_.innerHTML += items.map(function (a) { return itemHTML(a, true); }).join('');
+      var setHTML = track_.innerHTML;
+      track_.innerHTML = setHTML + setHTML.replace(/<li class="ticker__item">/g, '<li class="ticker__item" aria-hidden="true">').replace(/<a href/g, '<a tabindex="-1" href');
+      var speed = window.innerWidth < 700 ? 45 : 60; // px per second, readable on mobile
+      track_.style.setProperty('--ticker-dur', Math.max(18, (track_.scrollWidth / 2) / speed) + 's');
+      track_.classList.add('is-running');
+      return true;
+    }
+    if (!fill() && 'ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { if (fill()) ro.disconnect(); });
+      ro.observe(viewport);
+    }
     var paused = false;
-    function setPaused(p) { paused = p; root.classList.toggle('is-paused', p); btn.setAttribute('aria-pressed', String(p)); btn.setAttribute('aria-label', p ? 'Play announcements' : 'Pause announcements'); }
-    btn.addEventListener('click', function () { setPaused(!paused); track('ticker_toggle', { paused: paused }); });
-    viewport.addEventListener('touchstart', function () { setPaused(true); }, { passive: true });
+    // It stops while the pointer or keyboard focus is on it (CSS). A tap anywhere but a link stops or restarts it.
+    viewport.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      paused = !paused; root.classList.toggle('is-paused', paused); track('ticker_toggle', { paused: paused });
+    });
   }
 
   // Critical announcement → dismissible banner (used rarely)
@@ -90,9 +104,16 @@
     $('.critical__close', box).addEventListener('click', function () { box.hidden = true; dismissed.push(crit.id); store.set('iame_dismissed', dismissed); });
   }
 
-  // ── Navigation ─────────────────────────────────────────────────────────────
+  // ── Header and navigation (layout after the MIT Sloan header; see the Header section of site.css) ──────────
+  // At the top of the page the bar shows two rows. Once scrolled it folds into one row, and the menu button
+  // swaps the admissions note for the main links in that row. Below 1101px the same button drops a
+  // full-width panel down from under the bar instead.
   function initNav() {
-    var items = $$('[data-menu-item]');
+    var hdr = $('[data-header]'); if (!hdr) return;
+    var items = $$('[data-menu-item]', hdr);
+    var toggle = $('[data-nav-toggle]', hdr), drawer = $('[data-drawer]'), bar = $('.hdr__bar', hdr);
+    var desktop = window.matchMedia('(min-width: 1101px)');
+
     function closeAll(except) { items.forEach(function (li) { if (li !== except) { li.classList.remove('is-open'); $('button', li).setAttribute('aria-expanded', 'false'); } }); }
     items.forEach(function (li) {
       var b = $('button', li);
@@ -100,18 +121,62 @@
       li.addEventListener('mouseleave', function () { if (li.classList.contains('is-open') && window.matchMedia('(hover: hover)').matches) { li.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('[data-menu-item]')) closeAll(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var open = $('[data-menu-item].is-open'); closeAll(); if (open) $('button', open).focus(); } });
 
-    var drawer = $('[data-drawer]'), opener = $('[data-drawer-open]');
-    if (!drawer || !opener) return;
-    function setDrawer(open) {
-      drawer.hidden = !open; opener.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('no-scroll', open);
-      if (open) $('[data-drawer-close]', drawer).focus(); else opener.focus();
+    function setToggle(open) { toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+    // Desktop, scrolled: the main links slide into the bar in place of the note.
+    function setInline(open) {
+      hdr.classList.toggle('is-menu', open); setToggle(open);
+      if (!open) closeAll();
     }
-    opener.addEventListener('click', function () { setDrawer(true); });
-    $('[data-drawer-close]', drawer).addEventListener('click', function () { setDrawer(false); });
-    drawer.addEventListener('click', function (e) { if (e.target === drawer) setDrawer(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) setDrawer(false); });
+    // Small screens: the panel hangs from the bottom of the bar, wherever the bar is on screen.
+    function placePanel() { drawer.style.setProperty('--panel-top', Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + 'px'); }
+    function setPanel(open) {
+      if (!drawer) return;
+      if (open) placePanel();
+      drawer.hidden = !open; hdr.classList.toggle('is-open', open); setToggle(open);
+      document.body.classList.toggle('no-scroll', open);
+      $$('main, .endcta, .ftr').forEach(function (el) { el.inert = open; });
+    }
+    var panelOpen = function () { return drawer && !drawer.hidden; };
+    // Keep the panel under the bar if the screen changes while it is open (a tablet turned): measure on resize,
+    // and again once the bar has finished animating to its new height.
+    window.addEventListener('resize', function () { if (panelOpen()) placePanel(); });
+    bar.addEventListener('transitionend', function (e) { if (e.target === bar && e.propertyName === 'height' && panelOpen()) placePanel(); });
+
+    // Keyboard presses arrive as clicks with detail 0: only then move focus into the menu.
+    if (toggle) toggle.addEventListener('click', function (e) {
+      var kb = e.detail === 0;
+      if (desktop.matches) {
+        var open = !hdr.classList.contains('is-menu'); setInline(open);
+        // The links come before this button in the page, so take keyboard users to them.
+        if (open && kb) { var first = $('.nav__link', hdr); if (first) first.focus({ preventScroll: true }); }
+      } else {
+        var o = !panelOpen(); setPanel(o);
+        if (o && kb) { var f = $('a, summary', drawer); if (f) f.focus({ preventScroll: true }); }
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var openItem = $('[data-menu-item].is-open', hdr);
+      if (panelOpen()) { setPanel(false); toggle.focus(); }
+      else if (openItem) { closeAll(); $('button', openItem).focus(); }
+      else if (hdr.classList.contains('is-menu')) { setInline(false); toggle.focus(); }
+    });
+    var onChange = function () { closeAll(); if (panelOpen()) setPanel(false); setInline(false); };
+    if (desktop.addEventListener) desktop.addEventListener('change', onChange); else if (desktop.addListener) desktop.addListener(onChange);
+
+    // Fold the bar once the page scrolls. The <header> keeps its full height, so folding never moves the page.
+    var scrolled = null;
+    function check() {
+      var s = window.scrollY > 40;
+      if (s === scrolled) return;
+      scrolled = s;
+      hdr.classList.add('no-anim');
+      hdr.classList.toggle('is-scrolled', s);
+      if (!s && hdr.classList.contains('is-menu')) setInline(false);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hdr.classList.remove('no-anim'); }); });
+    }
+    window.addEventListener('scroll', check, { passive: true }); check();
   }
 
   // ── Tabs (generic, ARIA, arrow keys) ───────────────────────────────────────
@@ -185,7 +250,7 @@
           if (kind === 'brochure') {
             store.set('iame_brochure_ok', true);
             msg.className = 'form-msg is-ok'; msg.textContent = 'Thank you! Your download is starting.';
-            var a = document.createElement('a'); a.href = D.config.brochure; a.download = ''; document.body.appendChild(a); a.click(); a.remove();
+            var a = document.createElement('a'); a.href = brochureHref || D.config.brochure; a.download = ''; document.body.appendChild(a); a.click(); a.remove();
             track('brochure_download');
             setTimeout(function () { var d = form.closest('dialog'); if (d && d.open) d.close(); msg.textContent = ''; msg.className = 'form-msg'; form.reset(); }, 1800);
           } else {
@@ -198,14 +263,15 @@
     });
   }
 
-  // Brochure: short lead form first (once per device), then the PDF
+  // Brochure: short lead form first (once per device), then the PDF the clicked link points to
+  var brochureHref = '';
   function initBrochure() {
     var dlg = document.getElementById('brochure-dialog');
     if (!dlg || typeof dlg.showModal !== 'function') return;
     document.addEventListener('click', function (e) {
       var a = e.target.closest('[data-brochure]'); if (!a) return;
       if (store.get('iame_brochure_ok', false)) { track('brochure_download'); return; }
-      e.preventDefault(); dlg.showModal(); track('brochure_gate_open');
+      e.preventDefault(); brochureHref = a.getAttribute('href') || ''; dlg.showModal(); track('brochure_gate_open');
       var first = $('input', dlg); if (first) first.focus();
     });
     $$('[data-dialog-close]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
@@ -221,14 +287,6 @@
       if (el.getAttribute('data-where')) p.where = el.getAttribute('data-where');
       track(el.getAttribute('data-track'), p);
     });
-  }
-
-  // Sticky header that shrinks slightly once the page scrolls (Navigation brief §2.2)
-  function initHeader() {
-    var hdr = $('[data-header]'); if (!hdr) return;
-    var on = false;
-    function check() { var s = window.scrollY > 24; if (s !== on) { on = s; hdr.classList.toggle('is-scrolled', s); } }
-    window.addEventListener('scroll', check, { passive: true }); check();
   }
 
   // Programme pages: the mobile bar's Apply button pre-selects the programme, and a sticky Apply bar
@@ -315,6 +373,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initCountdown(); initTicker(); initCritical(); initNav(); initTabs(); initLeadForms(); initBrochure(); initTracking();
-    initHeader(); initProgrammeApply(); initMotion(); initDialogs(); initLightbox();
+    initProgrammeApply(); initMotion(); initDialogs(); initLightbox();
   });
 })();

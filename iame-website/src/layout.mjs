@@ -80,17 +80,19 @@ function tickerItems(list) {
   }).join('');
 }
 
-function ticker() {
+// The live updates ticker. "hdr" sits in the header's second row on wide screens, with an Announcements link
+// in the first row beside Home; "top" is the strip above the header that small screens show instead (each is
+// hidden where the other shows).
+function ticker(where) {
   const items = activeAnnouncements();
   return `
-<div class="ticker" data-ticker role="region" aria-label="Latest announcements">
+<div class="ticker ticker--${where}" data-ticker role="region" aria-label="Latest announcements">
   <div class="ticker__in">
     <span class="ticker__title"><i class="live-dot" aria-hidden="true"></i><span>Live updates</span></span>
     <div class="ticker__viewport" data-ticker-viewport>
       <ul class="ticker__track" data-ticker-track>${tickerItems(items)}</ul>
     </div>
-    <button type="button" class="ticker__btn" data-ticker-toggle aria-pressed="false" aria-label="Pause announcements">${icon('pause', 'ic-pause')}${icon('play', 'ic-play')}</button>
-    <a class="ticker__all" href="/announcements/">View all</a>
+    ${where === 'top' ? '<a class="ticker__all" href="/announcements/">View all</a>' : ''}
   </div>
 </div>`;
 }
@@ -129,106 +131,138 @@ const isCurrent = (g, current) => {
   return (g.match || []).some((m) => current.startsWith(m));
 };
 
+// The one-line note in the header's second row (after the MIT Sloan header): a link to the newest programme,
+// or with none marked new, to the application form.
+function headerNote() {
+  const fresh = programmes.find((p) => p.isNew);
+  const link = fresh
+    ? { href: `/programmes/${fresh.slug}/`, label: `Explore the new ${fresh.name}.` }
+    : { href: '/apply/', label: `Admissions for ${site.intakeYear} are open.` };
+  return `<p class="hdr__note"><a href="${link.href}">${esc(link.label)}</a></p>`;
+}
+
+// Header layout, after mitsloan.mit.edu:
+//   top of the page   logo | row 1: Announcements, then the main links, small capitals, right-aligned
+//                          | row 2: programme note | live updates ticker ........ Apply Now
+//   once scrolled     one row: logo | note ........ menu | Apply Now
+//                     The menu button swaps the note for the main links inside the bar itself (no pop-up card).
+//   home page         transparent with white text over the hero until the page scrolls.
+//   below 1101px      logo ... Apply Now | menu, with the ticker as a strip above it; the menu drops a
+//                     full-width panel down from under the bar.
 function header(current) {
   const onApply = current.startsWith('/apply/') || current.startsWith('/application-status/');
+  const over = current === '/';
   return `
 <a class="skip" href="#main">Skip to content</a>
-${ticker()}
-<header class="hdr" data-header>
-  <div class="container hdr__in">
-    <a class="brand" href="/" aria-label="IAME home">
-      <img src="/assets/img/iame-logo.png" alt="" width="46" height="43">
-      <span class="brand__txt"><b>IAME</b><small>Bengaluru · Est. ${site.established}</small></span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        ${nav.map((g) => g.href
-          ? `<li class="nav__item"><a class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" href="${g.href}"${isCurrent(g, current) ? ' aria-current="page"' : ''}>${g.label}</a></li>`
-          : `<li class="nav__item has-menu" data-menu-item>
-              <button type="button" class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" aria-expanded="false" aria-controls="m-${g.id}">${g.label}${icon('chevronDown', 'ic-sm')}</button>
-              ${g.mega ? megaMenu(g) : listMenu(g)}
-            </li>`).join('')}
-      </ul>
-    </nav>
-    <div class="hdr__cta">
-      <a class="btn btn--apply btn--sm hdr__apply" href="/apply/" data-track="apply_click" data-where="header"${onApply ? ' aria-current="page"' : ''}>Apply Now</a>
-      <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu" data-drawer-open>${icon('menu')}</button>
+${ticker('top')}
+<div class="critical" data-critical hidden></div>
+<header class="hdr${over ? ' hdr--over' : ''}" data-header>
+  <div class="hdr__bar">
+    <div class="hdr__in">
+      <a class="brand hdr__logo" href="/" aria-label="IAME home">
+        <img src="/assets/img/iame-logo.png" alt="" width="46" height="43">
+        <span class="brand__txt"><b>IAME</b><small>Bengaluru · Est. ${site.established}</small></span>
+      </a>
+      <div class="hdr__main">
+        <nav class="nav" id="hdr-nav" aria-label="Main">
+          <a class="nav__ann" href="/announcements/"${current.startsWith('/announcements/') ? ' aria-current="page"' : ''}>Announcements</a>
+          <ul class="nav__list">
+            ${nav.map((g) => g.href
+              ? `<li class="nav__item"><a class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" href="${g.href}"${isCurrent(g, current) ? ' aria-current="page"' : ''}>${g.label}</a></li>`
+              : `<li class="nav__item has-menu" data-menu-item>
+                  <button type="button" class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" aria-expanded="false" aria-controls="m-${g.id}">${g.label}${icon('chevronDown', 'ic-sm')}</button>
+                  ${g.mega ? megaMenu(g) : listMenu(g)}
+                </li>`).join('')}
+          </ul>
+        </nav>
+        ${headerNote()}
+        <div class="hdr__acts">
+          ${ticker('hdr')}
+          <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="hdr-nav drawer" aria-label="Open menu" data-nav-toggle>${icon('menu', 'ic-menu')}${icon('x', 'ic-x')}</button>
+          <div class="hdr__cta">
+            <a class="btn btn--apply btn--sm hdr__apply" href="/apply/" data-track="apply_click" data-where="header"${onApply ? ' aria-current="page"' : ''}>Apply Now</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
-<div class="critical" data-critical hidden></div>
 ${drawer(current)}`;
 }
 
+// Small screens: the menu panel that drops down from under the header bar.
 function drawer(current) {
   return `
 <div class="drawer" id="drawer" data-drawer hidden>
-  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="drawer__top">
-      <a class="brand" href="/"><img src="/assets/img/iame-logo.png" alt="" width="40" height="38"><span class="brand__txt"><b>IAME</b><small>Bengaluru</small></span></a>
-      <button type="button" class="drawer__close" aria-label="Close menu" data-drawer-close>${icon('x')}</button>
-    </div>
-    <div class="drawer__body">
-      ${nav.map((g) => g.href
-        ? `<a class="drawer__link${isCurrent(g, current) ? ' is-current' : ''}" href="${g.href}"${isCurrent(g, current) ? ' aria-current="page"' : ''}>${g.label}${icon('chevronRight', 'ic-sm')}</a>`
-        : `<details class="drawer__group"${isCurrent(g, current) ? ' open' : ''}><summary>${g.label}${icon('chevronDown', 'ic-sm')}</summary><ul>
-            ${g.items.map((i) => `<li><a href="${i.href}">${esc(i.label)}</a></li>`).join('')}
-            ${(g.extra || []).map((i) => `<li><a href="${i.href}">${esc(i.label)}</a></li>`).join('')}
-          </ul></details>`).join('')}
-    </div>
-    <div class="drawer__foot">
-      ${applyBtn({ where: 'drawer', block: true })}
-      <div class="drawer__row">
-        <a class="btn btn--outline" href="${site.phoneHref}" data-track="call_click">${icon('phone')} Call</a>
-        <a class="btn btn--outline" href="${waLink()}" target="_blank" rel="noopener" data-track="whatsapp_click">${icon('whatsapp')} WhatsApp</a>
-      </div>
+  <nav class="drawer__body" aria-label="Menu">
+    ${nav.map((g) => g.href
+      ? `<a class="drawer__link${isCurrent(g, current) ? ' is-current' : ''}" href="${g.href}"${isCurrent(g, current) ? ' aria-current="page"' : ''}>${g.label}${icon('arrowRight', 'ic-sm')}</a>`
+      : `<details class="drawer__group"${isCurrent(g, current) ? ' open' : ''}><summary>${g.label}${icon('chevronDown', 'ic-sm')}</summary><ul>
+          ${g.items.map((i) => `<li><a href="${i.href}">${esc(i.label)}</a></li>`).join('')}
+          ${(g.extra || []).map((i) => `<li><a href="${i.href}">${esc(i.label)}</a></li>`).join('')}
+        </ul></details>`).join('')}
+  </nav>
+  <div class="drawer__foot">
+    ${applyBtn({ where: 'drawer', block: true })}
+    <div class="drawer__row">
+      <a class="btn btn--outline" href="${site.phoneHref}" data-track="call_click">${icon('phone')} Call</a>
+      <a class="btn btn--outline" href="${waLink()}" target="_blank" rel="noopener" data-track="whatsapp_click">${icon('whatsapp')} WhatsApp</a>
     </div>
   </div>
 </div>`;
 }
 
-const badgeRow = () => `<ul class="ftr__badges" aria-label="Affiliation and approvals">${site.approvals.map((a) => `<li>${icon('checkCircle')}<span>${esc(a.long)}</span></li>`).join('')}</ul>`;
-
-function footer() {
-  const col = (title, links) => `<div class="ftr__col"><p class="ftr__h">${title}</p><ul>${links.map(([h, l, ext]) => `<li><a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}>${l}</a></li>`).join('')}</ul></div>`;
-  return `
+// The footer (after a studio-site footer): a huge faint wordmark across the top, then three columns: the logo, one line
+// on who we are and the social links; the main pages as large light links; and the contact details. Hovering or
+// focusing "Programs" slides in an arrow and lists the programmes one below the other beside it (on touch screens and
+// small screens the list simply sits under "Programs").
+function footer({ endCta = true } = {}) {
+  const pages = [['/', 'Home'], ['/about/', 'About Us'], ['/programmes/', 'Programs', true], ['/placements/', 'Placements'], ['/student-life/', 'Student Life'], ['/events/', 'Events'], ['/apply/', 'Apply Now']];
+  return `${endCta ? `
 <section class="endcta" aria-label="Apply to IAME">
   <div class="container endcta__in">
     <p class="endcta__t">Admissions for ${site.intakeYear} are open. <span>Your seat is one form away.</span></p>
     <div class="btn-row">${applyBtn({ where: 'page_end' })}<a class="btn btn--outline" href="/assets/docs/iame-brochure-2027-28.pdf" data-brochure>${icon('download')} Brochure</a></div>
   </div>
-</section>
+</section>` : ''}
 <footer class="ftr">
+  <p class="ftr__word" aria-hidden="true">IAME Bengaluru</p>
   <div class="container">
-    <div class="ftr__grid">
+    <div class="ftr__cols">
       <div class="ftr__brand">
-        <a class="brand" href="/"><img src="/assets/img/iame-logo.png" alt="" width="46" height="43"><span class="brand__txt"><b>IAME</b><small>${site.name}</small></span></a>
-        <p class="ftr__h mt-24">Contact admissions</p>
-        <address>
-          <p>${icon('mapPin')}<span>${esc(addressOneLine)} · <a class="ftr__map" href="${site.mapLink}" target="_blank" rel="noopener">Open in Maps</a></span></p>
-          <p>${icon('phone')}<a href="${site.phoneHref}" data-track="call_click">${site.phone}</a></p>
-          <p>${icon('whatsapp')}<a href="${waLink()}" target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp ${site.phone}</a></p>
-          <p>${icon('mail')}<a href="mailto:${site.email}">${site.email}</a></p>
-          <p>${icon('clock')}<span>Office hours: ${site.hours}</span></p>
-        </address>
-        <div class="ftr__apply">${applyBtn({ where: 'footer', size: 'sm' })}</div>
+        <a class="ftr__logo" href="/"><img src="/assets/img/iame-logo.png" alt="" width="46" height="43"><span>IAME Bengaluru</span></a>
+        <p class="ftr__about">${esc(site.name)}. ${site.approvals.map((x) => esc(x.long)).join(' · ')}.</p>
+        <div class="ftr__social">
+          <a href="${site.social.instagram}" target="_blank" rel="noopener" aria-label="IAME on Instagram">${icon('instagram')}</a>
+          <a href="${site.social.facebook}" target="_blank" rel="noopener" aria-label="IAME on Facebook">${icon('facebook')}</a>
+          <a href="${site.social.youtube}" target="_blank" rel="noopener" aria-label="IAME on YouTube">${icon('youtube')}</a>
+          <a href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with IAME on WhatsApp" data-track="whatsapp_click">${icon('whatsapp')}</a>
+        </div>
       </div>
-      ${col('Quick links', [['/about/', 'About Us'], ['/programmes/', 'Programs'], ['/placements/', 'Placements'], ['/events/', 'Events'], ['/student-life/', 'Student Life'], ['/apply/', 'Apply Now']])}
-      ${col('Programmes', programmes.map((p) => [`/programmes/${p.slug}/`, p.name]))}
-      ${col('Information', [['/mandatory-disclosure/', 'Mandatory Disclosures'], ['/privacy-policy/', 'Privacy Policy'], ['/terms/', 'Terms'], ['/sitemap/', 'Sitemap'], ['/announcements/', 'Announcements archive']])}
-    </div>
-    <div class="ftr__mid">
-      ${badgeRow()}
-      <div class="ftr__social">
-        <a href="${site.social.instagram}" target="_blank" rel="noopener" aria-label="IAME on Instagram">${icon('instagram')}</a>
-        <a href="${site.social.facebook}" target="_blank" rel="noopener" aria-label="IAME on Facebook">${icon('facebook')}</a>
-        <a href="${site.social.youtube}" target="_blank" rel="noopener" aria-label="IAME on YouTube">${icon('youtube')}</a>
-        <a href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with IAME on WhatsApp" data-track="whatsapp_click">${icon('whatsapp')}</a>
+      <nav class="ftr__nav" aria-label="Footer">
+        <ul>${pages.map(([h, l, sub]) => sub
+          ? `
+          <li class="ftr__has-sub"><a href="${h}">${l}<span class="ftr__arrow" aria-hidden="true">${icon('arrowRight')}</span></a>
+            <ul class="ftr__sub">${programmes.map((p) => `<li><a href="/programmes/${p.slug}/">${esc(p.name)}</a></li>`).join('')}</ul>
+          </li>`
+          : `
+          <li><a href="${h}">${l}</a></li>`).join('')}
+        </ul>
+      </nav>
+      <div class="ftr__contact">
+        <p class="ftr__h">Contact</p>
+        <ul>
+          <li><a href="${site.phoneHref}" data-track="call_click">${site.phone}</a></li>
+          <li><a href="${waLink()}" target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp ${site.phone}</a></li>
+          <li><a href="mailto:${site.email}">${site.email}</a></li>
+          <li>${esc(site.hours)}</li>
+        </ul>
+        <address>${esc(site.short)} Bengaluru<br>${esc(addressOneLine)}<br><a class="ftr__map" href="${site.mapLink}" target="_blank" rel="noopener">Open in Maps</a></address>
       </div>
     </div>
     <div class="ftr__base">
       <p>© 2026 ${site.short}, run by ${site.trust}.</p>
-      <p><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap/">Sitemap</a></p>
+      <p><a href="/mandatory-disclosure/">Mandatory Disclosures</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap/">Sitemap</a></p>
     </div>
   </div>
 </footer>
@@ -269,7 +303,7 @@ function brochureDialog() {
 }
 
 // ─── Page shell ──────────────────────────────────────────────────────────────
-export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '' }) {
+export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true }) {
   const fullTitle = path === '/' ? title : `${title} | IAME Bengaluru`;
   const orgLd = {
     '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: site.name, alternateName: 'IAME',
@@ -287,7 +321,7 @@ export function page({ path, title, description, body, scripts = [], jsonld = []
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${site.url}${path}">`}
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0E1A2B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IAME Bengaluru">
 <meta property="og:title" content="${esc(fullTitle)}">
@@ -298,16 +332,16 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <link rel="icon" href="/assets/img/iame-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Literata:opsz,wght@7..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:opsz,wght@7..72,400&display=swap">
 <link rel="stylesheet" href="${asset('/assets/css/site.css')}">
 ${lds.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
-<body class="${bodyClass}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
+<body class="${[bodyClass, path === '/' ? 'hdr-over' : ''].filter(Boolean).join(' ')}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
 ${header(path)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${footer()}
+${footer({ endCta })}
 <script src="${asset('/assets/js/data.js')}"></script>
 <script src="${asset('/assets/js/site.js')}"></script>
 ${scripts.map((s) => `<script src="${asset('/assets/js/' + s)}"></script>`).join('\n')}
