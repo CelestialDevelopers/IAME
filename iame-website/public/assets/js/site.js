@@ -218,9 +218,9 @@
         var wrap = el.closest('.field') || el.closest('.check');
         if (wrap) {
           wrap.classList.add('is-invalid');
-          if (wrap.classList.contains('field')) {
+          if (wrap.classList.contains('field') && !wrap.querySelector(':scope > .err')) {
             var m = document.createElement('span'); m.className = 'err';
-            m.textContent = el.validity.valueMissing ? 'This field is required.' : el.name === 'mobile' ? 'Enter a valid 10-digit mobile number.' : el.type === 'email' ? 'Enter a valid email address.' : 'Please check this field.';
+            m.textContent = el.validity.valueMissing ? (el.type === 'radio' ? 'Please choose one.' : el.type === 'file' ? 'Please add this file.' : 'This field is required.') : el.name === 'mobile' ? 'Enter a valid 10-digit mobile number.' : el.type === 'email' ? 'Enter a valid email address.' : 'Please check this field.';
             wrap.appendChild(m);
           }
         }

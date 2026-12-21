@@ -21,7 +21,7 @@ let bad = 0, checked = 0, ext = new Set();
 for (const f of files) {
   const html = readFileSync(f, 'utf8'), from = pathOf(f);
   for (const [, attr, raw] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
-    if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(raw)) { if (raw.startsWith('http')) ext.add(raw.split('?')[0]); continue; }
+    if (/^(https?:|mailto:|tel:|upi:|data:|javascript:)/.test(raw)) { if (raw.startsWith('http')) ext.add(raw.split('?')[0]); continue; }
     if (raw === '#' || raw === '') { console.log(`✗ empty/# link on ${from}`); bad++; continue; }
     checked++;
     const [pathPart, hash] = raw.split('#');

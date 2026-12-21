@@ -43,7 +43,7 @@ Seven top-level items, the same on every page: **Home · About Us · Programs ·
 | Placements | `/placements/`: highest, minimum, average, median (each with how it is calculated), counters, salary range, sector-grouped recruiters, training process, stories, reports |
 | Events | `/events/`: upcoming first, archive with type/year filters and a cards/timeline view; one page per event with a photo lightbox |
 | Student Life | `/student-life/`: journey, visits, exposure, internships, integrated learning, campus, student voices · 6 campus sub-pages |
-| Apply Now | `/apply/`: journey tracker, 3-step application, contact panel and callback, fees/dates/scholarships, test-day and documents FAQ, visit, support · `/application-status/` |
+| Apply Now | `/apply/`: 5-step application (Basics · About you · Education · Documents · Payment) with autosave/resume and an application number issued before payment, help strip (`#contact`), admission journey, fees/dates/scholarships, one FAQ, visit · `/application-status/` |
 
 **Apply Now everywhere** (one colour, one label): header button (also on mobile, outside the menu), mobile bar
 (Apply · WhatsApp · Call), a sticky bar on programme pages that pre-selects the programme, a strip at the end of every page,
