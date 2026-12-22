@@ -1217,18 +1217,14 @@ body { color: var(--ink-2); font-size: 1rem; }
 .ftr__nav ul { list-style: none; margin: 0; padding: 0; }
 .ftr__nav > ul > li { position: relative; width: max-content; max-width: 100%; }
 .ftr__nav > ul > li > a { display: inline-flex; align-items: center; gap: .3em; font-size: clamp(1.7rem, 2.5vw, 2.35rem); font-weight: 300; line-height: 1.22; letter-spacing: -.025em; color: rgba(244, 239, 230, .88); transition: color .2s; }
-.ftr__nav > ul > li > a:hover, .ftr__nav > ul > li > a:focus-visible, .ftr__has-sub:hover > a, .ftr__has-sub:focus-within > a { color: var(--champagne-hi); }
-/* "Programs": the arrow slides in and the programme list appears beside it, one below the other */
-.ftr__arrow { display: inline-grid; width: 0; overflow: hidden; opacity: 0; transform: translateX(-10px); transition: width .3s cubic-bezier(.2, .7, .2, 1), opacity .25s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.ftr__nav > ul > li > a:hover, .ftr__nav > ul > li > a:focus-visible { color: var(--champagne-hi); }
+/* "Programs": always gold, with an arrow pointing to the programme list beside it, one below the other */
+.ftr__nav .ftr__has-sub > a { color: var(--champagne-hi); }
+.ftr__arrow { display: inline-grid; width: .95em; overflow: hidden; }
 .ftr__arrow .ic { width: .72em; height: .72em; color: var(--champagne); }
-.ftr__nav .ftr__sub { position: absolute; left: calc(100% + 18px); top: .45em; z-index: 2; display: grid; gap: 10px; width: max-content; max-width: 19rem; padding-left: 24px; border-left: 1px solid rgba(200, 169, 106, .35);
-  opacity: 0; transform: translateX(-12px); pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.ftr__nav .ftr__sub { position: absolute; left: calc(100% + 18px); top: .45em; z-index: 2; display: grid; gap: 10px; width: max-content; max-width: 19rem; padding-left: 24px; border-left: 1px solid rgba(200, 169, 106, .35); }
 .ftr__sub a { font-size: 1rem; font-weight: 400; line-height: 1.35; color: rgba(244, 239, 230, .8); transition: color .2s; }
 .ftr__sub a:hover, .ftr__sub a:focus-visible { color: var(--champagne-hi); }
-.ftr__has-sub:hover .ftr__arrow, .ftr__has-sub:focus-within .ftr__arrow { width: .95em; opacity: 1; transform: none; }
-.ftr__has-sub:hover .ftr__sub, .ftr__has-sub:focus-within .ftr__sub { opacity: 1; transform: none; pointer-events: auto; }
-/* a bridge over the 18px gap, so the mouse can cross from "Programs" to the list without it closing */
-.ftr__has-sub::after { content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 20px; }
 
 .ftr__contact .ftr__h { margin: 10px 0 20px; font-size: .7rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: rgba(244, 239, 230, .55); }
 .ftr__contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: .92rem; color: rgba(244, 239, 230, .78); }
@@ -1242,12 +1238,11 @@ body { color: var(--ink-2); font-size: 1rem; }
 .ftr__base a { color: rgba(244, 239, 230, .6); }
 .ftr__base a:hover, .ftr__base a:focus-visible { color: var(--champagne-hi); }
 
-/* touch screens, and screens too narrow for the list to sit beside "Programs" without reaching the contact column:
+/* screens too narrow for the list to sit beside "Programs" without reaching the contact column:
    the programme list sits under "Programs" instead */
-@media (hover: none), (max-width: 1100px) {
-  .ftr__arrow { width: .95em; opacity: 1; transform: rotate(90deg); }
-  .ftr__nav .ftr__sub { position: static; width: auto; max-width: none; margin: 6px 0 12px .15em; padding-left: 18px; opacity: 1; transform: none; pointer-events: auto; }
-  .ftr__has-sub::after { content: none; }
+@media (max-width: 1100px) {
+  .ftr__arrow { transform: rotate(90deg); }
+  .ftr__nav .ftr__sub { position: static; width: auto; max-width: none; margin: 6px 0 12px .15em; padding-left: 18px; }
 }
 @media (max-width: 1000px) {
   .ftr__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
