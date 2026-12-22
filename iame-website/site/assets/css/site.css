@@ -1218,10 +1218,9 @@ body { color: var(--ink-2); font-size: 1rem; }
 .ftr__nav > ul > li { position: relative; width: max-content; max-width: 100%; }
 .ftr__nav > ul > li > a { display: inline-flex; align-items: center; gap: .3em; font-size: clamp(1.7rem, 2.5vw, 2.35rem); font-weight: 300; line-height: 1.22; letter-spacing: -.025em; color: rgba(244, 239, 230, .88); transition: color .2s; }
 .ftr__nav > ul > li > a:hover, .ftr__nav > ul > li > a:focus-visible { color: var(--champagne-hi); }
-/* "Programs": always gold, with an arrow pointing to the programme list beside it, one below the other */
-.ftr__nav .ftr__has-sub > a { color: var(--champagne-hi); }
+/* "Programs": an arrow pointing to the programme list beside it, one below the other; both turn gold only on hover */
 .ftr__arrow { display: inline-grid; width: .95em; overflow: hidden; }
-.ftr__arrow .ic { width: .72em; height: .72em; color: var(--champagne); }
+.ftr__arrow .ic { width: .72em; height: .72em; }
 .ftr__nav .ftr__sub { position: absolute; left: calc(100% + 18px); top: .45em; z-index: 2; display: grid; gap: 10px; width: max-content; max-width: 19rem; padding-left: 24px; border-left: 1px solid rgba(200, 169, 106, .35); }
 .ftr__sub a { font-size: 1rem; font-weight: 400; line-height: 1.35; color: rgba(244, 239, 230, .8); transition: color .2s; }
 .ftr__sub a:hover, .ftr__sub a:focus-visible { color: var(--champagne-hi); }
