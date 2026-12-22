@@ -118,7 +118,9 @@
     items.forEach(function (li) {
       var b = $('button', li);
       b.addEventListener('click', function (e) { e.stopPropagation(); var open = !li.classList.contains('is-open'); closeAll(li); li.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); });
-      li.addEventListener('mouseleave', function () { if (li.classList.contains('is-open') && window.matchMedia('(hover: hover)').matches) { li.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
+      li.addEventListener('mouseleave', function () { li.classList.remove('is-hushed'); if (li.classList.contains('is-open') && window.matchMedia('(hover: hover)').matches) { li.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
+      // A pick (a section, or the About Us link itself) closes the list, even with the pointer still over it.
+      li.addEventListener('click', function (e) { if (e.target.closest('a')) { closeAll(); li.classList.add('is-hushed'); } });
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('[data-menu-item]')) closeAll(); });
 
@@ -162,6 +164,22 @@
       else if (openItem) { closeAll(); $('button', openItem).focus(); }
       else if (hdr.classList.contains('is-menu')) { setInline(false); toggle.focus(); }
     });
+    // Following a link out of the menus puts the header back: on the same page (a section of About Us) nothing
+    // else would close them. A link to the page already open (About Us, while on it) goes back to its top
+    // instead of reloading it.
+    function onNavLink(e) {
+      var a = e.target.closest('a[href]'); if (!a) return;
+      if (panelOpen()) setPanel(false);
+      if (hdr.classList.contains('is-menu')) setInline(false);
+      if (a.pathname !== location.pathname || a.hash || a.target || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.scrollTo(0, 0); else window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (location.hash) history.replaceState(history.state, '', a.pathname + location.search);
+    }
+    var hdrNav = $('#hdr-nav', hdr);
+    if (hdrNav) hdrNav.addEventListener('click', onNavLink);
+    if (drawer) drawer.addEventListener('click', onNavLink);
+
     var onChange = function () { closeAll(); if (panelOpen()) setPanel(false); setInline(false); };
     if (desktop.addEventListener) desktop.addEventListener('change', onChange); else if (desktop.addListener) desktop.addListener(onChange);
 
@@ -177,6 +195,34 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { hdr.classList.remove('no-anim'); }); });
     }
     window.addEventListener('scroll', check, { passive: true }); check();
+  }
+
+  // ── Section bar (About Us): marks the part of the page on screen ────────────
+  // A part counts as on screen once its top rises past a line a little below the bar. On small screens the bar
+  // scrolls sideways, so it also slides the marked link into view (scrolling only the bar, never the page).
+  function initSpy() {
+    var bar = $('[data-spy]'); if (!bar) return;
+    var list = $('ul', bar), links = $$('a[href^="#"]', bar);
+    var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    var current = null, queued = false;
+    function mark(a) {
+      if (a === current) return;
+      current = a;
+      links.forEach(function (l) { if (l === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      if (list.scrollWidth > list.clientWidth) {
+        var lr = list.getBoundingClientRect(), ar = a.getBoundingClientRect();
+        list.scrollBy({ left: (ar.left + ar.width / 2) - (lr.left + lr.width / 2), behavior: 'smooth' });
+      }
+    }
+    function update() {
+      queued = false;
+      var line = bar.getBoundingClientRect().bottom + Math.min(160, window.innerHeight * 0.25), pick = links[0];
+      parts.forEach(function (p, i) { if (p && p.getBoundingClientRect().top <= line) pick = links[i]; });
+      mark(pick);
+    }
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   // ── Tabs (generic, ARIA, arrow keys) ───────────────────────────────────────
@@ -372,7 +418,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initCountdown(); initTicker(); initCritical(); initNav(); initTabs(); initLeadForms(); initBrochure(); initTracking();
+    initCountdown(); initTicker(); initCritical(); initNav(); initSpy(); initTabs(); initLeadForms(); initBrochure(); initTracking();
     initProgrammeApply(); initMotion(); initDialogs(); initLightbox();
   });
 })();

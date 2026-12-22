@@ -33,7 +33,7 @@
     },
     {
       "source": "/leadership/",
-      "destination": "/about/leadership/",
+      "destination": "/about/#leadership",
       "permanent": true
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "source": "/faculty/",
-      "destination": "/about/faculty/",
+      "destination": "/about/#faculty",
       "permanent": true
     },
     {
@@ -123,12 +123,27 @@
     },
     {
       "source": "/campus-life/guest-lectures/",
-      "destination": "/about/guest-lectures/",
+      "destination": "/about/#guest-lectures",
       "permanent": true
     },
     {
       "source": "/campus-life/:slug/",
       "destination": "/student-life/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/about/leadership/",
+      "destination": "/about/#leadership",
+      "permanent": true
+    },
+    {
+      "source": "/about/faculty/",
+      "destination": "/about/#faculty",
+      "permanent": true
+    },
+    {
+      "source": "/about/guest-lectures/",
+      "destination": "/about/#guest-lectures",
       "permanent": true
     }
   ]

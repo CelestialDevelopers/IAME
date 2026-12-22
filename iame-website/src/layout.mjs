@@ -28,15 +28,17 @@ export const fmtDate = (iso, opts = { day: 'numeric', month: 'short', year: 'num
 
 // ─── Navigation model (Navigation brief §2). Also drives the drawer, footer and sitemap.
 // Exactly seven items: Home, About Us, Programs, Placements, Events, Student Life, Apply Now (a button).
+// A group with `link` is a link as well as a menu: clicking the label opens that page at the top, hovering it
+// (or its chevron) lists the page's sections. About Us is one page; its items are that page's four parts.
 export const nav = [
   { label: 'Home', href: '/', exact: true },
   {
-    label: 'About Us', id: 'about', match: ['/about/'],
+    label: 'About Us', id: 'about', link: '/about/', match: ['/about/'],
     items: [
-      { href: '/about/', label: 'About IAME', desc: 'Story, CREST, approvals', icon: 'building' },
-      { href: '/about/leadership/', label: 'Leadership', desc: 'The people behind IAME', icon: 'users' },
-      { href: '/about/faculty/', label: 'Faculty', desc: 'Academics and practitioners', icon: 'graduationCap' },
-      { href: '/about/guest-lectures/', label: 'Guest Lectures', desc: 'Industry talks and workshops', icon: 'mic' },
+      { href: '/about/#about-iame', label: 'About IAME', desc: 'Story, CREST, approvals', icon: 'building' },
+      { href: '/about/#leadership', label: 'Leadership', desc: 'The people behind IAME', icon: 'users' },
+      { href: '/about/#faculty', label: 'Faculty', desc: 'Academics and practitioners', icon: 'graduationCap' },
+      { href: '/about/#guest-lectures', label: 'Guest Lectures', desc: 'Industry talks and workshops', icon: 'mic' },
     ],
   },
   {
@@ -169,6 +171,12 @@ ${ticker('top')}
           <ul class="nav__list">
             ${nav.map((g) => g.href
               ? `<li class="nav__item"><a class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" href="${g.href}"${isCurrent(g, current) ? ' aria-current="page"' : ''}>${g.label}</a></li>`
+              : g.link
+              ? `<li class="nav__item nav__item--split has-menu" data-menu-item>
+                  <a class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" href="${g.link}"${current === g.link ? ' aria-current="page"' : ''}>${g.label}</a>
+                  <button type="button" class="nav__caret" aria-expanded="false" aria-controls="m-${g.id}" aria-label="${g.label}: sections">${icon('chevronDown', 'ic-sm')}</button>
+                  ${g.mega ? megaMenu(g) : listMenu(g)}
+                </li>`
               : `<li class="nav__item has-menu" data-menu-item>
                   <button type="button" class="nav__link${isCurrent(g, current) ? ' is-current' : ''}" aria-expanded="false" aria-controls="m-${g.id}">${g.label}${icon('chevronDown', 'ic-sm')}</button>
                   ${g.mega ? megaMenu(g) : listMenu(g)}

@@ -66,14 +66,16 @@ writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admi
 const redirects = [
   // Old iame.edu.in URLs
   ['/admission', '/apply/'], ['/application', '/apply/'], ['/subject', '/programmes/'], ['/courses', '/programmes/'],
-  ['/overview', '/about/'], ['/about-iame', '/about/'], ['/leadership', '/about/leadership/'], ['/subject/about-iame', '/about/'],
+  ['/overview', '/about/'], ['/about-iame', '/about/'], ['/leadership', '/about/#leadership'], ['/subject/about-iame', '/about/'],
   ['/subject/:slug', '/:slug'], ['/placements/overview', '/about/'], ['/pre-placements', '/placements/#training'],
   ['/training-and-support', '/placements/#training'], ['/gallery', '/events/'], ['/tm_pg_album/:slug', '/events/'],
   ['/global-mba', '/programmes/global-mba/'], ['/corporate-mba', '/programmes/corporate-mba/'], ['/bba', '/programmes/bba/'], ['/bcom', '/programmes/bcom/'],
-  ['/contact', '/apply/#contact'], ['/contact-us', '/apply/#contact'], ['/faculty', '/about/faculty/'],
+  ['/contact', '/apply/#contact'], ['/contact-us', '/apply/#contact'], ['/faculty', '/about/#faculty'],
   // Pages of the first trial build that moved under the Navigation brief
-  ['/admissions/', '/apply/'], ['/contact/', '/apply/#contact'], ['/faculty/', '/about/faculty/'], ['/alumni/', '/student-life/#voices'],
-  ['/campus-life/', '/student-life/'], ['/campus-life/guest-lectures/', '/about/guest-lectures/'], ['/campus-life/:slug/', '/student-life/:slug/'],
+  ['/admissions/', '/apply/'], ['/contact/', '/apply/#contact'], ['/faculty/', '/about/#faculty'], ['/alumni/', '/student-life/#voices'],
+  ['/campus-life/', '/student-life/'], ['/campus-life/guest-lectures/', '/about/#guest-lectures'], ['/campus-life/:slug/', '/student-life/:slug/'],
+  // The About Us pages, merged into one page: each old page opens at its section
+  ['/about/leadership/', '/about/#leadership'], ['/about/faculty/', '/about/#faculty'], ['/about/guest-lectures/', '/about/#guest-lectures'],
 ];
 // Vercel: with trailingSlash, /old is redirected to /old/ before redirect rules run, and rule sources match
 // strictly, so every source (and path destination) needs the trailing slash. Collapse the duplicates that creates.

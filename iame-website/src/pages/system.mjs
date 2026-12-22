@@ -189,14 +189,16 @@ function notFound() {
 
 export function sitemapPage(pages) {
   const c = crumbs([['Home', '/'], ['Sitemap', '/sitemap/']]);
+  const about = nav.find((g) => g.id === 'about');
   const groups = [
     ['Main', ['/', '/placements/', '/events/', '/apply/', '/application-status/', '/brochure/']],
-    ['About Us', ['/about/', '/about/leadership/', '/about/faculty/', '/about/guest-lectures/']],
+    ['About Us', ['/about/', ...about.items.slice(1).map((i) => i.href)]],
     ['Programs', ['/programmes/', ...pages.filter((p) => p.path.startsWith('/programmes/') && p.path !== '/programmes/').map((p) => p.path), '/scholarships/']],
     ['Student Life', ['/student-life/', ...pages.filter((p) => p.path.startsWith('/student-life/') && p.path !== '/student-life/').map((p) => p.path)]],
     ['Information', ['/mandatory-disclosure/', '/privacy-policy/', '/terms/', '/refund-policy/', '/announcements/']],
   ];
-  const title = (p) => (pages.find((x) => x.path === p) || {}).title || p;
+  // The About Us parts are sections of /about/, named as in the header menu.
+  const title = (p) => (pages.find((x) => x.path === p) || {}).title || (about.items.find((i) => i.href === p) || {}).label || p;
   const short = (t) => t.split(':')[0].replace(/ \|.*/, '');
   const body = `
 ${pageHero({ crumbs: c, eyebrow: 'Sitemap', title: 'Every page, <em>in one place</em>' })}

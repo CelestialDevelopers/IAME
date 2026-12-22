@@ -876,7 +876,7 @@ export const studentJourney = [
 
 // Corporate exposure and live projects. CONFIRM: IAME to add company names where permitted.
 export const liveExposure = [
-  ['mic', 'Guest sessions', 'Industry speakers on finance, careers, research and entrepreneurship.', '/about/guest-lectures/'],
+  ['mic', 'Guest sessions', 'Industry speakers on finance, careers, research and entrepreneurship.', '/about/#guest-lectures'],
   ['target', 'Live projects', 'Real briefs from partner companies in every MBA semester, presented to their teams.', '/programmes/corporate-mba/#journey'],
   ['layers', 'Case work', 'Case studies and simulations in every core subject, not just lectures.', '/programmes/'],
   ['plane', 'Global immersion', 'Company visits abroad for Global MBA students. Dubai, 2023.', '/student-life/international-trips/'],

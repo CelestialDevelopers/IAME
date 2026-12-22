@@ -359,10 +359,10 @@ function visionariesSection() {
 <section class="section section--alt vis" aria-labelledby="visionaries-title">
   <div class="vis__type" aria-hidden="true"><span>Visionaries</span><span>Visionaries</span><span>Visionaries</span></div>
   <div class="container">
-    ${head({ eyebrow: 'Leadership', title: 'Our <em>visionaries</em>', id: 'visionaries-title', action: `<a class="btn btn--outline" href="/about/leadership/">Meet the leadership ${icon('arrowRight')}</a>` })}
+    ${head({ eyebrow: 'Leadership', title: 'Our <em>visionaries</em>', id: 'visionaries-title', action: `<a class="btn btn--outline" href="/about/#leadership">Meet the leadership ${icon('arrowRight')}</a>` })}
     <ol class="vis__row">${leadership.map((l, i) => `
       <li class="vis__item reveal">
-        <a class="vis__card" href="/about/leadership/#${slugify(l.name)}">
+        <a class="vis__card" href="/about/#${slugify(l.name)}">
           <span class="vis__photo">${l.img ? `<img src="/assets/img/people/${l.img}" alt="" width="400" height="300" loading="lazy" decoding="async"${l.imgPos ? ` style="object-position: ${l.imgPos}"` : ''}>` : `<span class="initials" aria-hidden="true">${initials(l.name)}</span>`}</span>
           <span class="vis__n">${String(i + 1).padStart(2, '0')} — ${esc(l.role)}</span>
           <b class="vis__name">${esc(l.name)}</b>

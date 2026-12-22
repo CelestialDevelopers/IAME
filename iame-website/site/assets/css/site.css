@@ -245,6 +245,13 @@ main:focus { outline: none; }
 .nav__ann { display: inline-flex; align-items: center; margin-right: 30px; font-size: .75rem; font-weight: 500; letter-spacing: .125em; text-transform: uppercase; color: var(--hc-2); white-space: nowrap; transition: color .2s; } /* the announcements page, beside Home */
 .nav__ann:hover, .nav__ann[aria-current] { color: var(--brand); }
 .nav__link.is-current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: currentColor; }
+/* a link that is also a menu (About Us): the label opens the page, the chevron beside it opens the list;
+   hovering either shows the list, and the pair lights up together */
+.nav__caret { display: inline-flex; align-items: center; justify-content: flex-end; width: 20px; color: var(--hc); transition: color .2s; }
+.nav__caret .ic-sm { width: 14px; height: 14px; transition: rotate .2s; }
+.nav__item--split.is-open > .nav__caret .ic-sm { rotate: 180deg; }
+.nav__item--split:not(.is-hushed):hover > :is(.nav__link, .nav__caret), .nav__item--split.is-open > .nav__caret { color: var(--brand); }
+.nav__item--split > .nav__link.is-current::after { right: -20px; } /* underline both */
 
 /* row 2: the note, then the live updates ticker and Apply Now */
 .hdr__note { grid-row: 2; grid-column: 1; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0 30px; font-size: .875rem; color: var(--hc-2); white-space: nowrap; transition: opacity .3s, transform .35s ease, visibility .35s; }
@@ -294,7 +301,9 @@ main:focus { outline: none; }
 .hdr--over:not(.is-scrolled):not(.is-open) .nav__item.is-open > .nav__link,
 .hdr--over:not(.is-scrolled):not(.is-open) .hdr__note a:hover,
 .hdr--over:not(.is-scrolled):not(.is-open) .ticker__item a:hover,
-.hdr--over:not(.is-scrolled):not(.is-open) .nav__ann:hover { color: #E0C78F; }
+.hdr--over:not(.is-scrolled):not(.is-open) .nav__ann:hover,
+.hdr--over:not(.is-scrolled):not(.is-open) .nav__item--split:not(.is-hushed):hover > :is(.nav__link, .nav__caret),
+.hdr--over:not(.is-scrolled):not(.is-open) .nav__item--split.is-open > .nav__caret { color: #E0C78F; }
 .hdr--over:not(.is-scrolled):not(.is-open) .ticker__title { color: #fff; }
 .hdr--over:not(.is-scrolled):not(.is-open) .nav__link.is-current { color: #fff; }
 .hdr--over:not(.is-scrolled):not(.is-open) .hdr__note a { text-decoration-color: rgba(255, 255, 255, .55); }
@@ -305,7 +314,7 @@ body.hdr-over { --hdr-under: var(--hdr-full); }
 .menu { --brand: #7F6226; color: var(--ink); position: absolute; top: calc(100% + 1px); z-index: 2; min-width: 300px; background: #fff; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r) var(--r); box-shadow: 0 24px 48px -16px rgba(14, 26, 43, .2); padding: 10px; display: none; }
 .menu::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--bridge); }
 .nav__item.is-open > .menu { display: block; }
-@media (hover: hover) and (min-width: 1101px) { .nav__item.has-menu:hover > .menu { display: block; } }
+@media (hover: hover) and (min-width: 1101px) { .nav__item.has-menu:not(.is-hushed):hover > .menu { display: block; } } /* hushed: just picked, until the pointer leaves */
 .menu__list a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border-radius: 10px; }
 .menu__list a:hover, .menu__progs a:hover { background: rgba(14, 26, 43, .05); }
 .menu__ic { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); flex: none; }
@@ -1170,12 +1179,19 @@ body { color: var(--ink-2); font-size: 1rem; }
 .hdr__apply[aria-current] { box-shadow: 0 0 0 3px rgba(168, 132, 63, .2); }
 
 
-/* Sub-navigation (About Us pages) */
+/* Section bar (About Us): sticky in-page links; site.js marks the part on screen */
+:root { --subnav: 58px; } /* the bar's height: 8 + 40 + 8 padding and links, plus its two 1px borders */
 .subnav { border-block: 1px solid var(--line); background: var(--bg); position: sticky; top: var(--hdr); z-index: 20; }
 .subnav ul { list-style: none; margin: 0; display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
 .subnav a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: .92rem; color: var(--ink-2); white-space: nowrap; }
 .subnav a:hover { color: var(--brand); background: var(--brand-tint); }
 .subnav a[aria-current] { background: var(--ink); color: #fff; }
+/* on a page with the bar, jumps land just below the header and the bar: a tight section at its top edge,
+   a full one with 48px of its top padding showing (not all 112), anything deeper with a little air */
+:where(main:has(> .subnav)) :where([id]) { scroll-margin-top: calc(var(--hdr) + var(--subnav) + 16px); }
+:where(main:has(> .subnav)) > section[id] { scroll-margin-top: calc(var(--hdr) + var(--subnav)); }
+:where(main:has(> .subnav)) > .section:not(.section--tight)[id] { scroll-margin-top: calc(var(--hdr) + var(--subnav) + 48px - var(--section)); }
+@media (prefers-reduced-motion: no-preference) { html:has(main > .subnav) { scroll-behavior: smooth; } }
 
 /* Sections */
 .section--tight { padding-block: clamp(40px, 5vw, 64px); }
