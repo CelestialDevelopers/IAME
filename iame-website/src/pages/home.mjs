@@ -400,7 +400,6 @@ function guestsSection() {
             <blockquote class="gst__q"><p>${esc(g.quote)}</p></blockquote>
           </figure>`).join('')}
         </div>
-        <p class="gst__hint">Select a portrait to read their words</p>
       </div>
       <div class="gst__photo">${guests.map((g, i) => `
         <img class="gst__img${i ? '' : ' is-on'}" src="/assets/img/guests/${g.img}" alt="" width="${g.w}" height="${g.h}" style="object-position: ${g.pos}" loading="lazy" decoding="async" data-guest-photo="${i}">`).join('')}
