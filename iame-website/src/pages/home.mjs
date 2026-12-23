@@ -1,5 +1,5 @@
 import { icon } from '../icons.mjs';
-import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, scholarships, placementYears, placementStories, testimonials, leadership, events, inr, brochure } from '../data.mjs';
+import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, scholarships, placementYears, placementStories, testimonials, leadership, events, inr, brochure, guests } from '../data.mjs';
 import { esc, head, waLink, BUILD_DATE, applyBtn } from '../layout.mjs';
 
 export function reachBlock({ contactLink = true } = {}) {
@@ -374,6 +374,42 @@ function visionariesSection() {
 </section>`;
 }
 
+// "Distinguished Guests" (after an editorial fashion-house page): the heading set large in Montserrat, then three columns:
+// the guests' thumbnails at the foot of the left column, their words in the middle and a large photo on the right.
+// The first guest opens selected; pressing another thumbnail shows that guest's words and photo instead
+// (/assets/js/guests.js). Without the script the first photo stays and every guest's words are shown.
+function guestsSection() {
+  return `
+<section class="section gst" id="guests" aria-labelledby="gst-title" data-guests>
+  <div class="container">
+    <h2 class="gst__title" id="gst-title">Distinguished Guests</h2>
+    <div class="gst__grid reveal">
+      <div class="gst__side">
+        <p class="gst__eyebrow">Guests at IAME</p>
+        <ul class="gst__thumbs">${guests.map((g, i) => `
+          <li><button type="button" class="gst__thumb" data-guest="${i}" aria-pressed="false" aria-controls="gst-words">
+            <span class="gst__tm"><img src="/assets/img/guests/${g.thumb}" alt="" width="320" height="240" loading="lazy" decoding="async"></span>
+            <span class="gst__tn"><b>${esc(g.name)}</b><small>${esc(g.role)}</small></span>
+          </button></li>`).join('')}
+        </ul>
+      </div>
+      <div class="gst__text" id="gst-words" aria-live="polite">
+        <div>${guests.map((g, i) => `
+          <figure class="gst__say" data-guest-say="${i}">
+            <figcaption><h3 class="gst__name">${esc(g.name)}</h3><p class="gst__role">${esc(g.role)}</p></figcaption>
+            <blockquote class="gst__q"><p>${esc(g.quote)}</p></blockquote>
+          </figure>`).join('')}
+        </div>
+        <p class="gst__hint">Select a portrait to read their words</p>
+      </div>
+      <div class="gst__photo">${guests.map((g, i) => `
+        <img class="gst__img${i ? '' : ' is-on'}" src="/assets/img/guests/${g.img}" alt="" width="${g.w}" height="${g.h}" style="object-position: ${g.pos}" loading="lazy" decoding="async" data-guest-photo="${i}">`).join('')}
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
 export default function home() {
   const body = `
 <section class="hero" aria-labelledby="hero-title">
@@ -438,6 +474,8 @@ ${visionariesSection()}
 
 ${brochureSection()}
 
+${guestsSection()}
+
 <section class="section">
   <div class="container">
     ${head({ eyebrow: 'How to reach us', title: 'Off Kanakapura Road, <em>behind The Art of Living</em>' })}
@@ -451,7 +489,7 @@ ${brochureSection()}
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
     description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
-    scripts: ['morph-card.js', 'campus-ring.js'],
+    scripts: ['morph-card.js', 'campus-ring.js', 'guests.js'],
     endCta: false, // the page ends with its own admissions section (brochureSection), so no apply band above the footer
   }];
 }

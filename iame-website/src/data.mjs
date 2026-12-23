@@ -727,6 +727,24 @@ export const testimonials = [
   { name: 'Somukumar Chennamgari', meta: 'Student, IAME', quote: 'I am learning new things and getting opportunities to grow. I have faculty who are enlightening my path. My college is my second home.' },
 ];
 
+// ─── Home "Distinguished Guests" (just above How to reach us) ────────────────
+// Well-known people who have visited IAME, and what they said to the students. Names, roles and words as supplied by
+// IAME (Dec 2026); "Standard Charted" on the supplied card corrected to "Standard Chartered". Photos are in
+// /assets/img/guests/: the full portrait for the large frame (pos = which part stays in view when it is cropped) and a
+// head-and-shoulders crop for the thumbnail.
+export const guests = [
+  {
+    name: 'Mrs. Sudha N. Murty', role: 'Infosys Foundation',
+    img: 'sudha-murty.jpg', w: 1200, h: 969, pos: '55% 50%', thumb: 'sudha-murty-thumb.jpg',
+    quote: 'It is an eco-friendly and nice institution. I like students’ participation. The management is trying to establish good norms and values.',
+  },
+  {
+    name: 'Dr. Arun Madhavan', role: 'Former Director, Standard Chartered Bank',
+    img: 'arun-madhavan.jpg', w: 1000, h: 1244, pos: '50% 0%', thumb: 'arun-madhavan-thumb.jpg',
+    quote: 'Happy to interact with you all. Great interaction with the students on business ethics and spirituality.',
+  },
+];
+
 // ─── Campus life (Brief §9) ─────────────────────────────────────────────────
 export const campusPages = [
   {
