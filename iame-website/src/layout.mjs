@@ -35,10 +35,9 @@ export const nav = [
   {
     label: 'About Us', id: 'about', link: '/about/', match: ['/about/'],
     items: [
-      { href: '/about/#about-iame', label: 'About IAME', desc: 'Story, CREST, approvals', icon: 'building' },
+      { href: '/about/#about-iame', label: 'About IAME', desc: 'Story, CREST, campus', icon: 'building' },
       { href: '/about/#leadership', label: 'Leadership', desc: 'The people behind IAME', icon: 'users' },
       { href: '/about/#faculty', label: 'Faculty', desc: 'Academics and practitioners', icon: 'graduationCap' },
-      { href: '/about/#guest-lectures', label: 'Guest Lectures', desc: 'Industry talks and workshops', icon: 'mic' },
     ],
   },
   {

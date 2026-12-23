@@ -197,34 +197,6 @@
     window.addEventListener('scroll', check, { passive: true }); check();
   }
 
-  // ── Section bar (About Us): marks the part of the page on screen ────────────
-  // A part counts as on screen once its top rises past a line a little below the bar. On small screens the bar
-  // scrolls sideways, so it also slides the marked link into view (scrolling only the bar, never the page).
-  function initSpy() {
-    var bar = $('[data-spy]'); if (!bar) return;
-    var list = $('ul', bar), links = $$('a[href^="#"]', bar);
-    var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
-    var current = null, queued = false;
-    function mark(a) {
-      if (a === current) return;
-      current = a;
-      links.forEach(function (l) { if (l === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-      if (list.scrollWidth > list.clientWidth) {
-        var lr = list.getBoundingClientRect(), ar = a.getBoundingClientRect();
-        list.scrollBy({ left: (ar.left + ar.width / 2) - (lr.left + lr.width / 2), behavior: 'smooth' });
-      }
-    }
-    function update() {
-      queued = false;
-      var line = bar.getBoundingClientRect().bottom + Math.min(160, window.innerHeight * 0.25), pick = links[0];
-      parts.forEach(function (p, i) { if (p && p.getBoundingClientRect().top <= line) pick = links[i]; });
-      mark(pick);
-    }
-    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
   // ── Tabs (generic, ARIA, arrow keys) ───────────────────────────────────────
   function initTabs() {
     $$('[data-tabs]').forEach(function (root) {
@@ -418,7 +390,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initCountdown(); initTicker(); initCritical(); initNav(); initSpy(); initTabs(); initLeadForms(); initBrochure(); initTracking();
+    initCountdown(); initTicker(); initCritical(); initNav(); initTabs(); initLeadForms(); initBrochure(); initTracking();
     initProgrammeApply(); initMotion(); initDialogs(); initLightbox();
   });
 })();

@@ -1,4 +1,4 @@
-/* Events archive (type/year filters, cards or timeline view), guest-lecture filters and the faculty department filter. */
+/* Events archive (type/year filters, cards or timeline view) and the faculty department filter. */
 (function () {
   'use strict';
   var U = window.IAMEUI, $ = U.$, $$ = U.$$;
@@ -25,16 +25,6 @@
     type.addEventListener('change', apply); year.addEventListener('change', apply);
     apply();
   }
-  function initLectures() {
-    var root = $('[data-lectures]'); if (!root) return;
-    var year = $('[data-l-year]', root), topic = $('[data-l-topic]', root), cards = $$('.lecture', root), count = $('[data-l-count]', root), empty = $('[data-l-empty]', root);
-    function apply() {
-      var n = 0;
-      cards.forEach(function (c) { var ok = (!year.value || c.dataset.year === year.value) && (!topic.value || c.dataset.topic === topic.value); c.hidden = !ok; if (ok) n++; });
-      count.textContent = n + (n === 1 ? ' session' : ' sessions'); empty.hidden = n > 0;
-    }
-    year.addEventListener('change', apply); topic.addEventListener('change', apply);
-  }
   function initFaculty() {
     var root = $('[data-faculty]'); if (!root) return;
     var btns = $$('[data-area]', root), cards = $$('[data-person]', root), count = $('[data-fac-count]', root);
@@ -47,5 +37,5 @@
       });
     });
   }
-  document.addEventListener('DOMContentLoaded', function () { initEvents(); initLectures(); initFaculty(); });
+  document.addEventListener('DOMContentLoaded', function () { initEvents(); initFaculty(); });
 })();

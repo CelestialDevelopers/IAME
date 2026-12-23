@@ -1179,19 +1179,33 @@ body { color: var(--ink-2); font-size: 1rem; }
 .hdr__apply[aria-current] { box-shadow: 0 0 0 3px rgba(168, 132, 63, .2); }
 
 
-/* Section bar (About Us): sticky in-page links; site.js marks the part on screen */
-:root { --subnav: 58px; } /* the bar's height: 8 + 40 + 8 padding and links, plus its two 1px borders */
-.subnav { border-block: 1px solid var(--line); background: var(--bg); position: sticky; top: var(--hdr); z-index: 20; }
-.subnav ul { list-style: none; margin: 0; display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
-.subnav a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: .92rem; color: var(--ink-2); white-space: nowrap; }
-.subnav a:hover { color: var(--brand); background: var(--brand-tint); }
-.subnav a[aria-current] { background: var(--ink); color: #fff; }
-/* on a page with the bar, jumps land just below the header and the bar: a tight section at its top edge,
-   a full one with 48px of its top padding showing (not all 112), anything deeper with a little air */
-:where(main:has(> .subnav)) :where([id]) { scroll-margin-top: calc(var(--hdr) + var(--subnav) + 16px); }
-:where(main:has(> .subnav)) > section[id] { scroll-margin-top: calc(var(--hdr) + var(--subnav)); }
-:where(main:has(> .subnav)) > .section:not(.section--tight)[id] { scroll-margin-top: calc(var(--hdr) + var(--subnav) + 48px - var(--section)); }
-@media (prefers-reduced-motion: no-preference) { html:has(main > .subnav) { scroll-behavior: smooth; } }
+/* About Us, part 1 "About IAME": the page opens on IAME's story as one long serif quote, with a square photo and three
+   key facts in ovals under the photo. Below 960px the photo and the ovals follow the quote. Where the ovals would be
+   too small for their text (a narrow photo column on small laptops, or a phone) they become full-width pills, one under
+   the other. */
+.aiame { padding: clamp(32px, 4vw, 48px) 0 var(--section); }
+.aiame__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+.aiame .eyebrow { margin-bottom: 28px; }
+.aiame__quote { font-family: var(--accent); font-weight: 400; font-size: clamp(1.14rem, 1.5vw, 1.36rem); line-height: 1.66; letter-spacing: -.005em; color: var(--ink); text-wrap: pretty; }
+.aiame__mark { font-size: 3.4em; line-height: 0; vertical-align: -.5em; color: var(--champagne); margin-right: .04em; }
+.aiame__mark--end { margin: 0 0 0 .04em; }
+.aiame__img { aspect-ratio: 1; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.aiame__img img { width: 100%; height: 100%; object-fit: cover; }
+.aiame__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.aiame__stats li { aspect-ratio: 4 / 3; border-radius: 50%; border: 1px solid var(--line-2); background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 18px; text-align: center; }
+.aiame__stats span { font-family: var(--mono); font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+.aiame__stats b { font-family: var(--display); font-weight: 600; font-size: .92rem; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+/* the About menu's jumps glide, and land with 48px of a section's top padding showing rather than all of it */
+@media (prefers-reduced-motion: no-preference) { html:has(main > .aiame) { scroll-behavior: smooth; } }
+:where(main:has(> .aiame)) > .section[id] { scroll-margin-top: calc(var(--hdr) + 48px - var(--section)); }
+@media (max-width: 960px) {
+  .aiame__grid { grid-template-columns: 1fr; }
+  .aiame__side { width: 100%; max-width: 520px; }
+}
+@media (min-width: 961px) and (max-width: 1240px), (max-width: 560px) {
+  .aiame__stats { grid-template-columns: 1fr; gap: 8px; }
+  .aiame__stats li { aspect-ratio: auto; border-radius: 999px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 14px 22px; text-align: left; }
+}
 
 /* Sections */
 .section--tight { padding-block: clamp(40px, 5vw, 64px); }
@@ -1309,8 +1323,7 @@ body { color: var(--ink-2); font-size: 1rem; }
 .lstrip b { display: block; color: var(--ink); font-size: .95rem; line-height: 1.3; }
 .lstrip small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
 
-/* About: key facts, people, profiles, lectures */
-.facts--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* About: people and profiles */
 .facts { box-shadow: var(--shadow); }
 .people--lead { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .person { position: relative; }
@@ -1325,19 +1338,6 @@ body { color: var(--ink-2); font-size: 1rem; }
 .profile__img { width: 84px; height: 84px; border-radius: 20px; overflow: hidden; flex: none; display: grid; place-items: center; background: linear-gradient(135deg, #F3EAD7, #FAF6EE); }
 .profile__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .profile__img .initials { font-family: var(--display); font-weight: 800; font-size: 1.6rem; color: var(--brand); }
-.badge-card .link { display: inline-flex; }
-.lectures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.lecture { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-.lecture__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); cursor: zoom-in; }
-.lecture__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.lecture:hover .lecture__img img { transform: scale(1.03); }
-.lecture__body { padding: 18px 20px 20px; }
-.lecture__m { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
-.lecture__t { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: 1.2rem; line-height: 1.25; color: var(--ink); letter-spacing: -.02em; }
-.lecture__s { margin-top: 8px; font-size: .9rem; }
-.lecture__s b { color: var(--ink); }
-.lecture__s span { display: block; color: var(--muted); font-size: .84rem; }
-.lecture__a { margin-top: 12px; display: flex; gap: 6px; align-items: center; font-size: .8rem; font-weight: 600; color: var(--brand); }
 .empty { display: flex; gap: 12px; align-items: center; justify-content: center; text-align: left; }
 .empty .ic { color: var(--brand); }
 
@@ -1490,9 +1490,6 @@ body.papply-on .wa-float { bottom: 88px; }
   .process li::after { display: none; }
 }
 @media (max-width: 1100px) {
-  .facts--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .facts--6 > div:nth-child(3n) { border-right: 0; }
-  .facts--6 > div:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
   .people--lead, .lstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .psch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sj { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1502,16 +1499,12 @@ body.papply-on .wa-float { bottom: 88px; }
 @media (max-width: 900px) {
   .papply { display: none; }
   body.papply-on .wa-float { bottom: 24px; }
-  .ehl, .ecards, .lectures, .doc-list--3, .kpis--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ehl, .ecards, .doc-list--3, .kpis--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps-h--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .subnav { top: var(--hdr); }
 }
 @media (max-width: 640px) {
-  .ehl, .ecards, .lectures, .doc-list--3, .people--lead, .lstrip, .psch, .sj, .process, .routes--4, .steps-h--4 { grid-template-columns: 1fr; }
+  .ehl, .ecards, .doc-list--3, .people--lead, .lstrip, .psch, .sj, .process, .routes--4, .steps-h--4 { grid-template-columns: 1fr; }
   .kpis--4 { grid-template-columns: 1fr 1fr; }
-  .facts--6 { grid-template-columns: 1fr 1fr; }
-  .facts--6 > div { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line); }
-  .facts--6 > div:nth-child(2n) { border-right: 0 !important; }
   .story__more { padding-left: 18px; }
   .nudge { padding: 16px; }
   .nudge .btn-row, .nudge .btn--apply { width: 100%; }
@@ -1526,7 +1519,7 @@ body.papply-on .wa-float { bottom: 88px; }
   .docbar__date { margin-left: 0; width: 100%; }
 }
 @media print {
-  .endcta, .papply, .subnav, .lightbox { display: none !important; }
+  .endcta, .papply, .lightbox { display: none !important; }
 }
 /* Compact timeline inside the Apply page's key-info cards */
 .keyinfo .timeline li { grid-template-columns: 52px 10px minmax(0, 1fr); gap: 12px; padding: 11px 0; font-size: .9rem; }

@@ -38,7 +38,7 @@ Seven top-level items, the same on every page: **Home · About Us · Programs ·
 
 | Menu | Pages |
 |---|---|
-| About Us | `/about/` (story, vision, mission, CREST, approvals, campus) · `/about/leadership/` · `/about/faculty/` · `/about/guest-lectures/` |
+| About Us | `/about/`, one page: About IAME (story as a quote, key facts), story/vision/mission, CREST, campus, leadership (`#leadership`), faculty (`#faculty`). Guest lectures are in the Events archive. |
 | Programs | `/programmes/` (overview, comparison, quiz, scholarship summary) · 5 programme pages · `/scholarships/` |
 | Placements | `/placements/`: highest, minimum, average, median (each with how it is calculated), counters, salary range, sector-grouped recruiters, training process, stories, reports |
 | Events | `/events/`: upcoming first, archive with type/year filters and a cards/timeline view; one page per event with a photo lightbox |
@@ -74,7 +74,7 @@ The earlier dark "Future" theme is no longer in the project (a backup exists onl
 | §8.1 Six-step tracker (UG/PG) on home, programme and Apply Now pages | Shared component |
 | §8.2 Enquiry → application → documents & payment, progress bar, save & resume, conditional sensitive fields with reasons + consent, confirmation + reference number, status check, offline option, old page retired | `/apply/`, `/application-status/`, `/apply/#offline` |
 | §8.3 WhatsApp, click-to-call, callback form, brochure behind a short lead form, admission FAQ | Site-wide |
-| §9 About + CREST (interactive), leadership, faculty (filterable), guest lectures, placements, Student Life and campus pages, events, mandatory disclosure, policies, sitemap | See *Site structure* |
+| §9 About + CREST (interactive), leadership, faculty (filterable), guest lectures (as events), placements, Student Life and campus pages, events, mandatory disclosure, policies, sitemap | See *Site structure* |
 | Navigation brief: 7-item menu, Apply Now placements, sticky header, breadcrumbs, programme disclosure download, event pages and galleries, footer contact/links/badges | Every page |
 | §10 SEO: unique titles/descriptions, canonical, Open Graph, JSON-LD (CollegeOrUniversity, Course, FAQPage, BreadcrumbList), `sitemap.xml`, `robots.txt`, redirects | Built automatically |
 | §10 Analytics: form start/complete, apply/WhatsApp/call clicks, finder/calculator/quiz use, brochure downloads | `dataLayer` events, ready for GA4/GTM |

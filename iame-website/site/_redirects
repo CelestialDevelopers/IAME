@@ -24,9 +24,9 @@
 /faculty/  /about/#faculty  301
 /alumni/  /student-life/#voices  301
 /campus-life/  /student-life/  301
-/campus-life/guest-lectures/  /about/#guest-lectures  301
+/campus-life/guest-lectures/  /events/#archive  301
 /campus-life/:slug/  /student-life/:slug/  301
 /about/leadership/  /about/#leadership  301
 /about/faculty/  /about/#faculty  301
-/about/guest-lectures/  /about/#guest-lectures  301
+/about/guest-lectures/  /events/#archive  301
 /*  /404.html  404

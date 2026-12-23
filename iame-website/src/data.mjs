@@ -675,6 +675,10 @@ export const whyIame = [
   ['music', 'Vibrant student life', 'Fests, clubs, sports days and trips all year.', 'Run or take part in UDDAN, Antaragni (cultural day), Sadhana (sports day) and Kalanjali, plus trips such as Dandeli and Bangalore Darshan, celebrations and awareness drives.'],
 ];
 
+// About Us, first section: IAME's story, shown as one long quote. Text as given in the Dec 2026 redesign brief.
+// CONFIRM: "19 years" matches the home page figure; site.established (2008) makes it 18 in 2026.
+export const aboutIntro = 'For 19 years, the International Academy of Management & Entrepreneurship (IAME) has believed that great business leaders are made, not born, and it was founded to give ambitious young minds a place to become exactly that. Our vision is to shape leaders who build careers with purpose and lives with meaning, set on a green campus in Bengaluru where nature, focus and ambition grow side by side. Our mission is to make every student ready for the real world from day one, through hands-on learning, close mentorship and a real link between the classroom and industry. Integrity, curiosity, entrepreneurial spirit and giving back to the community are the values behind everything IAME does, from its clubs and celebrations to its service work. Students from across 7 states have found a second home here, and the work they go on to do at companies like Google, Deutsche Bank & JP Morgan Chase, shows that IAME doesn’t just teach business, it builds the people who lead it.';
+
 // CONFIRM: "CREST" is named in the brief but not defined on the current site.
 export const crest = [
   ['C', 'Communication', 'Speak, write and present with confidence: daily practice, not a one-off workshop.'],
@@ -853,7 +857,8 @@ export const announcements = [
 ];
 
 // ─── Guest lectures (Navigation brief §5.4). VERIFIED from the current site's gallery and campus pages.
-// Add upcoming lectures with a future date: they show at the top of the page. Link them from the ticker too.
+// Not shown anywhere right now: the Guest Lectures section was taken off About Us in the Dec 2026 redesign, and the
+// talks that are also events appear in the Events archive. Kept so the list can come back without re-collecting it.
 export const guestLectures = [
   { date: '2023-09-14', topic: 'Sustainable Online Shopping', area: 'Marketing & e-commerce', speaker: 'Dr. K. Lakshmisha', designation: 'Guest speaker', org: '', format: 'Seminar', img: 'classroom.jpg' },
   { date: '2023-09-02', topic: 'Derivatives', area: 'Finance', speaker: 'Industry guest speaker', designation: '', org: '', format: 'Guest lecture', img: 'students-group.webp' },
@@ -876,7 +881,7 @@ export const studentJourney = [
 
 // Corporate exposure and live projects. CONFIRM: IAME to add company names where permitted.
 export const liveExposure = [
-  ['mic', 'Guest sessions', 'Industry speakers on finance, careers, research and entrepreneurship.', '/about/#guest-lectures'],
+  ['mic', 'Guest sessions', 'Industry speakers on finance, careers, research and entrepreneurship.', '/events/#archive'],
   ['target', 'Live projects', 'Real briefs from partner companies in every MBA semester, presented to their teams.', '/programmes/corporate-mba/#journey'],
   ['layers', 'Case work', 'Case studies and simulations in every core subject, not just lectures.', '/programmes/'],
   ['plane', 'Global immersion', 'Company visits abroad for Global MBA students. Dubai, 2023.', '/student-life/international-trips/'],

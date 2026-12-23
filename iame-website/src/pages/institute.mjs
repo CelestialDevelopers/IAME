@@ -1,18 +1,13 @@
-// About Us (Navigation brief §5): one page, /about/, in four parts: About IAME, Leadership, Faculty and Guest
-// Lectures. The header's About Us link opens the top of the page; hovering it lists the four parts, and the
-// sticky section bar under the hero jumps between them and marks the one on screen.
+// About Us (Navigation brief §5): one page, /about/. It opens on "About IAME" (IAME's story as one long quote beside a
+// photo and three key facts), then Leadership and Faculty. The header's About Us link opens the top of the page, and
+// hovering it lists the parts, which jump to their section.
 import { icon } from '../icons.mjs';
-import { site, crest, leadership, governingCouncil, faculty, programmes, guestLectures, undatedLectures } from '../data.mjs';
-import { esc, head, pageHero, crumbs, noteBox, fmtDate, BUILD_DATE, applyNudge, nav } from '../layout.mjs';
+import { site, aboutIntro, crest, leadership, governingCouncil, faculty } from '../data.mjs';
+import { esc, head, crumbs, noteBox, applyNudge, nav } from '../layout.mjs';
 import { slugify, initials } from './home.mjs';
 
-// The parts come from the header's About Us menu, so the dropdown and the section bar always agree.
+// The parts come from the header's About Us menu, so the dropdown's links and the section ids always agree.
 const parts = nav.find((g) => g.id === 'about').items.map((i) => ({ id: i.href.split('#')[1], label: i.label }));
-
-// Sticky section bar: in-page links; site.js moves aria-current to the part on screen.
-function sectionBar() {
-  return `<nav class="subnav" aria-label="About Us sections" data-spy><div class="container"><ul>${parts.map((p, i) => `<li><a href="#${p.id}"${i === 0 ? ' aria-current="true"' : ''}>${esc(p.label)}</a></li>`).join('')}</ul></div></nav>`;
-}
 
 // A card that opens a full profile in a dialog (brief §5.2, §5.3).
 function personCard(p, { id, bio = '', lines = [], tag = '' } = {}) {
@@ -45,20 +40,24 @@ function profileDialog(p, { id, body }) {
 </dialog>`;
 }
 
-// Part 1: About IAME (key facts, story, CREST, approvals, campus). The part starts at the key facts.
-function aboutIame(id) {
-  const facts = [
-    ['Established', String(site.established)],
-    ['Affiliation', 'Bangalore University'],
-    ['Approvals', 'AICTE · NAAC'],
-    ['Location', 'Kanakapura Road, Bengaluru'],
-    ['Programmes', `${programmes.length} · MBA, BBA, B.Com`],
-    ['Students', site.studentStrength],
-  ];
+// Part 1: About IAME. The page opens on IAME's story as one long quote; beside it a square photo with three key facts
+// in ovals under it. Story, vision and mission follow, then CREST and the campus.
+function aboutIame(id, c) {
+  const stats = [['Established in', String(site.established)], ['Affiliated with', 'Bangalore University'], ['Run by', site.trust]];
   return `
-<section aria-label="Key facts" class="section section--tight" id="${id}">
+<section class="aiame" id="${id}" aria-labelledby="${id}-t">
   <div class="container">
-    <dl class="facts facts--6 reveal">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${c.html}
+    <div class="aiame__grid">
+      <div class="aiame__main">
+        <h1 class="eyebrow" id="${id}-t">About IAME</h1>
+        <blockquote class="aiame__quote"><p><span class="aiame__mark" aria-hidden="true">“</span>${esc(aboutIntro)}<span class="aiame__mark aiame__mark--end" aria-hidden="true">”</span></p></blockquote>
+      </div>
+      <div class="aiame__side">
+        <div class="aiame__img"></div>
+        <ul class="aiame__stats">${stats.map(([k, v]) => `<li><span>${k}</span><b>${esc(v)}</b></li>`).join('')}</ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -79,17 +78,6 @@ function aboutIame(id) {
       ${crest.map(([l, t], i) => `<button class="crest__btn" role="tab" id="ct-${l}" aria-controls="cp-${l}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''}><b>${l}</b><span>${esc(t)}</span></button>`).join('')}
     </div>
     ${crest.map(([l, t, d], i) => `<div class="crest__panel" role="tabpanel" id="cp-${l}" aria-labelledby="ct-${l}" ${i ? 'hidden' : ''}><b aria-hidden="true">${l}</b><div><h3 class="h3">${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('')}
-  </div>
-</section>
-
-<section class="section section--alt" id="approvals">
-  <div class="container">
-    ${head({ eyebrow: 'Approvals & affiliations', title: 'Recognised, <em>and verifiable</em>', lead: 'Certificates are part of the AICTE mandatory disclosure. Download them below.' })}
-    <div class="grid grid-3">
-      <div class="card badge-card reveal">${icon('graduationCap', 'card__ic')}<h3 class="h3">Bangalore University</h3><p>All programmes are affiliated, and degrees are awarded by the university.</p><a class="link mt-16" href="${site.mandatoryDisclosurePdf}" target="_blank" rel="noopener">${icon('download', 'ic-sm')} Affiliation details (PDF)</a></div>
-      <div class="card badge-card reveal">${icon('shield', 'card__ic')}<h3 class="h3">AICTE</h3><p>MBA and BBA programmes are approved by the All India Council for Technical Education, Government of India.</p><a class="link mt-16" href="${site.mandatoryDisclosurePdf}" target="_blank" rel="noopener">${icon('download', 'ic-sm')} AICTE approval (PDF)</a></div>
-      <div class="card badge-card reveal">${icon('award', 'card__ic')}<h3 class="h3">NAAC</h3><p>NAAC accredited. Committee and compliance details are in the mandatory disclosure.</p><a class="link mt-16" href="/mandatory-disclosure/">Mandatory Disclosures ${icon('arrowRight', 'ic-sm')}</a></div>
-    </div>
   </div>
 </section>
 
@@ -147,53 +135,13 @@ function facultyPart(id) {
 </section>`;
 }
 
-// Part 4: Guest lectures: upcoming first, then the archive with year and topic filters (events.js).
-function guestLecturesPart(id) {
-  const upcoming = guestLectures.filter((g) => g.date >= BUILD_DATE).sort((a, b) => a.date.localeCompare(b.date));
-  const past = guestLectures.filter((g) => g.date < BUILD_DATE).sort((a, b) => b.date.localeCompare(a.date));
-  const years = [...new Set(past.map((g) => g.date.slice(0, 4)))];
-  const areas = [...new Set(past.map((g) => g.area))].sort();
-  const card = (g) => `
-<article class="lecture" data-year="${g.date.slice(0, 4)}" data-topic="${esc(g.area)}">
-  <a class="lecture__img" href="/assets/img/${g.img}" data-lightbox-single><img src="/assets/img/${g.img}" alt="${esc(g.format)}: ${esc(g.topic)}" loading="lazy" width="400" height="260"></a>
-  <div class="lecture__body">
-    <p class="lecture__m"><span class="pill">${esc(g.format)}</span><time datetime="${g.date}">${fmtDate(g.date)}</time></p>
-    <h4 class="lecture__t">${esc(g.topic)}</h4>
-    <p class="lecture__s"><b>${esc(g.speaker)}</b>${[g.designation, g.org].filter(Boolean).length ? `<span>${esc([g.designation, g.org].filter(Boolean).join(', '))}</span>` : ''}</p>
-    <p class="lecture__a">${icon('layers', 'ic-sm')}${esc(g.area)}</p>
-  </div>
-</article>`;
-  return `
-<section class="section section--alt" id="${id}">
-  <div class="container">
-    ${head({ eyebrow: 'Guest lectures', title: 'Industry in <em>the classroom</em>', lead: 'Talks, workshops and seminars by practitioners and academics. Upcoming sessions are listed first and announced in the bar at the top of every page.' })}
-    <h3 class="h3">Upcoming</h3>
-    ${upcoming.length ? `<div class="lectures mt-16">${upcoming.map(card).join('')}</div>` : `<div class="empty mt-16">${icon('calendar')}<p>No guest lectures are scheduled right now. New sessions are announced in the <a class="link" href="/announcements/">announcements bar</a> as soon as they are confirmed.</p></div>`}
-    <div class="mt-48" data-lectures>
-      <h3 class="h3">Past lectures and workshops</h3>
-      <div class="filters mt-16" role="group" aria-label="Filter lectures">
-        <label class="field"><span class="sr">Year</span><select data-l-year><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join('')}</select></label>
-        <label class="field"><span class="sr">Topic</span><select data-l-topic><option value="">All topics</option>${areas.map((a) => `<option>${esc(a)}</option>`).join('')}</select></label>
-        <p class="small muted" data-l-count role="status" aria-live="polite">${past.length} sessions</p>
-      </div>
-      <div class="lectures" data-lightbox>${past.map(card).join('')}</div>
-      <div class="empty mt-16" data-l-empty hidden>No lectures match these filters.</div>
-      ${undatedLectures.length ? `<p class="small muted mt-24">Also hosted: ${undatedLectures.map(esc).join('; ')}.</p>` : ''}
-    </div>
-  </div>
-</section>`;
-}
-
 function aboutPage() {
   const c = crumbs([['Home', '/'], ['About Us', '/about/']]);
-  const [pAbout, pLead, pFac, pTalks] = parts.map((p) => p.id);
+  const [pAbout, pLead, pFac] = parts.map((p) => p.id);
   const body = `
-${pageHero({ crumbs: c, eyebrow: `About IAME · Est. ${site.established}`, title: 'A business school built on <em>soft skills and real-world practice</em>', lead: `Run by the ${esc(site.trust)} since ${site.established}, affiliated to Bangalore University and approved by AICTE. We teach business the way it is practised: with live projects, visits and confidence-building from day one.`, aside: '<img src="/assets/img/campus-building.webp" alt="The IAME campus building off Kanakapura Road" width="600" height="450">' })}
-${sectionBar()}
-${aboutIame(pAbout)}
+${aboutIame(pAbout, c)}
 ${leadershipPart(pLead)}
 ${facultyPart(pFac)}
-${guestLecturesPart(pTalks)}
 
 <section class="section">
   <div class="container">
@@ -202,8 +150,8 @@ ${guestLecturesPart(pTalks)}
 </section>`;
   return {
     path: '/about/',
-    title: 'About IAME: Story, Leadership, Faculty & Guest Lectures',
-    description: `About IAME Bengaluru: established ${site.established}, run by ${site.trust}, affiliated to Bangalore University and approved by AICTE. Our story, CREST pedagogy, campus, leadership, faculty and guest lectures.`,
+    title: 'About IAME: Story, Leadership & Faculty',
+    description: `About IAME Bengaluru: established ${site.established}, run by ${site.trust}, affiliated to Bangalore University and approved by AICTE. Our story, CREST pedagogy, campus, leadership and faculty.`,
     body, scripts: ['events.js'], jsonld: [c.ld],
   };
 }

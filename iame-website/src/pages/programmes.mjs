@@ -7,7 +7,7 @@ import { storiesBlock } from './home.mjs';
 const feeColors = ['#0E1A2B', '#C8A96A', '#7F6226', '#5C6B82', '#D9CBB0'];
 
 const diffLinks = {
-  sparkles: '/about/#crest', heart: '/placements/#training', briefcase: '/about/#faculty', target: '/about/#guest-lectures',
+  sparkles: '/about/#crest', heart: '/placements/#training', briefcase: '/about/#faculty', target: '/events/#archive',
   plane: '/student-life/international-trips/', globe: '#journey', cpu: '#journey', shield: '#journey', wallet: '#journey',
   users: '/about/#faculty', award: '/student-life/clubs-and-fests/', graduationCap: '/student-life/#voices',
 };
