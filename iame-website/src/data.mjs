@@ -729,7 +729,8 @@ export const testimonials = [
 
 // ─── Home "Distinguished Guests" (just above How to reach us) ────────────────
 // Well-known people who have visited IAME, and what they said to the students. Names, roles and words as supplied by
-// IAME (Dec 2026); "Standard Charted" on the supplied card corrected to "Standard Chartered". Photos are in
+// IAME (Dec 2026); "Standard Charted" on the supplied card corrected to "Standard Chartered", "Dept of" spelled out.
+// The new portraits' bottoms were cropped above a tint left by the card's label. Photos are in
 // /assets/img/guests/: the full portrait for the large frame (pos = which part stays in view when it is cropped) and a
 // head-and-shoulders crop for the thumbnail.
 export const guests = [
@@ -742,6 +743,16 @@ export const guests = [
     name: 'Dr. Arun Madhavan', role: 'Former Director, Standard Chartered Bank',
     img: 'arun-madhavan.jpg', w: 1000, h: 1244, pos: '50% 0%', thumb: 'arun-madhavan-thumb.jpg',
     quote: 'Happy to interact with you all. Great interaction with the students on business ethics and spirituality.',
+  },
+  {
+    name: 'P K Saighal', role: 'Major General',
+    img: 'pk-saighal.jpg', w: 1000, h: 1250, pos: '50% 0%', thumb: 'pk-saighal-thumb.jpg',
+    quote: 'It was a fascinating chance opportunity for interaction with director, faculty members, and student of IAME.',
+  },
+  {
+    name: 'Mr. D M Ezhil Buddan', role: 'Department of Telecommunications',
+    img: 'ezhil-buddan.jpg', w: 1000, h: 1250, pos: '50% 0%', thumb: 'ezhil-buddan-thumb.jpg',
+    quote: 'Congratulations for providing the best environment to the students. This will surely help them build their talents and skills. Students were very interactive and the session was very interesting. Keep it up.',
   },
 ];
 
