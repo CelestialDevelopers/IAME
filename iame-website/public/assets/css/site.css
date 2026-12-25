@@ -1858,7 +1858,7 @@ ul.astatus__stats { margin-top: auto; padding-top: 28px; display: grid; grid-tem
 /* ==========================================================================
    Home: "Distinguished Guests" (after an editorial fashion-house page). On the page's ivory, like the sections either
    side of it: the heading set large in Montserrat (this section's own face, after the reference; loaded in 500 only),
-   then three columns: the guests' thumbnails at the foot of the left column, their words in the middle and a tall
+   then three columns: the guests' thumbnails at the top of the left column, under its label, their words in the middle and a tall
    photo on the right. The first guest opens selected; pressing another thumbnail switches the words and the photo
    (guests.js). The photos' plain #F6F6F6 backdrops are multiplied over --gst-panel so they turn the site's sand
    (--bg-2) and not a cold grey. One column below 900px: photo, then the thumbnails side by side, then the words.
@@ -1868,7 +1868,7 @@ ul.astatus__stats { margin-top: auto; padding-top: 28px; display: grid; grid-tem
 .gst__title { margin: 0 0 clamp(3rem, 9vw, 8rem); font-family: var(--gst-font); font-weight: 500; font-size: clamp(2.6rem, 6.4vw, 5.25rem); line-height: 1; letter-spacing: -.035em; color: var(--ink); }
 .gst__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.55fr); grid-template-areas: "side text photo"; gap: clamp(1.5rem, 4vw, 3.5rem); }
 .gst__side, .gst__text { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
-.gst__side { grid-area: side; }
+.gst__side { grid-area: side; justify-content: flex-start; }
 .gst__text { grid-area: text; }
 .gst__eyebrow { margin: 0; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 

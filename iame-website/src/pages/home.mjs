@@ -416,7 +416,7 @@ function iimbSection() {
 }
 
 // "Distinguished Guests" (after an editorial fashion-house page): the heading set large in Montserrat, then three columns:
-// the guests' thumbnails at the foot of the left column, their words in the middle and a large photo on the right.
+// the guests' thumbnails at the top of the left column, their words in the middle and a large photo on the right.
 // The first guest opens selected; pressing another thumbnail shows that guest's words and photo instead
 // (/assets/js/guests.js). Without the script the first photo stays and every guest's words are shown.
 function guestsSection() {
