@@ -170,7 +170,7 @@ export const campusTour = {
 export const whyIameSection = {
   title: 'Your career. Your city.', titleEm: 'Your campus.',
   lead: 'Nineteen years of preparing students for business careers in Bengaluru. Here is what that means for you, from your first semester to your first job.',
-  photo: { src: 'student-portrait.webp', w: 711, h: 1000, alt: 'An IAME student in the college blazer, smiling and holding a programme brochure' },
+  photo: { src: 'students-laptop-lawn.jpg', w: 825, h: 1100, alt: 'Four IAME students in blazers on the campus lawn, gathered round a laptop under a tree' },
   stats: [
     { count: 19, unit: 'years', label: 'of academic excellence' }, // same figure as quickStats (hero)
     { count: 7, unit: 'States', label: 'students come from' }, // CONFIRM
@@ -219,7 +219,7 @@ export const brochure = {
 export const placementSpotlight = {
   eyebrow: 'Placements & careers',
   title: 'Where our graduates go to work',
-  img: { src: 'computer-lab.webp', w: 500, h: 600, alt: 'IAME students in formal wear working on laptops in the computer lab' }, // the old site's placement photo
+  img: { src: 'boardroom.jpg', w: 825, h: 1100, alt: 'A boardroom table set for a meeting, with leather folders, glasses and water bottles, by a window overlooking the sea' },
   button: { href: '/placements/', label: 'See placements' },
   tab: { href: '/assets/docs/placement-report.pdf', label: 'Placement report' },
   partnersTitle: 'Our Placement Partners',
