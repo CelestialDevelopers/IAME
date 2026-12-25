@@ -1,5 +1,5 @@
 import { icon } from '../icons.mjs';
-import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, scholarships, placementYears, placementStories, testimonials, leadership, events, inr, brochure, guests } from '../data.mjs';
+import { site, quickStats, accreditations, programmeShowcase, campusTour, whyIameSection, placementSpotlight, scholarships, placementYears, placementStories, testimonials, leadership, events, inr, brochure, guests, iimb } from '../data.mjs';
 import { esc, head, waLink, BUILD_DATE, applyBtn } from '../layout.mjs';
 
 export function reachBlock({ contactLink = true } = {}) {
@@ -374,6 +374,47 @@ function visionariesSection() {
 </section>`;
 }
 
+// "A window into IIM Bangalore" (after an editorial reference): a centred heading between two hairlines (the section's
+// borders), then two rows that mirror each other: the immersion-day photo with its heading and text beside it, and the
+// guest-lecture heading and text beside a portrait of one IIMB professor at a time, with arrows under it to step through
+// them (/assets/js/iimb.js). Each row heading is set one word to a line. Without the script the portraits sit in a row
+// that scrolls sideways.
+function iimbSection() {
+  const s = iimb, im = s.immersion, gl = s.lectures, n = gl.faculty.length;
+  const lines = (t) => t.split(' ').map(esc).join('<br>');
+  return `
+<section class="section iimb" id="iimb" aria-labelledby="iimb-title">
+  <div class="container">
+    <h2 class="iimb__title" id="iimb-title">${esc(s.title)}<br><em>${esc(s.titleEm)}</em></h2>
+    <div class="iimb__row iimb__row--a">
+      <figure class="iimb__photo reveal"><img src="/assets/img/iimb/${im.img.src}" alt="${esc(im.img.alt)}" width="${im.img.w}" height="${im.img.h}" loading="lazy" decoding="async"></figure>
+      <div class="iimb__copy reveal">
+        <h3 class="iimb__h">${lines(im.title)}</h3>
+        <p class="iimb__x">${esc(im.text)}</p>
+      </div>
+    </div>
+    <div class="iimb__row iimb__row--b">
+      <div class="iimb__copy iimb__copy--end reveal">
+        <h3 class="iimb__h">${lines(gl.title)}</h3>
+        <p class="iimb__x">${esc(gl.text)}</p>
+      </div>
+      <div class="iimb__fac reveal" data-fac role="group" aria-roledescription="carousel" aria-label="IIM Bangalore faculty who lecture at IAME">
+        <div class="iimb__slides" aria-live="polite">${gl.faculty.map((f, i) => `
+          <figure class="iimb__slide${i ? '' : ' is-on'}" data-fac-slide role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+            <span class="iimb__pic"><img src="/assets/img/iimb/${f.img}" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
+            <figcaption><b class="iimb__fn">${esc(f.name)}</b><span class="iimb__fr">${esc(f.role)}</span><span class="iimb__fx">${esc(f.note)}</span></figcaption>
+          </figure>`).join('')}
+        </div>
+        <div class="iimb__ctl">
+          <button type="button" class="iimb__arrow iimb__arrow--prev" data-fac-prev aria-label="Previous professor">${icon('arrowRight')}</button>
+          <button type="button" class="iimb__arrow" data-fac-next aria-label="Next professor">${icon('arrowRight')}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
 // "Distinguished Guests" (after an editorial fashion-house page): the heading set large in Montserrat, then three columns:
 // the guests' thumbnails at the foot of the left column, their words in the middle and a large photo on the right.
 // The first guest opens selected; pressing another thumbnail shows that guest's words and photo instead
@@ -452,6 +493,8 @@ ${placementsSection()}
 
 ${visionariesSection()}
 
+${iimbSection()}
+
 <section class="section section--tint">
   <div class="container">
     ${head({ eyebrow: 'Scholarships & loans', title: 'Find out what you’ll <em>actually pay</em>', lead: 'Four IAME scholarships, government schemes and education-loan help. Answer five quick questions to see what you may qualify for.', action: `<a class="btn btn--brand" href="/scholarships/#finder" data-track="scholarship_cta">Check what you may get ${icon('arrowRight')}</a>` })}
@@ -488,7 +531,7 @@ ${guestsSection()}
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
     description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
-    scripts: ['morph-card.js', 'campus-ring.js', 'guests.js'],
+    scripts: ['morph-card.js', 'campus-ring.js', 'iimb.js', 'guests.js'],
     endCta: false, // the page ends with its own admissions section (brochureSection), so no apply band above the footer
   }];
 }

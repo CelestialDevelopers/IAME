@@ -756,6 +756,28 @@ export const guests = [
   },
 ];
 
+// ─── Home "A window into IIM Bangalore" (just above Scholarships & loans) ────
+// IAME's two links with IIM Bangalore: the campus immersion day and the guest lectures by IIMB faculty. Copy, photo,
+// names and credentials as supplied by IAME (Dec 2026). Photos are in /assets/img/iimb/; the portraits are cropped
+// to 4:5 from the supplied 9:16 pictures, head and hands in view.
+export const iimb = {
+  title: 'A window into', titleEm: 'IIM Bangalore',
+  immersion: {
+    title: 'IIMB Immersion Programme',
+    text: 'Spend a day where India’s future leaders learn. Our IIM Immersion programme takes a group of IAME students onto the IIM Bangalore postgraduate campus, right here in the city, for a first-hand look at one of the country’s most respected business schools. You’ll walk through its classrooms and learning spaces, see how IIMB PG students study, collaborate and tackle real business problems, and get hands-on experience of the pace and culture that set the campus apart. It’s a chance to experience life at the top, and to come back to IAME with a clear picture of how high you can aim.',
+    img: { src: 'iimb-immersion.jpg', w: 1280, h: 720, alt: 'A group of IAME students in formal dress with two faculty members, standing in front of the Indian Institute of Management Bangalore sign' },
+  },
+  lectures: {
+    title: 'Guest Lectures',
+    text: 'Twice every semester, faculty from IIM Bangalore’s postgraduate programme step into IAME’s classrooms to teach our students directly. They bring the same frameworks, case studies and sharp, probing questions that their own PG students work through, so every session gives you a real taste of learning at one of India’s finest business schools. Beyond the lecture itself, it’s a chance to hear how top business minds think, ask them your questions face to face, and raise your own standard for what great business thinking looks like.',
+    faculty: [
+      { name: 'Dr. Jitendra Shreemali', role: 'Professor', note: 'IIM Bangalore PGDM/MBA', img: 'jitendra-shreemali.jpg' },
+      { name: 'Dr. L P Rajan', role: 'Professor', note: 'Alumnus of IIM Bangalore', img: 'l-p-rajan.jpg' },
+      { name: 'Dr. Pranati Mohapatra', role: 'Professor', note: 'B.Tech, M.Tech, MBA, UGC NET', img: 'pranati-mohapatra.jpg' },
+    ],
+  },
+};
+
 // ─── Campus life (Brief §9) ─────────────────────────────────────────────────
 export const campusPages = [
   {
