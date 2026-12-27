@@ -150,14 +150,18 @@ function headerNote() {
 //   home page         transparent with white text over the hero until the page scrolls.
 //   below 1101px      logo ... Apply Now | menu, with the ticker as a strip above it; the menu drops a
 //                     full-width panel down from under the bar.
+// Pages whose header starts see-through over a full-screen hero photo: white text over the home page's dark
+// hero, dark text over the pale haze at the top of About Us's lawn photo.
+const OVER = { '/': 'dark', '/about/': 'light' };
+
 function header(current) {
   const onApply = current.startsWith('/apply/') || current.startsWith('/application-status/');
-  const over = current === '/';
+  const over = OVER[current];
   return `
 <a class="skip" href="#main">Skip to content</a>
 ${ticker('top')}
 <div class="critical" data-critical hidden></div>
-<header class="hdr${over ? ' hdr--over' : ''}" data-header>
+<header class="hdr${over ? ' hdr--over' : ''}${over === 'light' ? ' hdr--light' : ''}" data-header>
   <div class="hdr__bar">
     <div class="hdr__in">
       <a class="brand hdr__logo" href="/" aria-label="IAME home">
@@ -310,7 +314,9 @@ function brochureDialog() {
 }
 
 // ─── Page shell ──────────────────────────────────────────────────────────────
-export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true }) {
+// bare: the page's own content only, with no header, ticker, footer, WhatsApp button or mobile action bar (the About Us
+// leaders' pages, which are just a photo, the text and a back link).
+export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true, bare = false }) {
   const fullTitle = path === '/' ? title : `${title} | IAME Bengaluru`;
   const orgLd = {
     '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: site.name, alternateName: 'IAME',
@@ -339,16 +345,16 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <link rel="icon" href="/assets/img/iame-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:opsz,wght@7..72,400&family=Montserrat:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:opsz,wght@7..72,400&family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@500&family=Manrope:wght@700..800&display=swap">
 <link rel="stylesheet" href="${asset('/assets/css/site.css')}">
 ${lds.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
-<body class="${[bodyClass, path === '/' ? 'hdr-over' : ''].filter(Boolean).join(' ')}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
-${header(path)}
+<body class="${[bodyClass, bare ? 'is-bare' : '', OVER[path] ? 'hdr-over' : ''].filter(Boolean).join(' ')}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
+${bare ? '' : header(path)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${footer({ endCta })}
+${bare ? '' : footer({ endCta })}
 <script src="${asset('/assets/js/data.js')}"></script>
 <script src="${asset('/assets/js/site.js')}"></script>
 ${scripts.map((s) => `<script src="${asset('/assets/js/' + s)}"></script>`).join('\n')}

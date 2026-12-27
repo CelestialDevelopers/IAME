@@ -898,20 +898,6 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
 .hbar__f { height: 100%; background: linear-gradient(90deg, #7F6226, #C8A96A); border-radius: 7px; }
 .hbar b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* ---------- CREST ---------- */
-.crest { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; background: var(--glass); }
-.crest__btn { padding: 28px 18px; text-align: center; border-right: 1px solid var(--line); transition: background-color .2s; }
-.crest__btn:last-child { border-right: 0; }
-.crest__btn b { display: block; font-family: var(--display); font-weight: 500; font-size: 3.8rem; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px rgba(168, 132, 63, .5); }
-.crest__btn span { display: block; margin-top: 10px; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.crest__btn:hover { background: var(--brand-tint); }
-.crest__btn[aria-selected="true"] { background: var(--brand-bg); }
-.crest__btn[aria-selected="true"] b { color: #fff; -webkit-text-stroke: 0; }
-.crest__btn[aria-selected="true"] span { color: rgba(255, 255, 255, .9); }
-.crest__panel { margin-top: 16px; padding: 24px 28px; border-radius: var(--r); background: var(--glass); border: 1px solid var(--line); display: flex; gap: 22px; align-items: center; }
-.crest__panel > b { font-family: var(--display); font-size: 3.2rem; line-height: 1; font-weight: 500; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.crest__panel p { color: var(--ink-2); margin-top: 4px; }
-
 /* ---------- Filters / events ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 28px; }
 .fbtn { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: .86rem; font-weight: 600; color: var(--ink-2); background: rgba(14, 26, 43, .03); transition: border-color .2s, color .2s, box-shadow .2s; }
@@ -1055,9 +1041,6 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts > div:nth-child(2n) { border-right: 0; }
   .facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .crest__btn { padding: 18px 6px; }
-  .crest__btn b { font-size: 2.4rem; }
-  .crest__btn span { font-size: .56rem; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
   .gallery figure:nth-child(n) { grid-column: span 1; grid-row: span 1; }
   .gallery figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }
@@ -1096,7 +1079,6 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
   .hbar { grid-template-columns: 84px 1fr 36px; }
   .faq__a { padding-right: 0; }
   .ctile__l b { font-size: 1.3rem; }
-  .crest__panel { flex-direction: column; align-items: flex-start; gap: 8px; }
   .tile a { padding: 22px 20px !important; }
   .arow { grid-template-columns: auto minmax(0, 1fr); }
   .arow__acts { grid-column: 1 / -1; justify-content: flex-end; }
@@ -1156,7 +1138,6 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
 .field > .why, .field > .hint, .field > .err { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: .78rem; font-weight: 500; }
 .field > .why { color: var(--muted); }
 .field > .err { color: var(--bad); font-weight: 600; }
-.crest__btn { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 
 /* ==========================================================================
    Light theme: typography, Apply Now, header behaviour
@@ -1179,33 +1160,76 @@ body { color: var(--ink-2); font-size: 1rem; }
 .hdr__apply[aria-current] { box-shadow: 0 0 0 3px rgba(168, 132, 63, .2); }
 
 
-/* About Us, part 1 "About IAME": the page opens on IAME's story as one long serif quote, with a square photo and three
-   key facts in ovals under the photo. Below 960px the photo and the ovals follow the quote. Where the ovals would be
-   too small for their text (a narrow photo column on small laptops, or a phone) they become full-width pills, one under
-   the other. */
-.aiame { padding: clamp(32px, 4vw, 48px) 0 var(--section); }
-.aiame__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
-.aiame .eyebrow { margin-bottom: 28px; }
-.aiame__quote { font-family: var(--accent); font-weight: 400; font-size: clamp(1.14rem, 1.5vw, 1.36rem); line-height: 1.66; letter-spacing: -.005em; color: var(--ink); text-wrap: pretty; }
-.aiame__mark { font-size: 3.4em; line-height: 0; vertical-align: -.5em; color: var(--champagne); margin-right: .04em; }
-.aiame__mark--end { margin: 0 0 0 .04em; }
-.aiame__img { aspect-ratio: 1; border-radius: var(--r-lg); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-.aiame__img img { width: 100%; height: 100%; object-fit: cover; }
-.aiame__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+/* Header over the About Us hero: see-through like the home page's, but with dark text over the pale haze at the top of
+   the photo. Once the page scrolls it is the usual midnight bar. */
+.hdr--over.hdr--light:not(.is-scrolled):not(.is-open) { --hl: rgba(14, 26, 43, .16); --hc: var(--ink); --hc-2: rgba(14, 26, 43, .74); --brand: #7F6226; }
+.hdr--over.hdr--light:not(.is-scrolled):not(.is-open) :is(.nav__link:hover, .nav__item.is-open > .nav__link, .hdr__note a:hover, .ticker__item a:hover, .nav__ann:hover),
+.hdr--over.hdr--light:not(.is-scrolled):not(.is-open) .nav__item--split:not(.is-hushed):hover > :is(.nav__link, .nav__caret),
+.hdr--over.hdr--light:not(.is-scrolled):not(.is-open) .nav__item--split.is-open > .nav__caret { color: var(--brand); }
+.hdr--over.hdr--light:not(.is-scrolled):not(.is-open) :is(.ticker__title, .nav__link.is-current) { color: var(--ink); }
+.hdr--over.hdr--light:not(.is-scrolled):not(.is-open) .hdr__note a { text-decoration-color: rgba(127, 98, 38, .7); }
+/* About Us hero: the Antaragni crew photo fills the screen, running up under the see-through header, with a light haze
+   along the top so the header's dark text reads over the lawn, and a black tint rising from the bottom (darkest in the
+   bottom-left corner), where the heading "About us" sits in large white capitals at the bottom left (after a reference). The photo is 3:2, so on most
+   screens a little comes off its top and bottom. How far it is shifted up is worked out from the screen's shape (the
+   photo's height is 2/3 of the width): just enough that the photo's top 14% (path, above the raised hands) sits under
+   the header, so the group's heads are always clear of it and any extra trim comes off their feet. On upright screens
+   (phones, portrait tablets) filling the screen would cut the group down to its middle few, so there the whole photo
+   shows across the width, under the header. */
+.abh { --tint: radial-gradient(70% 60% at 0% 100%, rgba(0, 0, 0, .34), rgba(0, 0, 0, 0)), /* a darker corner behind the heading */
+    linear-gradient(0deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .44) 12%, rgba(0, 0, 0, .22) 26%, rgba(0, 0, 0, .07) 40%, rgba(0, 0, 0, 0) 52%);
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; height: max(560px, 100svh); margin-top: calc(-1 * var(--hdr-under));
+  padding: 0 clamp(20px, 3.2vw, 60px) clamp(26px, 6.5vh, 76px); background: var(--bg-2); }
+.abh__img { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover;
+  object-position: 50% clamp(min(0px, max(560px, 100svh) - 100vw / 1.5), var(--hdr-under) - .14 * 100vw / 1.5, 0px); }
+.abh::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(244, 242, 233, .55), rgba(244, 242, 233, 0) calc(var(--hdr-under) * 1.6)), var(--tint); }
+.abh__title { margin: 0; font-family: var(--sans); font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 6.75rem); line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 28px rgba(0, 0, 0, .28); }
+@media (prefers-reduced-motion: no-preference) { .abh__title { animation: abhIn 1.2s cubic-bezier(.22, .61, .36, 1) .15s both; } }
+@keyframes abhIn { from { opacity: 0; transform: translateY(18px); } }
+@media (max-aspect-ratio: 13 / 10) {
+  .abh { height: calc(var(--hdr-under) + 100vw / 1.5); padding-bottom: clamp(18px, 4.5vw, 40px); background: var(--bg); }
+  .abh__img { top: var(--hdr-under); height: calc(100vw / 1.5); object-position: 50% 50%; }
+  .abh::after { top: var(--hdr-under); background: var(--tint); }
+}
+/* On the About Us page the WhatsApp button keeps out of the hero: it stays hidden until the hero has scrolled up
+   behind the header (about-intro.js adds .is-in), then fades and rises in, and hides again on the way back up. It
+   also hides while it would sit over the leaders' photos in "The people behind IAME". Where
+   :has() isn't supported it simply shows as on every other page. */
+body:has(main > .abh) .wa-float { transition: border-color .2s, box-shadow .2s, opacity .35s ease, translate .35s ease, visibility 0s linear .35s; }
+body:has(main > .abh) .wa-float:not(.is-in) { opacity: 0; translate: 0 14px; visibility: hidden; pointer-events: none; }
+body:has(main > .abh) .wa-float.is-in { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { body:has(main > .abh) .wa-float:not(.is-in) { translate: none; } }
+
+/* About Us: our story, vision and mission use the home page's "Student voices" as they are (.voices, .voices__bg,
+   .quotes, .quote), with their own photo, IAME's industry visit to SJS Enterprises (1600×900). Only two things differ:
+   the crop, which sits at 45% so the group's faces stay in view, and the small gold square in each card, which holds an
+   icon (book, target, compass) where a student's initial would be. */
+.vmv .voices__bg img { object-position: 50% 45%; }
+.vmv .quote .avatar .ic { width: 20px; height: 20px; color: var(--midnight); }
+
+/* Under the hero, centred: the "About IAME" label and IAME's story set large in Manrope (after a reference), whose words
+   come into focus line by line as the page scrolls (about-intro.js), then the three key facts in ovals, which become
+   full-width pills on phones. */
+.aiame { --ease: cubic-bezier(.22, .61, .36, 1); --story: 'Manrope', var(--sans); padding: 0 0 var(--section); }
+.aiame__intro { max-width: 52rem; margin: clamp(3.5rem, 8vw, 7rem) auto 0; text-align: center; }
+.aiame__label { margin: 0 0 clamp(1.25rem, 2.4vw, 1.75rem); font-family: var(--story); font-weight: 800; font-size: clamp(.82rem, 1vw, .95rem); line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; color: var(--brand); }
+.aiame__story { margin: 0; font-family: var(--story); font-weight: 700; font-size: clamp(1.25rem, .7rem + 1.9vw, 1.95rem); line-height: 1.24; letter-spacing: -.035em; color: var(--ink); text-wrap: pretty; }
+.aiame__story .sr { user-select: none; } /* so a copied selection doesn't hold the story twice */
+.aiame__story .fw { white-space: nowrap; transition: opacity .1s linear, filter .1s linear; } /* inline, so the last line can still be evened out; the script sets each word's focus from the scroll position, and this only smooths a mouse wheel's steps */
+.aiame__story.is-split .fw:not(.is-on) { opacity: .26; filter: blur(5px); }
+.aiame__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(100%, 560px); margin: clamp(2.75rem, 5.5vw, 4rem) auto 0; }
 .aiame__stats li { aspect-ratio: 4 / 3; border-radius: 50%; border: 1px solid var(--line-2); background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 18px; text-align: center; }
 .aiame__stats span { font-family: var(--mono); font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
 .aiame__stats b { font-family: var(--display); font-weight: 600; font-size: .92rem; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
 /* the About menu's jumps glide, and land with 48px of a section's top padding showing rather than all of it */
 @media (prefers-reduced-motion: no-preference) { html:has(main > .aiame) { scroll-behavior: smooth; } }
 :where(main:has(> .aiame)) > .section[id] { scroll-margin-top: calc(var(--hdr) + 48px - var(--section)); }
-@media (max-width: 960px) {
-  .aiame__grid { grid-template-columns: 1fr; }
-  .aiame__side { width: 100%; max-width: 520px; }
-}
-@media (min-width: 961px) and (max-width: 1240px), (max-width: 560px) {
+@media (max-width: 560px) {
   .aiame__stats { grid-template-columns: 1fr; gap: 8px; }
-  .aiame__stats li { aspect-ratio: auto; border-radius: 999px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 14px 22px; text-align: left; }
+  .aiame__stats li { aspect-ratio: auto; border-radius: 999px; flex-direction: row; gap: 10px; padding: 14px 22px; }
 }
+@media (prefers-reduced-motion: reduce) { .aiame__story .fw { transition: none; } }
 
 /* Sections */
 .section--tight { padding-block: clamp(40px, 5vw, 64px); }
@@ -1912,6 +1936,264 @@ ul.astatus__stats { margin-top: auto; padding-top: 28px; display: grid; grid-tem
   .gst__thumb { flex-direction: column; align-items: flex-start; gap: .6rem; }
   .gst__tm { width: 100%; }
   .gst__text { gap: 1.5rem; }
+}
+
+/* ==========================================================================
+   About Us: The CREST method. A full-screen stage with a gold terrain flowing behind (crest.js: a ported three.js
+   shader, after a villa studio's hero), and in the middle the first build's row of five letters. Pressing a letter
+   widens its box sideways: the pressed box takes 3/7 of the row (4/8 under 1100px), keeps its letter at the same
+   width as the others, and shows what it stands for in the space it gains. Widths are in units of the row's width
+   (cqw), so every box and every letter column moves on one curve. Under 720px the row stacks and opens downwards.
+   ========================================================================== */
+.crestm { --ease: cubic-bezier(.22, .61, .36, 1); min-height: 100vh; min-height: 100svh; display: grid; align-items: center; overflow: hidden; isolation: isolate; }
+.crestm__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); } /* no hard edge where Awards begins */
+.crestm .shead { margin-bottom: clamp(28px, 3.5vw, 44px); }
+
+.crest { --k: 7; list-style: none; margin: 0; padding: 0; display: flex; container-type: inline-size; border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; background: var(--glass); box-shadow: 0 30px 60px -40px rgba(14, 26, 43, .35); }
+.crest__item { position: relative; flex: 0 0 auto; width: 20cqw; min-width: 0; overflow: hidden; border-right: 1px solid var(--line); transition: width .75s var(--ease), background-color .35s ease; }
+.crest__item:last-child { border-right: 0; }
+.crest.is-open .crest__item { width: calc(100cqw / var(--k)); }
+.crest.is-open .crest__item.is-open { width: calc(100cqw * (var(--k) - 4) / var(--k)); background: var(--brand-bg); }
+
+.crest__btn { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 20cqw; height: 100%; min-height: 172px; padding: 28px 18px; text-align: center; color: inherit; font: inherit; cursor: pointer; transition: width .75s var(--ease), background-color .2s; }
+.crest.is-open .crest__btn { width: calc(100cqw / var(--k)); }
+.crest__btn b { display: block; font-family: var(--display); font-weight: 500; font-size: 3.8rem; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px rgba(168, 132, 63, .5); transition: color .35s ease; }
+.crest__btn span { display: block; margin-top: 10px; font-family: var(--mono); font-size: .66rem; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .35s ease; }
+.crest__item:not(.is-open) .crest__btn:hover { background: var(--brand-tint); }
+.crest__btn:focus-visible { outline: 2px solid var(--champagne); outline-offset: -5px; }
+.crest__btn[aria-expanded="true"] b { color: #fff; -webkit-text-stroke-color: transparent; }
+.crest__btn[aria-expanded="true"] span { color: rgba(255, 255, 255, .9); }
+
+/* the description, in the space the box gains: fixed at its final width so it never reflows while the box widens */
+.crest__desc { position: absolute; top: 0; bottom: 0; left: calc(100cqw / var(--k)); width: calc(100cqw * (var(--k) - 5) / var(--k)); display: flex; align-items: center; padding: 22px 30px 22px 0;
+  opacity: 0; visibility: hidden; transform: translateX(14px); transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.crest__desc > div { padding-left: 26px; border-left: 1px solid rgba(255, 255, 255, .18); }
+.crest__desc p { margin: 0; font-size: clamp(.98rem, 1.25vw, 1.1rem); line-height: 1.55; color: rgba(255, 255, 255, .86); text-wrap: pretty; }
+.crest__item.is-open .crest__desc { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .32s, transform .65s var(--ease) .32s, visibility 0s; }
+
+@media (max-width: 1100px) {
+  .crest { --k: 8; }
+  .crest__btn { min-height: 150px; padding: 22px 8px; }
+  .crest__btn b { font-size: 2.8rem; }
+  .crest__btn span { font-size: .58rem; }
+  .crest__desc { padding-right: 22px; }
+  .crest__desc > div { padding-left: 20px; }
+}
+@media (max-width: 720px) {
+  .crest { flex-direction: column; }
+  .crest__item, .crest.is-open .crest__item, .crest.is-open .crest__item.is-open { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .crest__item:last-child { border-bottom: 0; }
+  .crest__btn, .crest.is-open .crest__btn { width: 100%; min-height: 0; flex-direction: row; align-items: center; gap: 16px; padding: 14px 18px; text-align: left; }
+  .crest__btn b { flex: 0 0 2.2rem; font-size: 2.4rem; text-align: center; }
+  .crest__btn span { margin-top: 0; font-size: .66rem; }
+  .crest__desc, .crest__item.is-open .crest__desc { position: static; width: auto; display: grid; grid-template-rows: 0fr; padding: 0; transform: none; transition: grid-template-rows .55s var(--ease), opacity .3s ease, visibility 0s linear .55s; }
+  .crest__item.is-open .crest__desc { grid-template-rows: 1fr; transition: grid-template-rows .55s var(--ease), opacity .45s ease .1s, visibility 0s; }
+  .crest__desc > div { min-height: 0; overflow: hidden; padding: 0; border: 0; }
+  .crest__desc p { padding: 0 18px 18px calc(18px + 2.2rem + 16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crest__item, .crest__btn, .crest__desc, .crest__item.is-open .crest__desc { transition: none; }
+}
+
+/* ==========================================================================
+   About Us: Awards. The whole section is the stage, after a full-screen reference where a title runs in from the
+   left edge of the screen over a large photo in the middle, with a short note on the right. Here: the award's name,
+   the ceremony photo and the citation, on a warm taupe (#BEB7A7). Like the home page's "Our visionaries", it has no hard edges: the
+   page's ivory fades into the section's colour over --fade at the top (eased: smoothstep stops, so the fade has no
+   visible start or end) and back to ivory over --fade-b at the bottom; the same lengths as visionaries.
+   The section is a container, and from 900px wide its columns are set in container units: name (--c1), photo (53cqi,
+   centred), note. The stage fills the screen under the header. The name may run on into the photo, which sits above
+   it; inside the photo's frame (overflow hidden) a white copy of the name sits --c1 to the left, so it lines up with
+   the first copy exactly and only its part over the photo shows. Narrower, the name goes on top, then the photo with
+   the note beside it, then (under 600px) everything in one column, with no overlap. As the photo scrolls in, it opens
+   out from its middle, then the name slides in and the note fades up. On the warm taupe the small gold text uses a
+   deep #4F3C16 and the grey text --ink-2, which pass AA (5.3:1 and 5.1:1; the usual gold and muted grey would not).
+   ========================================================================== */
+.section.award { --ease: cubic-bezier(.22, .61, .36, 1); --gold: #4F3C16; --fade: clamp(160px, 17vw, 280px); --fade-b: clamp(90px, 9vw, 150px);
+  container: award / inline-size; border-block: 0; padding-block: var(--fade) var(--fade-b);
+  scroll-margin-top: calc(var(--hdr) - var(--fade)); /* a jump to #awards lands with the stage filling the screen */
+  background: linear-gradient(180deg,
+    #F4EFE6 0, #F1ECE2 calc(var(--fade) * .15), #E8E3D8 calc(var(--fade) * .3), #DDD7CB calc(var(--fade) * .45), #D1CBBD calc(var(--fade) * .6), #C6C0B1 calc(var(--fade) * .75), #C0B9A9 calc(var(--fade) * .9), #BEB7A7 var(--fade),
+    #BEB7A7 calc(100% - var(--fade-b)), #C1BAAB calc(100% - var(--fade-b) * .85), #CAC3B5 calc(100% - var(--fade-b) * .7), #D5CFC2 calc(100% - var(--fade-b) * .55), #E1DBD0 calc(100% - var(--fade-b) * .4), #ECE6DC calc(100% - var(--fade-b) * .25), #F2EDE4 calc(100% - var(--fade-b) * .1), #F4EFE6 100%); }
+.award__stage { position: relative; display: grid; gap: clamp(18px, 5cqi, 28px); padding-inline: var(--gutter); }
+.award__label { margin: 0; color: var(--gold); }
+.award__label::before { background: var(--gold); }
+.award__name { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 9.4cqi, 3.4rem); line-height: 1; letter-spacing: -.045em; color: var(--ink); }
+.award__name > span { display: block; white-space: nowrap; }
+.award__name--on { display: none; }
+.award__fig { position: relative; z-index: 1; margin: 0; overflow: hidden; aspect-ratio: 1400 / 932; background: var(--midnight); }
+.award__fig img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.award__info { max-width: 34rem; }
+.award__by { margin: 0; font-family: var(--mono); font-size: .66rem; font-weight: 500; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.award__by b { display: block; font-weight: 700; color: var(--gold); }
+.award__cat { margin: .9rem 0 0; font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+.award__cite { margin: .45rem 0 0; font-size: .9rem; font-weight: 500; line-height: 1.42; letter-spacing: -.005em; color: var(--ink-2); text-wrap: pretty; }
+.award__src { display: inline-block; margin-top: .9rem; font-size: .74rem; letter-spacing: .02em; color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(14, 26, 43, .3); text-underline-offset: 3px; transition: color .25s ease, text-decoration-color .25s ease; }
+.award__src:hover, .award__src:focus-visible { color: var(--gold); text-decoration-color: currentColor; }
+
+@container award (min-width: 600px) {
+  .award__stage { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; column-gap: 5cqi; }
+  .award__label, .award__name { grid-column: 1 / -1; }
+  .award__name { font-size: 7cqi; }
+}
+@container award (min-width: 900px) {
+  .award__stage { --pad: max(14px, 1.1cqi); --c1: calc(23.5cqi - var(--pad)); --py: clamp(72px, 10vh, 120px);
+    grid-template-columns: var(--c1) 53cqi minmax(0, 1fr); gap: 0; min-height: calc(100svh - var(--hdr)); padding: var(--py) var(--pad); }
+  .award__label, .award__name { grid-column: auto; } /* placed, the label would be positioned from inside the padding */
+  .award__label { position: absolute; top: clamp(20px, 4vh, 40px); left: var(--pad); }
+  .award__name { font-size: min(3.9cqi, 6.25rem); }
+  .award__name--on { position: absolute; inset-block: 0; left: calc(-1 * var(--c1)); display: flex; flex-direction: column; justify-content: center; color: #fff; text-shadow: 0 1px 18px rgba(0, 0, 0, .4); pointer-events: none; }
+  /* a little taller than the photo's 3:2, like the reference; on short screens it narrows (from the left edge, so the
+     white copy stays lined up) to keep the whole stage on one screen */
+  .award__fig { aspect-ratio: 1.3; width: min(100%, (100svh - var(--hdr) - var(--py) * 2) * 1.3); }
+  .award__fig img { object-position: 70% 50%; } /* the trim comes mostly off the dark backdrop on the left, keeping IAME's name on the screen behind */
+  .award__info { max-width: none; padding-left: 3cqi; }
+  .award__by { font-size: clamp(.64rem, .72cqi, .8rem); }
+  .award__cat { font-size: clamp(.95rem, 1.15cqi, 1.3rem); }
+  .award__cite { font-size: clamp(.86rem, 1cqi, 1.18rem); }
+  .award__src { font-size: clamp(.72rem, .8cqi, .9rem); }
+}
+
+/* the entrance (site.js adds .is-in to the photo once it scrolls into view) */
+.js-motion .award__fig.reveal { opacity: 1; transform: none; clip-path: inset(9% 12%); transition: clip-path 1.2s var(--ease); }
+.js-motion .award__fig.reveal img { transform: scale(1.1); }
+.js-motion .award__fig.is-in { clip-path: inset(0); }
+.js-motion .award__fig.is-in img { transform: none; }
+@supports selector(:has(*)) { /* without :has the name and note just stay in place */
+  .js-motion .award__stage:has(.award__fig.reveal) .award__name { opacity: 0; transform: translateX(-2.5rem); transition: opacity .8s ease .35s, transform 1s var(--ease) .35s; }
+  .js-motion .award__stage:has(.award__fig.reveal) .award__info { opacity: 0; transform: translateY(12px); transition: opacity .8s ease .6s, transform .8s var(--ease) .6s; }
+  .js-motion .award__stage:has(.award__fig.is-in) .award__name, .js-motion .award__stage:has(.award__fig.is-in) .award__info { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .award__fig:hover img, .js-motion .award__fig.is-in:hover img { transform: scale(1.035); }
+}
+@media print {
+  .section.award { padding-block: 24px; background: none; }
+}
+
+/* ==========================================================================
+   About Us: Campus (after a boutique shop's product grid)
+   The page's usual heading, then four photos in a two-by-two grid with the one picked shown large beside them,
+   square-cornered, its name and number underneath. The large photo is shorter than the grid and sits on the grid's
+   bottom line, so it starts a little lower, as in the reference. The section runs wider than the rest of the page
+   (1520px against 1200px), as the reference fills the screen. campus-gallery.js swaps the photos and moves the hover bar.
+   ========================================================================== */
+.cnat { --container: 1520px; }
+.cnat__gallery { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(28px, 4.5vw, 80px); align-items: end; }
+.cnat__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 48px); align-self: start; }
+.cnat__thumb { position: relative; display: block; width: 100%; aspect-ratio: 6 / 7; padding: 0; border: 0; background: #E8E0D0; cursor: pointer; }
+.cnat__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; }
+.cnat__thumb:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+/* the picked photo: a short rule drawn in under it */
+.cnat__thumb::after { content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.cnat__thumb[aria-pressed="true"]::after { transform: scaleX(1); }
+/* the hover bar: its bottom edge follows the pointer (--y, set by the script); centred when reached by keyboard */
+.cnat__bar { position: absolute; left: 0; right: 0; top: var(--y, calc(50% + 19px)); display: flex; align-items: center; justify-content: center; height: 38px; padding: 0 12px; transform: translateY(-100%);
+  background: rgba(14, 26, 43, .9); color: #fff; font-size: .8rem; font-weight: 500; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.cnat__thumb:focus-visible .cnat__bar { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .cnat__thumb:hover .cnat__bar { opacity: 1; } }
+
+.cnat__view { margin: 0; }
+.cnat__frame { position: relative; aspect-ratio: 6 / 7; overflow: hidden; background: #E8E0D0; }
+/* the new photo fades in on top; the old one waits underneath until it has, then drops out */
+.cnat__big { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0; transform: scale(1.04);
+  transition: opacity 0s linear .6s, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.cnat__big.is-on { z-index: 1; opacity: 1; transform: none; transition: opacity .6s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.cnat__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: .72rem; font-weight: 600; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.cnat__num { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Phones: the large photo on top, the four photos in a row under it. */
+@media (max-width: 720px) {
+  .cnat__gallery { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+  .cnat__view { order: -1; }
+  .cnat__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .cnat__thumb::after { bottom: -8px; }
+  .cnat__bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cnat__big, .cnat__big.is-on, .cnat__thumb::after { transition: none; }
+  .cnat__big { transform: none; }
+}
+@media print {
+  .cnat__grid { display: none; }
+  .cnat__gallery { grid-template-columns: minmax(0, 1fr); }
+}
+.cnat__note { margin-top: clamp(28px, 3.5vw, 40px); }
+
+/* ==========================================================================
+   About Us: The people behind IAME (after a jeweller's full-screen feature: one large photo on the left, a centred
+   serif heading and a short sans paragraph on a pale ground to its right), mirrored: the text on the left, the photos on
+   the right. The section fills the screen under the header (at the header's scrolled height, so a jump to #leadership lands with
+   the section exactly in view). The four portraits fill the right side edge to edge, with only each person's name in
+   white capitals at the foot, over a soft shade (no box). The heading (Cormorant Garamond 500, 46px on 52px) and the
+   paragraph (Montserrat 400, 18px on 28.8px, 471px wide) are the reference's sizes, measured off a 3440px-wide screen;
+   on smaller screens both ease down a little. The portraits stand in a row of four wherever each strip is at least .35
+   as wide as it is tall, enough to hold a face; on less wide screens (most 16:9 ones) they sit two by two. That is a
+   container query on the photos' box, so it follows the box's shape rather than the window's. Pointing at one portrait
+   dims the others and underlines its name. Below 900px the text goes above and the portraits sit two by two.
+   ========================================================================== */
+.ldr { --ldr-serif: 'Cormorant Garamond', Garamond, Georgia, serif; --ldr-sans: 'Montserrat', var(--sans); --ldr-h: max(560px, calc(100svh - var(--hdr)));
+  display: grid; grid-template-columns: max(440px, 36%) minmax(0, 1fr); height: var(--ldr-h); background: var(--bg-2); border-block: 1px solid var(--line); scroll-margin-top: var(--hdr); }
+.ldr__people { container: ldr / size; min-width: 0; }
+.ldr__grid { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); height: 100%; }
+.ldr__grid > li { min-width: 0; min-height: 0; }
+@container ldr (min-aspect-ratio: 14 / 10) { .ldr__grid { grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); } }
+/* two by two, the lower pair's links land with the whole section in view, like the upper pair's */
+@container ldr (max-aspect-ratio: 14 / 10) { .ldr__grid > li:nth-child(n + 3) .ldr__p { scroll-margin-top: calc(var(--hdr) + var(--ldr-h) / 2); } }
+.ldr__p { position: relative; isolation: isolate; display: block; height: 100%; overflow: hidden; background: #2A2F38; color: #fff; scroll-margin-top: var(--hdr); }
+.ldr__p img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 1.1s cubic-bezier(.22, .61, .36, 1), filter .5s ease; }
+.ldr__p::after { content: ''; position: absolute; inset: auto 0 0; z-index: 1; height: 40%; pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, .26) 42%, rgba(0, 0, 0, 0) 100%); }
+.ldr__n { position: absolute; left: clamp(16px, 1.7vw, 34px); right: clamp(16px, 1.7vw, 34px); bottom: clamp(18px, 3.4vh, 44px); z-index: 2;
+  font: 500 clamp(.78rem, .6rem + .36vw, 1.06rem)/1.5 var(--ldr-sans); letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+.ldr__n > span:first-child { padding-bottom: 4px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .5s cubic-bezier(.22, .61, .36, 1); }
+.ldr__p:is(:hover, :focus-visible) .ldr__n > span:first-child { background-size: 100% 1px; }
+.ldr__p:focus-visible { outline: 2px solid #fff; outline-offset: -10px; border-radius: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ldr__grid:has(.ldr__p:hover) .ldr__p:not(:hover) img { filter: brightness(.55) saturate(.85); }
+  .ldr__p:hover img { transform: scale(1.035); }
+}
+.ldr__text { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 48px clamp(24px, 3vw, 64px); text-align: center; }
+.ldr__h { font-family: var(--ldr-serif); font-weight: 500; font-size: clamp(2.25rem, 1.6rem + 1vw, 2.875rem); line-height: 1.14; letter-spacing: 0; color: var(--ink); }
+.ldr__h em { font-style: normal; color: var(--brand); }
+.ldr__d { max-width: 471px; margin-top: 1.55rem; font-family: var(--ldr-sans); font-weight: 400; font-size: clamp(1rem, .82rem + .3vw, 1.125rem); line-height: 1.6; color: var(--muted); }
+@media (max-width: 900px) {
+  .ldr { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .ldr__text { padding: var(--section) var(--gutter) 40px; }
+  .ldr__people { container-type: normal; }
+  .ldr__grid { grid-template: none / repeat(2, minmax(0, 1fr)); height: auto; }
+  .ldr__p { height: auto; aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) { .ldr__p img, .ldr__n > span:first-child { transition: none; } .ldr__p:hover img { transform: none; } }
+
+/* ==========================================================================
+   About Us: a leader's own page, /about/leadership/<slug>/ (after a portfolio's about page: the photo fills the left
+   side, a short statement in large type sits on the right). The page is built bare (no header, footer, WhatsApp button
+   or mobile action bar), so the two fill the whole screen. The photo takes 48% of the width, but no more than 1.25
+   times its height, so on very wide screens it doesn't turn into a letterbox that crops the person to a strip. On the
+   right: a link back to the section at the top, then the role, the name and the bio in large Geist in the middle
+   (about 1.9% of the screen's width, up to 57.6px). Below 900px the back link comes first, then the photo, then the text.
+   ========================================================================== */
+body.is-bare { padding-bottom: 0; }
+.ldp { --ldp-h: max(520px, 100svh); display: grid; grid-template-columns: min(48%, var(--ldp-h) * 1.25) minmax(0, 1fr); height: var(--ldp-h); }
+.ldp__photo { position: relative; margin: 0; overflow: hidden; background: #2A2F38; }
+.ldp__photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ldp__panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; padding: clamp(22px, 3.2vh, 40px) clamp(24px, 2.6vw, 56px); }
+.ldp__back { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: .86rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+.ldp__back .ic { transform: scaleX(-1); }
+.ldp__back:hover { color: var(--brand); }
+.ldp__text { align-self: center; max-width: 26em; padding-block: 32px; font-size: clamp(1.375rem, .6rem + 1.45vw, 3.6rem); }
+.ldp__role { margin-bottom: 1.25rem; font: 500 .78rem/1.3 'Montserrat', var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+.ldp__name { font-family: var(--sans); font-size: 1em; font-weight: 600; line-height: 1.08; letter-spacing: -.02em; color: var(--ink); }
+.ldp__bio { margin-top: .5em; font-weight: 500; line-height: 1.1; letter-spacing: -.015em; color: var(--ink-2); }
+@media (max-width: 900px) {
+  .ldp { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .ldp__photo { aspect-ratio: 4 / 5; max-height: 78svh; }
+  .ldp__panel { display: contents; }
+  .ldp__back { order: -1; padding: 18px var(--gutter); }
+  .ldp__text { padding: 28px var(--gutter) 56px; font-size: clamp(1.3rem, 5.4vw, 1.75rem); }
 }
 
 /* ==========================================================================

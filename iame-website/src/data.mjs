@@ -675,9 +675,44 @@ export const whyIame = [
   ['music', 'Vibrant student life', 'Fests, clubs, sports days and trips all year.', 'Run or take part in UDDAN, Antaragni (cultural day), Sadhana (sports day) and Kalanjali, plus trips such as Dandeli and Bangalore Darshan, celebrations and awareness drives.'],
 ];
 
-// About Us, first section: IAME's story, shown as one long quote. Text as given in the Dec 2026 redesign brief.
+// About Us, first section: IAME's story, set large and centred under the hero photo. Text as given in the Dec 2026
+// redesign brief.
 // CONFIRM: "19 years" matches the home page figure; site.established (2008) makes it 18 in 2026.
 export const aboutIntro = 'For 19 years, the International Academy of Management & Entrepreneurship (IAME) has believed that great business leaders are made, not born, and it was founded to give ambitious young minds a place to become exactly that. Our vision is to shape leaders who build careers with purpose and lives with meaning, set on a green campus in Bengaluru where nature, focus and ambition grow side by side. Our mission is to make every student ready for the real world from day one, through hands-on learning, close mentorship and a real link between the classroom and industry. Integrity, curiosity, entrepreneurial spirit and giving back to the community are the values behind everything IAME does, from its clubs and celebrations to its service work. Students from across 7 states have found a second home here, and the work they go on to do at companies like Google, Deutsche Bank & JP Morgan Chase, shows that IAME doesn’t just teach business, it builds the people who lead it.';
+
+// About Us hero: the Antaragni 2025 crew on the campus lawn, as supplied by IAME (Dec 2026). The supplied file is only
+// 1535px wide, so it looks a little soft on large and high-density screens; swap in a bigger original if one turns up.
+export const aboutHero = { src: 'antaragni-crew.jpg', w: 1535, h: 1024, alt: 'The Antaragni 2025 crew: about twenty IAME students in matching white crew T-shirts, cheering and waving on the campus lawn' };
+
+// About Us "Our story / Vision / Mission": the photo behind the three cards, IAME students and faculty on an industry
+// visit to SJS Enterprises (the same visit as the Student Life photo, from a larger 1600px file supplied in Dec 2026).
+// It is a backdrop, like the home page's "Student voices" photo, so it has no alt text.
+export const aboutVisit = { src: 'sjs-enterprises-visit.jpg', w: 1600, h: 900 };
+
+// About Us "Awards": IAME's one award so far, from the citation card and ceremony photo supplied by IAME (Dec 2026).
+// The card spells "felloship"; corrected here. The photo is the supplied 1600px file, saved at 1400px.
+export const award = {
+  name: 'Business School of the Year', year: 2024,
+  category: 'Industry-Driven Education',
+  by: 'Academic Insights', event: 'Education Excellence Awards & Summit 2024',
+  citation: 'In recognition of the commendable contributions the institute has made towards the society and the educational fellowship.',
+  url: 'https://www.theacademicinsights.com', site: 'www.theacademicinsights.com',
+  img: { src: 'award-business-school-2024.jpg', w: 1400, h: 932, alt: 'Two IAME representatives on stage receiving the Business School of the Year 2024 trophy and framed certificate at the Academic Insights Education Excellence Awards' },
+};
+
+// About Us "Campus": a photo gallery, four photos in a two-by-two grid and the one picked shown large beside them.
+// The four photos were chosen by IAME (Dec 2026). Each is cropped to 6:7 and saved twice in
+// /assets/img/campus-nature/: <src>.jpg (900×1050, the large view) and <src>-sm.jpg (660×770, the grid).
+export const aboutCampus = {
+  eyebrow: 'Campus',
+  title: 'A campus rooted in', titleEm: 'nature.',
+  photos: [
+    { src: 'courtyard-steps', title: 'The courtyard', alt: 'Wide steps rising past red planter walls to a covered seating area under a large shade tree' },
+    { src: 'lawn-study', title: 'Study on the lawn', alt: 'Four students in navy suits gathered round a laptop on the lawn, under a palm tree' },
+    { src: 'garden-reading', title: 'A quiet corner', alt: 'A student in a white shirt reading a brochure, sitting on a low garden wall among broad-leaved plants' },
+    { src: 'garden-walk', title: 'Garden walk', alt: 'A paved path curving past lawns, flower beds and coconut palms towards the main building' },
+  ],
+};
 
 // CONFIRM: "CREST" is named in the brief but not defined on the current site.
 export const crest = [
@@ -695,6 +730,17 @@ export const leadership = [
   { name: 'Dr. Sunil B. Rao', role: 'Director – Academics', img: 'sunil-b-rao.webp', bio: 'Over two decades in management education, six-plus books and 20+ research articles. Former Director of Amity Global Business School, Bangalore. Recipient of “Best Educationist” and “Best Leadership” awards.' },
   { name: 'Dr. Sandesh Kumar GK', role: 'Vice Principal', img: 'sandesh-kumar-gk.webp', bio: 'Oversees academic delivery, student progress and day-to-day campus administration.' },
 ];
+
+// About Us "The people behind IAME" (Dec 27): each leader's large photo, used for the full-height portraits there and on
+// their own pages (/about/leadership/<slug>/). The chairman's and the managing director's are larger copies of the same
+// portraits as above (1593×1600 and 1024×1536); the other two exist only at 300×350 so far, so they soften when shown
+// this large. pos is the crop's focus (object-position), set on the face.
+export const leaderPhotos = {
+  'Sri H B Shivakumar': { src: 'leadership/h-b-shivakumar.jpg', w: 1593, h: 1600, pos: '50% 26%' },
+  'Mr. Mahantesh B. Nelavigi': { src: 'leadership/mahantesh-b-nelavigi.jpg', w: 1024, h: 1536, pos: '51% 22%' },
+  'Dr. Sunil B. Rao': { src: 'people/sunil-b-rao.webp', w: 300, h: 350, pos: '41% 8%' },
+  'Dr. Sandesh Kumar GK': { src: 'people/sandesh-kumar-gk.webp', w: 300, h: 350, pos: '47% 18%' },
+};
 
 export const governingCouncil = [
   ['Dr. K Aparna Rao', 'Director'],
