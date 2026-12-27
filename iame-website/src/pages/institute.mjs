@@ -126,8 +126,9 @@ function campusPart() {
 // header (no visible breadcrumb; it stays in the JSON-LD), darkened towards the bottom, where the page's heading "About
 // us" sits in large white capitals (after a reference). Under it, centred: the "About IAME" label, IAME's story set
 // large in Manrope, whose words come into focus line by line as the page scrolls (about-intro.js), and three key facts
-// in ovals. Story, vision and mission follow, built exactly like the home page's "Student voices" (its classes, a photo
-// from an industry visit behind), then CREST, the award and the campus.
+// in ovals. Story, vision and mission follow on the home page's "Student voices" backdrop (a photo from an industry
+// visit behind), as the three cards they were before (icon, label, heading), now in frosted glass (Dec 27, after a
+// reference); then CREST, the award and the campus.
 function aboutIame(id) {
   const stats = [['Established in', String(site.established)], ['Affiliated with', 'Bangalore University'], ['Run by', site.trust]];
   const h = aboutHero, v = aboutVisit;
@@ -152,16 +153,12 @@ function aboutIame(id) {
   <picture class="voices__bg" aria-hidden="true"><img src="/assets/img/about/${v.src}" alt="" width="${v.w}" height="${v.h}" loading="lazy" decoding="async"></picture>
   <div class="container">
     ${head({ eyebrow: 'Story, vision & mission', title: 'What we <em>stand for</em>', action: `<a class="btn btn--outline" href="#leadership">Meet our leadership ${icon('arrowRight')}</a>` })}
-    <div class="quotes">${[
-      ['book', 'Our story', `Great managers are made by confidence and contact with the real world, not textbooks alone. That belief has shaped every IAME classroom since ${site.established}.`],
+    <div class="grid grid-3 vmv__cards">${[
+      ['book', 'Our story', 'Great managers are made by confidence and contact with the real world, not textbooks alone.', `That belief has shaped every IAME classroom since ${site.established}.`],
       ['target', 'Vision', 'A recognised leader in innovation, excellence and ethical leadership in management and entrepreneurship.'],
       ['compass', 'Mission', 'World-class education, research and practical insight that builds creativity, critical thinking and ethical decisions.'],
-    ].map(([ic, label, text]) => `
-      <figure class="quote">
-        ${icon('quote')}
-        <blockquote>${esc(text)}</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">${icon(ic)}</span><div><b>${label}</b><span>IAME Bengaluru</span></div></figcaption>
-      </figure>`).join('')}</div>
+    ].map(([ic, label, title, text]) => `
+      <div class="card vmv__card reveal">${icon(ic, 'card__ic')}<p class="wsub">${label}</p><h3 class="h3 mt-8">${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}</div>`).join('')}</div>
   </div>
 </section>
 
