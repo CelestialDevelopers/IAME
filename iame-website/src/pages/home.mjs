@@ -94,17 +94,19 @@ export function eventMini(e) {
 // "Our Programmes" cards: markup for the programme morph card (vanilla port of 21st.dev's Reading Morph Card).
 // Both faces are laid out as hidden "ghost" layouts; /assets/js/morph-card.js measures them and moves the
 // live layers between the two. Without JavaScript the card shows its dark face, with a working Explore link.
+// Student Life's study trip cards reuse it: c.label, c.role, c.track, c.where and c.featureIcon are optional, and each
+// scene may give its own w, h and pos (object-position); left out, everything is as on the home page.
 const rmcArrow = (d) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 export function morphCard(c) {
   const name = esc(c.name), sub = esc(c.sub);
   const stat = (s) => `<span class="rmc-sv">${esc(s.value)}</span><span class="rmc-sl">${esc(s.label)}</span>`;
   const ink = (inner, attr = '') => `<div class="rmc-live rmc-ink"${attr}><span class="rmc-inkl">${inner}</span><span class="rmc-inkd" aria-hidden="true">${inner}</span></div>`;
   const chip = `<span class="rmc-gic">${icon(c.icon)}</span>`;
-  const label = `Explore${icon('arrowUpRight')}`;
-  const detail = `<p class="rmc-sum">${esc(c.summary)}</p><ul class="rmc-feats">${c.features.map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('')}</ul>`;
+  const label = c.label || `Explore${icon('arrowUpRight')}`;
+  const detail = `<p class="rmc-sum">${esc(c.summary)}</p><ul class="rmc-feats">${c.features.map((f) => `<li>${icon(c.featureIcon || 'check')}${esc(f)}</li>`).join('')}</ul>`;
   const n = c.scenes.length;
   return `
-<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="programme card" aria-label="${name}, ${sub}">
+<div class="rmc-card" data-rmc tabindex="0" role="group" aria-roledescription="${c.role || 'programme card'}" aria-label="${name}, ${sub}">
   <div class="rmc-ghost rmc-ghost-a" aria-hidden="true">
     <div class="rmc-headrow">${chip}<span class="rmc-gbtn">${label}</span></div>
     <span class="rmc-t">${name}</span><span class="rmc-a">${sub}</span>
@@ -119,7 +121,7 @@ export function morphCard(c) {
     </div>
   </div>
   <div class="rmc-frame">
-    ${c.scenes.map((sc, j) => `<img class="rmc-slide" src="${sc.src}" alt="${j ? '' : esc(sc.alt)}" data-alt="${esc(sc.alt)}"${j ? ' aria-hidden="true"' : ''} width="900" height="1100" loading="lazy" decoding="async" draggable="false">`).join('')}
+    ${c.scenes.map((sc, j) => `<img class="rmc-slide" src="${sc.src}" alt="${j ? '' : esc(sc.alt)}" data-alt="${esc(sc.alt)}"${j ? ' aria-hidden="true"' : ''} width="${sc.w || 900}" height="${sc.h || 1100}"${sc.pos ? ` style="object-position:${sc.pos}"` : ''} loading="lazy" decoding="async" draggable="false">`).join('')}
     <div class="rmc-scrim"></div>
     <div class="rmc-ctl">${n > 1 ? `
       <button type="button" class="rmc-arrow rmc-prev" aria-label="Previous photo">${rmcArrow('M10 3.5 5.5 8l4.5 4.5')}</button>
@@ -134,7 +136,7 @@ export function morphCard(c) {
   ${c.stats.map((s) => ink(stat(s), ` data-rmc-stat${s.restOnly ? ' data-rest-only' : ''}`)).join('\n  ')}
   ${c.stats.slice(1).map(() => '<div class="rmc-live rmc-div" aria-hidden="true"></div>').join('')}
   <div class="rmc-btnshadow" aria-hidden="true"></div>
-  <a class="rmc-btn" href="${c.href}" data-track="programme_card" data-where="home_programmes"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">${label}<span class="sr"> ${name}</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">${label}</span></a>
+  <a class="rmc-btn" href="${c.href}" data-track="${c.track || 'programme_card'}" data-where="${c.where || 'home_programmes'}"><span class="rmc-glass"></span><span class="rmc-solid"></span><span class="rmc-bl rmc-bl-l">${label}<span class="sr"> ${name}</span></span><span class="rmc-bl rmc-bl-d" aria-hidden="true">${label}</span></a>
 </div>`;
 }
 

@@ -151,8 +151,8 @@ function headerNote() {
 //   below 1101px      logo ... Apply Now | menu, with the ticker as a strip above it; the menu drops a
 //                     full-width panel down from under the bar.
 // Pages whose header starts see-through over a full-screen hero photo: white text over the home page's dark
-// hero, dark text over the pale haze at the top of About Us's lawn photo.
-const OVER = { '/': 'dark', '/about/': 'light' };
+// hero, dark text over Student Life's bright desert sky and over the pale haze at the top of About Us's lawn photo.
+const OVER = { '/': 'dark', '/student-life/': 'light', '/about/': 'light' };
 
 function header(current) {
   const onApply = current.startsWith('/apply/') || current.startsWith('/application-status/');
@@ -345,7 +345,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <link rel="icon" href="/assets/img/iame-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:opsz,wght@7..72,400&family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@500&family=Manrope:wght@700..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@500&family=Manrope:wght@700..800&family=Caveat:wght@500..700&display=swap">
 <link rel="stylesheet" href="${asset('/assets/css/site.css')}">
 ${lds.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
