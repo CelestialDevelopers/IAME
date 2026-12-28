@@ -2,6 +2,7 @@ import { icon } from '../icons.mjs';
 import { site, programmes, journey, keyDates, placementYears, placementStories, recruiters, addOns, scholarships, inr } from '../data.mjs';
 import { esc, head, pageHero, crumbs, tracker, faq, faqLd, programmeCard, logoWall, noteBox, fmtDate, BUILD_DATE, applyBtn, applyNudge, waLink } from '../layout.mjs';
 import { storiesBlock } from './home.mjs';
+import corporateMbaPage from './corporate.mjs';
 
 // Light-theme fee palette (kept in step with programme.js)
 const feeColors = ['#0E1A2B', '#C8A96A', '#7F6226', '#5C6B82', '#D9CBB0'];
@@ -113,21 +114,23 @@ function specExplorer(p) {
 <p class="xsmall muted mt-16">MBA students choose a dual specialisation (two areas) at the end of semester 2. Each specialisation runs with a minimum batch size.</p>`;
 }
 
-function feeModule(p) {
+// `periods`: the buttons in order; the first one is shown to begin with (programme.js reads which is pressed).
+export function feeModule(p, periods = ['year', 'sem', 'total']) {
   const total = p.feePerYear;
+  const label = { year: 'Per year', sem: 'Per semester', total: 'Total course' };
+  const unit = { year: 'per year', sem: 'per semester', total: `total for ${p.years} years` };
+  const m = { year: 1, sem: .5, total: p.years }[periods[0]];
   return `
 <div class="fee" data-fee data-slug="${p.slug}">
   <div class="card">
     <div class="fee__controls">
       <div class="seg" role="group" aria-label="Show fee">
-        <button type="button" data-period="year" aria-pressed="true">Per year</button>
-        <button type="button" data-period="sem" aria-pressed="false">Per semester</button>
-        <button type="button" data-period="total" aria-pressed="false">Total course</button>
+        ${periods.map((k, i) => `<button type="button" data-period="${k}" aria-pressed="${i === 0}">${label[k]}</button>`).join('\n        ')}
       </div>
     </div>
-    <p class="fee__total mt-24" data-fee-total>₹${inr(total)}<small data-fee-label>per year</small></p>
+    <p class="fee__total mt-24" data-fee-total>₹${inr(total * m)}<small data-fee-label>${unit[periods[0]]}</small></p>
     <div class="fee__bar" data-fee-bar aria-hidden="true">${p.fees.map((f, i) => `<span style="width:${(f.amount / total * 100).toFixed(2)}%;background:${feeColors[i]}"></span>`).join('')}</div>
-    <ul class="fee__legend" data-fee-legend>${p.fees.map((f, i) => `<li><span class="dot" style="background:${feeColors[i]}"></span><span>${esc(f.label)}</span><b>₹${inr(f.amount)}</b></li>`).join('')}</ul>
+    <ul class="fee__legend" data-fee-legend>${p.fees.map((f, i) => `<li><span class="dot" style="background:${feeColors[i]}"></span><span>${esc(f.label)}</span><b>₹${inr(f.amount * m)}</b></li>`).join('')}</ul>
     <div class="fee__controls mt-24">
       <label class="switch"><input type="checkbox" data-addon="hostel"> Add hostel (₹${inr(addOns.hostel.perYear)}/yr)</label>
       <label class="switch"><input type="checkbox" data-addon="transport"> Add transport (₹${inr(addOns.transport.perYear)}/yr)</label>
@@ -434,5 +437,5 @@ ${pageHero({ crumbs: c, eyebrow: `Programs · ${site.intakeYear}`, title: 'Find 
 }
 
 export default function programmesPages() {
-  return [overviewPage(), ...programmes.map(programmePage)];
+  return [overviewPage(), ...programmes.map((p) => (p.slug === 'corporate-mba' ? corporateMbaPage(p) : programmePage(p)))];
 }

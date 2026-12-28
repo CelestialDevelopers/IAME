@@ -77,9 +77,9 @@ function syllabus(p) {
 <p class="eyebrow">Semester-wise syllabus · ${site.intakeYear}</p>
 <h1>${esc(p.name)}</h1>
 <p class="lead">${esc(p.degree)} · ${esc(p.duration)} · ${esc(p.affiliation)}</p>
-${p.journey.map((j) => `<h3>${esc(j.sem)}</h3><table><thead><tr><th>${j.isBreak ? 'Component' : 'Subject'}</th></tr></thead><tbody>${j.subjects.map((s) => `<tr><td>${esc(s)}</td></tr>`).join('')}</tbody></table><p class="small"><b>Project:</b> ${esc(j.project)} · <b>Skill modules:</b> ${esc(j.skill)}</p>`).join('')}
+${p.journey.map((j) => `<h3>${esc(j.sem)}${j.name ? `: ${esc(j.name)}` : ''}</h3><table><thead><tr><th>${j.isBreak ? 'Component' : 'Subject'}</th>${j.credits ? '<th class="n">Credits</th>' : ''}</tr></thead><tbody>${j.subjects.map((s) => Array.isArray(s) ? `<tr><td>${esc(s[0])}${s[2] ? ` <span class="small">(${esc(s[2])})</span>` : ''}</td><td class="n">${s[1]}</td></tr>` : `<tr><td>${esc(s)}</td></tr>`).join('')}</tbody>${j.credits ? `<tfoot><tr><td>Total</td><td class="n">${j.credits}</td></tr></tfoot>` : ''}</table>${j.project ? `<p class="small"><b>Project:</b> ${esc(j.project)} · <b>Skill modules:</b> ${esc(j.skill)}</p>` : ''}`).join('')}
 ${p.specDetails.length ? `<h2>Specialisations</h2>${p.specDetails.map((s) => `<h3>${esc(s.name)}</h3><p>${esc(s.studies)}</p><p class="small"><b>Roles:</b> ${s.roles.map(esc).join(', ')}</p>`).join('')}` : `<h2>Final-year electives</h2><p>${p.ugElectives.map(esc).join(' · ')}</p>`}
-<p class="small" style="margin-top:12pt">Subjects follow the Bangalore University curriculum in force and may be revised by the university. Skill modules and projects are IAME value additions.</p>`);
+<p class="small" style="margin-top:12pt">Subjects follow the Bangalore University curriculum in force and may be revised by the university. ${p.journey.some((j) => j.project) ? ' Skill modules and projects are IAME value additions.' : ''}</p>`);
 }
 
 function feeSchedule() {

@@ -56,7 +56,7 @@
   function initFee() {
     var root = $('[data-fee]'); if (!root) return;
     var p = D.programmes.filter(function (x) { return x.slug === root.dataset.slug; })[0]; if (!p) return;
-    var period = 'year';
+    var period = ($('[data-period][aria-pressed="true"]', root) || { dataset: { period: 'year' } }).dataset.period;
     var mult = function () { return period === 'sem' ? 0.5 : period === 'total' ? p.years : 1; };
     var labels = { year: 'per year', sem: 'per semester', total: 'total for ' + p.years + ' years' };
     function render() {

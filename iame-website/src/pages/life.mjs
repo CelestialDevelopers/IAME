@@ -1,12 +1,58 @@
 // Placements (brief §7), Student Life (§9) and Events (§8), with campus and event detail pages.
 import { icon } from '../icons.mjs';
-import { site, placementYears, placementMethod, placementStories, recruiters, campusPages, events } from '../data.mjs';
+import { site, placementYears, placementMethod, graduates, recruiters, campusPages, events } from '../data.mjs';
 import { esc, head, pageHero, crumbs, logoWall, fmtDate, BUILD_DATE, applyNudge } from '../layout.mjs';
-import { storiesBlock, eventSlug, eventCover, morphCard } from './home.mjs';
+import { eventSlug, eventCover, morphCard } from './home.mjs';
 
 const LIFE = ['Student Life', '/student-life/'];
 
 // ─── Placements ─────────────────────────────────────────────────────────────
+// The page opens like Student Life: the office photo fills the screen, its right side melting into a soft blur
+// that holds the heading (the same .slh markup, tuned for this photo by .slh--work in site.css).
+const PLC_IMG = '/assets/img/placements/';
+// Recruiters: a tile with an icon before each sector's heading, after the tiles the user sent.
+const SECTOR_ICONS = { 'Consulting & services': 'briefcaseLatch', 'Banking & finance': 'landmark', Technology: 'laptopCode', 'Consumer, retail & industry': 'shoppingBag' };
+// How IAME gets you job-ready, after 21st.dev's Notched Project Card: a photo with a round notch cut from its
+// bottom-right corner and the step's icon sitting in the notch. [icon, title, line, photo, alt]
+const TRAINING = [
+  ['chat', 'Skills training', 'Communication, presentation, Excel and group behaviour, from semester one.', 'skills-training', 'A student presents a sales spreadsheet to his class while a faculty member points to the chart, a whiteboard beside them listing communication, presentation, Excel and group behaviour'],
+  ['cpu', 'Certifications', 'SAP, Advanced Excel, digital marketing and foreign languages.', 'certifications', 'Logos of Microsoft Excel, Tally, SAP, digital marketing, BSE, NSE and mutual funds'],
+  ['briefcase', 'Internships', 'Structured internships that often turn into offers.', 'internships', 'Students at work on their laptops along a long desk in a high-rise office overlooking the city'],
+  ['users', 'Mock GDs & interviews', 'Practice rounds with faculty and alumni, plus CV clinics.', 'mock-interviews', 'A student in a blazer facing a faculty member across a desk in a mock interview, under the IAME sign'],
+  ['building', 'Campus drives', 'Companies visit campus for tests, GDs and interviews.', 'campus-drives', 'A large group of IAME students in formal wear, with their faculty, in the courtyard of a corporate campus'],
+  ['trendingUp', 'Offer & onboarding', 'Help comparing offers and preparing for day one.', 'offer-onboarding', 'A student listens as an adviser talks her through the details on a laptop'],
+];
+
+// Where our graduates are now, after the user's sketch: each graduate a card cut in two, their photo cut out
+// against navy on the left and, on the right, their new employer's logo over the details. The cards float over the
+// boardroom photo (softened a little, full width) and drift left in one level row across the whole screen, every
+// other card a little higher. graduates.js moves them; without it they sit in a row that scrolls sideways.
+const LOGO_SIZE = { deloitte: [520, 108], 'al-reem-hospico': [247, 140], philips: [520, 95], hsbc: [516, 140], intertrust: [472, 140], bosch: [520, 122] };
+function gradsCarousel() {
+  const cards = graduates.map((g) => {
+    const [lw, lh] = LOGO_SIZE[g.logo];
+    return `
+      <li class="gcard">
+        <div class="gcard__face"><picture><source type="image/avif" srcset="${PLC_IMG}graduates/${g.img}.avif"><img src="${PLC_IMG}graduates/${g.img}.png" alt="${esc(g.name)}" width="540" height="840" loading="lazy" decoding="async" draggable="false"></picture></div>
+        <div class="gcard__info">
+          <img class="gcard__logo" src="${PLC_IMG}logos/${g.logo}.png" alt="${esc(g.company)}" width="${lw}" height="${lh}" loading="lazy" decoding="async" draggable="false">
+          <h3 class="gcard__name">${esc(g.title)} ${esc(g.name)}</h3>
+          <p class="gcard__pkg">₹${g.pkg}<small> LPA</small></p>
+          <dl class="gcard__meta"><div><dt>Company</dt><dd>${esc(g.company)}</dd></div><div><dt>Role</dt><dd>${esc(g.role)}</dd></div></dl>
+        </div>
+      </li>`;
+  }).join('');
+  return `
+  <div class="grads__stage" data-grads>
+    <div class="container"><ul class="grads__track" aria-label="IAME graduates and where they were placed">${cards}
+    </ul></div>
+    <div class="container grads__ctrl" hidden>
+      <button class="grads__btn" type="button" data-step="-1" aria-label="Previous graduate">${icon('chevronLeft')}</button>
+      <button class="grads__btn" type="button" data-step="1" aria-label="Next graduate">${icon('chevronRight')}</button>
+    </div>
+  </div>`;
+}
+
 function placementsPage() {
   const c = crumbs([['Home', '/'], ['Placements', '/placements/']]);
   const max = Math.max(...placementYears.flatMap((y) => y.bands.map((b) => b[1])));
@@ -14,7 +60,17 @@ function placementsPage() {
   const pos = (v) => (v / scaleMax * 100).toFixed(1);
   const figure = (k, label, v, y) => `<div class="kpi kpi--fig"><span class="kpi__k">${label}</span><b>₹${v}<small> LPA</small></b><span>${y.year} batch</span><details class="kpi__how"><summary>How it’s calculated</summary><p>${esc(placementMethod[k])}</p></details></div>`;
   const body = `
-${pageHero({ crumbs: c, eyebrow: 'Placements', title: 'Careers that <em>start here</em>', lead: 'Verified figures by batch year: highest and minimum packages, average and median, the number of students placed and the companies that hired them.', actions: `<a class="btn btn--outline" href="#report">${icon('download')} Placement reports</a><a class="link" href="#recruiters">Our recruiters ${icon('arrowRight', 'ic-sm')}</a>` })}
+<section class="slh slh--work" aria-labelledby="plh-title">
+  <div class="slh__media">
+    <img class="slh__blur" src="${PLC_IMG}hero-office.jpg" alt="" aria-hidden="true" width="1600" height="900">
+    <img class="slh__img" src="${PLC_IMG}hero-office.jpg" alt="IAME students at work and chatting at their desks in a bright, high-rise office" width="1600" height="900" fetchpriority="high">
+  </div>
+  <div class="slh__copy">
+    <h1 class="slh__title" id="plh-title">Careers that <span>start here</span></h1>
+    <p class="slh__sub">We don’t just open doors. We make sure you’re ready to walk through them.</p>
+  </div>
+  <a class="slh__scroll" href="#figures">Scroll</a>
+</section>
 
 <section class="section section--tight" data-tabs id="figures">
   <div class="container">
@@ -62,24 +118,33 @@ ${pageHero({ crumbs: c, eyebrow: 'Placements', title: 'Careers that <em>start he
 <section class="section section--alt" id="recruiters">
   <div class="container">
     ${head({ eyebrow: 'Recruiters', title: 'Companies that hire <em>from IAME</em>', lead: 'Grouped by sector.' })}
-    <div class="logos-groups">${logoWall(recruiters, { bySector: true })}</div>
+    <div class="logos-groups">${logoWall(recruiters, { bySector: true, sectorIcons: SECTOR_ICONS })}</div>
   </div>
 </section>
 
 <section class="section" id="training">
   <div class="container">
     ${head({ eyebrow: 'Placement support', title: 'How IAME gets you <em>job-ready</em>', lead: 'Training starts in your first semester, not your last.' })}
-    <ol class="process">
-      ${[['chat', 'Skills training', 'Communication, presentation, Excel and group behaviour, from semester one.'], ['cpu', 'Certifications', 'SAP, Advanced Excel, digital marketing and foreign languages.'], ['briefcase', 'Internships', 'Structured internships that often turn into offers.'], ['users', 'Mock GDs & interviews', 'Practice rounds with faculty and alumni, plus CV clinics.'], ['building', 'Campus drives', 'Companies visit campus for tests, GDs and interviews.'], ['trendingUp', 'Offer & onboarding', 'Help comparing offers and preparing for day one.']].map(([ic, t, d], i) => `<li class="reveal"><span class="process__n">${String(i + 1).padStart(2, '0')}</span>${icon(ic, 'process__ic')}<b>${t}</b><p>${d}</p></li>`).join('')}
+    <ol class="ntc">${TRAINING.map(([ic, t, d, f, alt], i) => `
+      <li class="ntc__card reveal">
+        <div class="ntc__cover">
+          <div class="ntc__media"><img src="${PLC_IMG}${f}.jpg" alt="${esc(alt)}" width="800" height="600" loading="lazy" decoding="async"></div>
+          <span class="ntc__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <span class="ntc__ic" aria-hidden="true">${icon(ic)}</span>
+        </div>
+        <h3 class="ntc__t">${t}</h3>
+        <p class="ntc__d">${d}</p>
+      </li>`).join('')}
     </ol>
   </div>
 </section>
 
-<section class="section section--alt" id="stories">
+<section class="grads" id="stories" aria-labelledby="grads-title">
+  <div class="grads__bg" aria-hidden="true"><img src="${PLC_IMG}boardroom-full.jpg" alt="" width="2800" height="1300" loading="lazy" decoding="async"></div>
   <div class="container">
-    ${head({ eyebrow: 'Placement stories', title: 'Where our graduates <em>are now</em>', lead: 'Real IAME students, shown with their permission. Tap a card for the story.' })}
-    ${storiesBlock(placementStories, 6)}
+    ${head({ eyebrow: 'Placement stories', title: 'Where our graduates <em>are now</em>', lead: 'Real IAME students, shown with their permission.', id: 'grads-title' })}
   </div>
+  ${gradsCarousel()}
 </section>
 
 <section class="section" id="report">
@@ -90,7 +155,7 @@ ${pageHero({ crumbs: c, eyebrow: 'Placements', title: 'Careers that <em>start he
   </div>
 </section>`;
   const py = placementYears[0];
-  return { path: '/placements/', title: 'Placements: Packages, Recruiters & Reports', description: `IAME placement figures by year: highest ₹${py.highest} LPA, minimum ₹${py.minimum} LPA, average ₹${py.average} LPA, median ₹${py.median} LPA (${py.year}). ${py.placed} students placed, ${py.recruiters} companies.`, body, jsonld: [c.ld] };
+  return { path: '/placements/', title: 'Placements: Packages, Recruiters & Reports', description: `IAME placement figures by year: highest ₹${py.highest} LPA, minimum ₹${py.minimum} LPA, average ₹${py.average} LPA, median ₹${py.median} LPA (${py.year}). ${py.placed} students placed, ${py.recruiters} companies.`, body, jsonld: [c.ld], scripts: ['graduates.js'], ogImage: `${PLC_IMG}hero-office.jpg` };
 }
 
 // ─── Student Life ───────────────────────────────────────────────────────────

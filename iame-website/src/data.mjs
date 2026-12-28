@@ -278,6 +278,18 @@ export const placementStories = [
   { name: 'Pooja Singh', company: 'Broadcom', role: 'Analyst', pkg: 'Package being verified', img: 'pooja-singh.webp' },
 ];
 
+// The Placements page's "Where our graduates are now" cards, as the user sent them (Dec 2026), with their photos
+// (cut out, in img/placements/graduates/) and their companies' logos (img/placements/logos/). pkg is in LPA.
+// CONFIRM: two packages here (₹15 LPA) are above the brochure's ₹14 LPA highest; Deepika's was ₹10 LPA above.
+export const graduates = [
+  { title: 'Mr.', name: 'Uganna Prasanna Kiran', pkg: 14, company: 'Deloitte', role: 'Consultant', img: 'uganna-prasanna-kiran', logo: 'deloitte' },
+  { title: 'Mr.', name: 'Vishnu Mohan Das', pkg: 15, company: 'Al Reem Hospico Co. LLC, Dubai', role: 'Facility Manager', img: 'vishnu-mohan-das', logo: 'al-reem-hospico' },
+  { title: 'Mr.', name: 'Manoj S', pkg: 15, company: 'Philips', role: 'Consultant', img: 'manoj-s', logo: 'philips' },
+  { title: 'Ms.', name: 'Deepika Rani', pkg: 12, company: 'HSBC', role: 'Regional Manager', img: 'deepika-rani', logo: 'hsbc' },
+  { title: 'Ms.', name: 'Madeeha Jahagirdar', pkg: 14, company: 'Intertrust', role: 'Operations Analyst', img: 'madeeha-jahagirdar', logo: 'intertrust' },
+  { title: 'Ms.', name: 'Sneha R', pkg: 10.5, company: 'Bosch', role: 'Consultant', img: 'sneha-r', logo: 'bosch' },
+];
+
 // VERIFIED: logos on the current site (listed as placement partners).
 export const recruiters = [
   ['Deloitte', 'deloitt-t.png', 'Consulting & services'], ['HSBC', 'hsbc-t.png', 'Banking & finance'], ['Infosys', 'infosys.png', 'Technology'],
@@ -389,6 +401,27 @@ const specs = {
     roles: ['AI Product Analyst', 'Digital Transformation Consultant', 'Business Technology Analyst', 'Automation Lead'],
     companies: ['Deloitte', 'IBM', 'Oracle', 'Google', 'Capgemini', 'Infosys'],
     suits: 'Future-focused managers who want to lead technology change, not just use it.',
+  },  // CONFIRM: these three were written to match the others (Dec 2026); the companies are ones already on the site.
+  innovation: {
+    name: 'Innovation and Entrepreneurship', icon: 'lightbulb',
+    studies: 'Design thinking, business model design, venture finance, product innovation and scaling a start-up.',
+    roles: ['Start-up Founder', 'Business Development Manager', 'Product Executive', 'Innovation Consultant'],
+    companies: ['Deloitte', 'Google', 'Infosys', 'Wipro', 'Reliance Industries'],
+    suits: 'Self-starters who spot problems and want to build the answer, in their own venture or inside a company.',
+  },
+  logistics: {
+    name: 'Logistics and Supply Chain', icon: 'truck',
+    studies: 'Supply chain design, warehousing, transport, procurement, inventory planning and lean operations.',
+    roles: ['Supply Chain Analyst', 'Logistics Executive', 'Procurement Specialist', 'Operations Manager'],
+    companies: ['Reliance Industries', 'Hindustan Unilever', 'Future Group', 'Bosch', 'Capgemini'],
+    suits: 'Organised planners who like making systems run smoothly.',
+  },
+  healthcare: {
+    name: 'Healthcare Management', icon: 'heartPulse',
+    studies: 'Hospital operations, health economics, healthcare quality, medical law and ethics, and health insurance.',
+    roles: ['Hospital Administrator', 'Healthcare Operations Executive', 'Facility Manager', 'Healthcare Consultant'],
+    companies: ['Philips', 'Al Reem Hospico (Dubai)', 'ICICI Lombard', 'Deloitte'],
+    suits: 'Students who want a business career that improves how people are cared for.',
   },
 };
 
@@ -432,13 +465,16 @@ export const programmes = [
     seats: 60, seatsFilled: 34, // CONFIRM
     nextIntake: 'August 2027',
     eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
-    fees: [ // CONFIRM: annual
-      { label: 'Tuition', amount: 185000 },
+    // ₹3,47,500 a year, ₹6,95,000 in all: VERIFIED (2027–28 brochure p. 5, and the user, Dec 2026).
+    // CONFIRM the split: only the total is known. The three smaller lines are the old placeholders; tuition is the rest.
+    fees: [
+      { label: 'Tuition', amount: 297500 },
       { label: 'University & exam fees', amount: 24000 },
       { label: 'Uniform & kit', amount: 8000 },
       { label: 'Library, labs & training', amount: 18000 },
     ],
-    specialisations: ['finance', 'marketing', 'hr', 'analytics', 'operations'],
+    specialisations: ['marketing', 'hr', 'finance', 'analytics', 'aidt', 'innovation', 'logistics', 'healthcare'], // VERIFIED (brochure p. 3)
+    specNames: { hr: 'HR', aidt: 'AI and Digital Transformation' },
     different: [
       ['briefcase', 'Industry practitioners as faculty', 'Sessions led by working managers, not just textbooks.'],
       ['target', 'Live projects every semester', 'Real briefs from partner companies, presented to their teams.'],
@@ -447,12 +483,15 @@ export const programmes = [
       ['cpu', 'SAP & Advanced Excel', 'Industry certifications included in the pre-placement programme.'],
     ],
     roles: ['Business Analyst', 'Financial Analyst', 'Marketing Manager', 'HR Business Partner', 'Operations Manager', 'Management Consultant'],
+    // VERIFIED: names, subjects and credits as the user sent them (Dec 2026). Each subject is [name, credits]; the
+    // credits of a semester must add up to its total and to its column in corporatePage.structure (build checks both).
     journey: [
-      { sem: 'Semester 1', subjects: ['Management & Organisational Behaviour', 'Managerial Economics', 'Accounting for Managers', 'Quantitative Methods', 'Marketing Management', 'Business Communication'], project: 'Industry orientation & company study', skill: 'Business communication lab · Excel for managers' },
-      { sem: 'Semester 2', subjects: ['Financial Management', 'Human Resource Management', 'Operations & Supply Chain', 'Research Methodology', 'Business Analytics', 'Corporate Law & Ethics'], project: 'Industrial visit + mini research project', skill: 'SAP fundamentals · Presentation skills' },
-      { sem: 'Summer', subjects: ['8-week summer internship'], project: 'Internship report & viva', skill: 'Workplace readiness', isBreak: true },
-      { sem: 'Semester 3', subjects: ['Strategic Management', 'Specialisation elective I', 'Specialisation elective II', 'Specialisation elective III', 'Entrepreneurship & Innovation'], project: 'Live consulting project', skill: 'Power BI · Mock GDs & interviews' },
-      { sem: 'Semester 4', subjects: ['International Business', 'Specialisation elective IV', 'Specialisation elective V', 'Specialisation elective VI'], project: 'Final dissertation', skill: 'Placement bootcamp' },
+      { sem: 'Semester 1', name: 'Foundations of Business', credits: 26, subjects: [['Organisational Behaviour', 4], ['Economic Analysis for Business Decisions', 4], ['Financial Reporting and Analysis', 4], ['Quantitative Tools for Managerial Decisions', 4], ['Business Regulations', 4], ['Entrepreneurship and Design Thinking', 4], ['Corporate Communication', 2]] },
+      { sem: 'Semester 2', name: 'Managing the Enterprise', credits: 26, subjects: [['Marketing Management', 4], ['Human Resource Management', 4], ['Corporate Finance', 4], ['Operations Management', 4], ['Business Analytics', 4], ['Business Research Methods', 4], ['AI for Managers', 2]] },
+      { sem: 'Summer', name: 'Summer Internship', isBreak: true, weeks: 8, subjects: ['8-week internship'] },
+      // CONFIRM: the last two lines. The note for this semester was garbled ("Summer ph specialisation having 4 subjects"); they follow the credit table (specialisation 16, project work 3).
+      { sem: 'Semester 3', name: 'Strategy and Specialisation', credits: 27, subjects: [['Strategic Management', 4], ['Open elective: Management Perspectives', 4], ['Four specialisation courses', 16, '4 credits each'], ['Summer project work', 3]] },
+      { sem: 'Semester 4', name: 'Global Practice and Industry Immersion', credits: 26, subjects: [['International Business', 4], ['Four specialisation courses', 16, '4 credits each, in the same track or a second one'], ['In-Plant Training or Dissertation', 6, 'At least 45 days in a company']] },
     ],
   },
   {
@@ -600,7 +639,7 @@ programmes.forEach((p) => {
   p.feePerYear = sumFee(p.fees);
   p.feeTotal = p.feePerYear * p.years;
   p.faq = p.level === 'PG' ? mbaFaq(p) : ugFaq(p);
-  p.specDetails = p.specialisations.map((k) => ({ key: k, ...specs[k] }));
+  p.specDetails = p.specialisations.map((k) => ({ key: k, ...specs[k], ...(p.specNames?.[k] && { name: p.specNames[k] }) }));
 });
 
 export const specialisations = specs;
@@ -988,4 +1027,40 @@ export const admissionDocs = {
   application: ['Recent passport-size photograph', 'Class 10 and Class 12 / PUC marksheets (UG)', 'Degree marksheets, all semesters (PG)', 'Entrance scorecard: PGCET / KMAT / MAT / CMAT / CAT (PG, if available)'],
   scholarship: ['Documents for the scholarship you are applying for (see Scholarships page)'],
   registration: ['Transfer certificate and conduct certificate', 'Migration certificate (non-Karnataka boards / universities)', 'Bangalore University eligibility certificate (if applicable)', 'Aadhaar card: needed only now, for university registration', 'Blood group & medical fitness: needed only now, for your campus health record', 'Passport: Global MBA students only, for the overseas immersion', 'Category / caste certificate (if claiming reservation)', '4 passport-size photographs'],
+};
+
+// ─── Corporate MBA page (/programmes/corporate-mba/, redesigned Dec 2026) ────
+// Copy as the user sent it. Its fees, specialisations and semesters are in `programmes` above.
+export const corporatePage = {
+  title: 'MBA – Corporate',
+  sub: 'A two-year MBA built around how companies actually run',
+  about: [
+    'The Corporate MBA programme, affiliated to Bangalore University and AICTE approved, focuses on developing industry-ready management professionals with practical business knowledge, corporate exposure and professional competencies.',
+    'The programme bridges the gap between academic education and corporate expectations by emphasising real-time business applications, organisational management, strategic planning and managerial decision-making. Students are exposed to corporate practices through internships, industry visits, expert interactions, business simulations, case studies and management projects.',
+  ],
+  // The one-line texts replace the reference's "One-line description: IAME to supply". CONFIRM
+  highlights: [
+    ['users', 'Industry interaction and corporate guest lectures', 'Learn from the people who run businesses, not only from books.'],
+    ['briefcase', 'Internship and practical corporate exposure', 'Eight weeks inside a company after Semester 2.'],
+    ['monitor', 'SAP ERP and digital business applications', 'Hands-on training in the software companies use every day.'],
+    ['companyStudy', 'Corporate case studies and live projects', 'Work through real business problems and present your answer.'],
+  ],
+  // Credits by course type, Semesters 1 to 4 (0 prints as a dash). Totals are added up when the page is built.
+  structure: [
+    ['Compulsory core courses', 24, 24, 4, 4], ['Soft core courses', 2, 2, 0, 0], ['Specialisation courses', 0, 0, 16, 16],
+    ['Open elective (interdisciplinary)', 0, 0, 4, 0], ['Project work', 0, 0, 3, 0], ['In-plant training or dissertation', 0, 0, 0, 6],
+  ],
+  why: [
+    ['building2', 'Corporate Exposure & Industry Connect', 'Learn business the way it is practised, through industry interaction, corporate guest lectures, internships, live projects and case studies that build practical experience and confidence before you enter the workplace.'],
+    ['chartBar', 'Digital & Analytical Skills', 'Build job-ready technical skills with hands-on training in Advanced Excel, business analytics, SAP ERP and digital business applications, preparing you to analyse data, solve problems and make smarter business decisions.'],
+    ['users', 'Leadership & Personality Development', 'Grow into a confident professional through business communication, personality development, leadership and team management sessions that teach you to express ideas clearly, work well with others and lead teams effectively.'],
+    ['target', 'Placement & Career Support', 'Step into recruitment season fully prepared with mock interviews, group discussions, aptitude training and dedicated career guidance, backed by placement support that helps you find the right role after graduation.'],
+  ],
+  // CONFIRM: /placements/ still gives ₹14 LPA as the highest and 48 of 55 placed (87%) for the same batch.
+  outcomes: [['₹15 LPA', 'Highest'], ['92%', 'Placement rate'], ['₹5.6 LPA', 'Average'], ['₹4.8 LPA', 'Median']],
+  stories: [
+    { title: 'Mr.', name: 'Uganna Prasanna Kiran', company: 'Deloitte', role: 'Consultant', pkg: '₹14 LPA', src: '/assets/img/programmes/corporate/uganna-prasanna-kiran.jpg' },
+    { title: 'Mr.', name: 'Manoj S', company: 'Philips', role: 'Consultant', pkg: '₹15 LPA', src: '/assets/img/programmes/corporate/manoj-s.jpg' },
+    { title: 'Mr.', name: 'Ahmed Irshad Khan', company: 'Bajaj Finserv', pkg: '₹10 LPA', src: '/assets/img/programmes/corporate/ahmed-irshad-khan.jpg' }, // role not supplied
+  ],
 };

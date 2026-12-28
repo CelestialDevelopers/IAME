@@ -35,12 +35,12 @@ export function storiesBlock(list = placementStories, n = 6) {
   return `<div class="stories">${list.slice(0, n).map((s) => `
   <details class="story">
     <summary>
-      <img src="/assets/img/people/${s.img}" alt="${esc(s.name)}" width="64" height="64" loading="lazy">
-      <div><p class="story__n">${esc(s.name)}</p><p class="story__r">${esc(s.role)}, ${esc(s.company)}</p><p class="story__p">${esc(s.pkg)}</p></div>
+      <img src="${s.src || `/assets/img/people/${s.img}`}" alt="${esc(s.name)}" width="64" height="64" loading="lazy">
+      <div><p class="story__n">${s.title ? s.title + ' ' : ''}${esc(s.name)}</p><p class="story__r">${s.role ? esc(s.role) + ', ' : ''}${esc(s.company)}</p><p class="story__p">${esc(s.pkg)}</p></div>
       ${icon('plus', 'story__ic')}
     </summary>
     <div class="story__more">
-      <p>${esc(s.name.split(' ')[0])} was placed with <b>${esc(s.company)}</b> as <b>${esc(s.role)}</b> through IAME’s placement cell${/LPA/.test(s.pkg) ? `, with an annual package of ${esc(s.pkg)}` : ''}.</p>
+      <p>${esc(s.name.split(' ')[0])} was placed with <b>${esc(s.company)}</b>${s.role ? ` as <b>${esc(s.role)}</b>` : ''} through IAME’s placement cell${/LPA/.test(s.pkg) ? `, with an annual package of ${esc(s.pkg)}` : ''}.</p>
       ${s.programme ? `<p class="xsmall muted">${esc(s.programme)}</p>` : ''}
     </div>
   </details>`).join('')}</div>`;

@@ -312,7 +312,7 @@
   function initProgrammeApply() {
     var slug = document.body.getAttribute('data-apply-programme');
     if (slug) $$('[data-mbar-apply]').forEach(function (a) { a.href = '/apply/?programme=' + encodeURIComponent(slug); });
-    var bar = $('[data-papply]'), hero = $('.phero');
+    var bar = $('[data-papply]'), hero = $('.phero, .slh');
     if (!bar || !hero || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (en) { bar.hidden = en[0].isIntersecting; document.body.classList.toggle('papply-on', !en[0].isIntersecting); }).observe(hero);
   }

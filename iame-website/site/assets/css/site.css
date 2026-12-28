@@ -1426,13 +1426,6 @@ body.papply-on .wa-float { bottom: 88px; }
 .logos-groups { display: grid; gap: 28px; }
 .logos-group__h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-family: var(--display); font-weight: 700; color: var(--ink); }
 .logos-group__h span { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); font-size: .74rem; font-family: var(--sans); }
-.process { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; counter-reset: none; }
-.process li { position: relative; padding: 22px 18px; border-radius: var(--r); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
-.process li:not(:last-child)::after { content: ''; position: absolute; top: 40px; right: -14px; width: 14px; height: 2px; background: var(--line-2); }
-.process__n { position: absolute; top: 16px; right: 16px; font-size: .74rem; font-weight: 700; color: var(--muted); }
-.process__ic { width: 40px; height: 40px; padding: 10px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); margin-bottom: 14px; }
-.process b { display: block; font-family: var(--display); color: var(--ink); font-weight: 700; }
-.process p { margin-top: 6px; font-size: .86rem; color: var(--muted); }
 .doc-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Student Life */
@@ -1524,8 +1517,6 @@ body.papply-on .wa-float { bottom: 88px; }
 
 /* ---------- Responsive (new components) ---------- */
 @media (max-width: 1180px) {
-  .process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .process li::after { display: none; }
 }
 @media (max-width: 1100px) {
   .people--lead, .lstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1541,7 +1532,7 @@ body.papply-on .wa-float { bottom: 88px; }
   .steps-h--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .ehl, .ecards, .doc-list--3, .people--lead, .lstrip, .psch, .sj, .process, .routes--4, .steps-h--4 { grid-template-columns: 1fr; }
+  .ehl, .ecards, .doc-list--3, .people--lead, .lstrip, .psch, .sj, .routes--4, .steps-h--4 { grid-template-columns: 1fr; }
   .kpis--4 { grid-template-columns: 1fr 1fr; }
   .story__more { padding-left: 18px; }
   .nudge { padding: 16px; }
@@ -2776,6 +2767,105 @@ body.is-bare { padding-bottom: 0; }
 }
 
 /* ==========================================================================
+   Placements
+   ========================================================================== */
+/* Hero: Student Life's (.slh, below), tuned for the office photo. Its people sit at the far left, so the photo
+   covers the screen from the left edge (cropping its right side on narrower screens) instead of sliding along, and
+   the fades are set against the screen rather than the photo. The photo's top is the office's dark ceiling, so the
+   header keeps white text over it and the pale wash on the right fades in only below it. On phones the photo sits
+   across the top, its left side (the people) in view, and melts downwards as on Student Life. */
+.slh.slh--work { --wash: 247, 242, 234; background: linear-gradient(180deg, #1B1C1C 0%, #33322F 20%, #7C878E 34%, #A1B4C1 45%, #8C9494 57%, #6E6E6C 72%, #55514D 100%); }
+@media (min-width: 861px) {
+  .slh--work .slh__media img { left: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 0 50%; }
+  .slh--work .slh__img { -webkit-mask-image: linear-gradient(90deg, #000 0 48%, transparent 66%); mask-image: linear-gradient(90deg, #000 0 48%, transparent 66%); }
+  .slh--work .slh__blur { -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 56%); mask-image: linear-gradient(90deg, transparent 38%, #000 56%); }
+  .slh--work .slh__media::after { background: linear-gradient(90deg, rgba(var(--wash), 0) 46%, rgba(var(--wash), .42) 60%, rgba(var(--wash), .7) 76%, rgba(var(--wash), .8) 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 32%); mask-image: linear-gradient(180deg, transparent 8%, #000 32%); }
+}
+@media (max-width: 860px) {
+  .slh.slh--work { background: linear-gradient(180deg, #1B1C1C 0%, #5E6366 30%, #6C6A66 55%, #84807A 100%); }
+  .slh--work .slh__media img { left: 0; translate: 0 0; }
+}
+
+/* Recruiters: a champagne tile with the sector's icon before each heading, the heading a little larger. */
+.logos-group__h { gap: 12px; margin-bottom: 14px; font-size: 1.125rem; }
+.logos-group__ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #EFE4C9; color: var(--brand); }
+.logos-group__ic .ic { width: 21px; height: 21px; }
+
+/* How IAME gets you job-ready, after 21st.dev's Notched Project Card: each step a photo with a round notch cut
+   from its bottom-right corner, the step's icon in a circle nested in the notch and its number in a pill on top.
+   The notch is a mask of three layers: a band across the top, a band down the left and, in the 80px corner
+   between them, a shape that curves round the circle (8px clear of it) with a 16px fillet at either end. */
+.ntc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px); }
+.ntc__cover { position: relative; }
+.ntc__media { --p: 80px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 26px; background: var(--bg-2);
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--p) + 1px) no-repeat, linear-gradient(#000 0 0) 0 0 / calc(100% - var(--p) + 1px) 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M0 0H80A16 16 0 0 1 64 16H52A36 36 0 0 0 16 52V64A16 16 0 0 1 0 80Z'/%3E%3C/svg%3E") 100% 100% / var(--p) var(--p) no-repeat;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--p) + 1px) no-repeat, linear-gradient(#000 0 0) 0 0 / calc(100% - var(--p) + 1px) 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M0 0H80A16 16 0 0 1 64 16H52A36 36 0 0 0 16 52V64A16 16 0 0 1 0 80Z'/%3E%3C/svg%3E") 100% 100% / var(--p) var(--p) no-repeat; }
+.ntc__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22, .61, .36, 1); }
+.ntc__n { position: absolute; top: 14px; left: 50%; translate: -50% 0; padding: 6px 12px; border-radius: 999px; background: rgba(14, 26, 43, .5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: .72rem; font-weight: 600; line-height: 1; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.ntc__ic { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #EFE4C9; color: var(--brand); transition: background-color .3s, color .3s; }
+.ntc__ic .ic { width: 22px; height: 22px; }
+.ntc__t { margin: 18px 0 0; font-family: var(--display); font-size: clamp(1.2rem, 1.45vw, 1.375rem); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+.ntc__d { margin: 8px 0 0; max-width: 34em; font-size: .95rem; line-height: 1.6; color: var(--muted); }
+.ntc__card:hover .ntc__ic { background: var(--champagne); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) { .ntc__card:hover .ntc__media img { transform: scale(1.05); } }
+@media (max-width: 1000px) { .ntc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ntc { grid-template-columns: 1fr; } }
+
+/* Where our graduates are now, after the user's sketch: a full-screen section over the boardroom photo (softened
+   a little when it was saved, and carried on past all four edges in a mirrored blur, then a midnight tint, deepest behind the heading), its graduate cards
+   floating over it. Each card is cut in two: the graduate cut out against navy on the left, their employer's logo
+   over the details on the right. graduates.js keeps the cards drifting left across the whole screen, set wide
+   apart and alternately lower and higher (.is-live); without it they sit in a row that scrolls sideways. */
+.grads { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.5vw, 20px);
+  min-height: max(640px, 100svh); padding: var(--section) 0; background: #2A3550; }
+/* the file is 2800x1300 with the whole 1600x900 photo in its middle: it is sized so that the photo just fits inside
+   the section, nothing cut off, and the blurred surround fills what is left. Only a section taller than the
+   surround reaches (phones) still loses some of the photo's sides. */
+.grads__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; container-type: size; }
+.grads__bg img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: auto; max-width: none; aspect-ratio: 28 / 13;
+  height: max(100cqh, 46.5cqw, min(144.45cqh, 81.25cqw)); }
+.grads__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 26, 43, .76) 0%, rgba(14, 26, 43, .4) 46%, rgba(14, 26, 43, .62) 100%); }
+.grads .shead { margin-bottom: 0; }
+.grads .eyebrow { color: var(--champagne-hi); }
+.grads .h2 { color: var(--ivory); }
+.grads .h2 em { background: linear-gradient(100deg, #E0C78F, #C8A96A); -webkit-background-clip: text; background-clip: text; }
+.grads .shead__lead { color: rgba(244, 239, 230, .78); }
+.grads__stage { --cw: clamp(320px, 31vw, 460px); --ch: 300px; --gap: clamp(24px, 2.6vw, 40px); --lift: clamp(10px, 2.5vh, 28px); }
+.grads__track { list-style: none; margin: 0; padding: 28px 0 36px; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; }
+.gcard { flex: none; display: grid; grid-template-columns: 44% 56%; width: var(--cw); height: var(--ch); overflow: hidden; border-radius: 22px; background: #fff; scroll-snap-align: start;
+  box-shadow: 0 34px 60px -26px rgba(5, 9, 16, .75), 0 10px 24px -14px rgba(5, 9, 16, .4); }
+.gcard__face { position: relative; overflow: hidden; background: radial-gradient(95% 62% at 50% 30%, #34548A 0%, #1C3360 46%, #0E1A2B 100%); }
+.gcard__face img { position: absolute; left: 50%; top: 3%; width: auto; height: 124%; max-width: none; translate: -50% 0; }
+.gcard__info { display: flex; flex-direction: column; min-width: 0; padding: 22px 22px 20px; }
+.gcard__logo { align-self: flex-start; width: auto; height: 36px; max-width: 100%; object-fit: contain; object-position: left center; }
+.gcard__name { margin: 18px 0 0; font-family: var(--display); font-size: 1.02rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.gcard__pkg { margin: 4px 0 0; font-size: 1.75rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--brand); }
+.gcard__pkg small { font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.gcard__meta { display: grid; gap: 8px; margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.gcard__meta dt { font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.gcard__meta dd { margin: 1px 0 0; font-size: .88rem; line-height: 1.35; color: var(--ink-2); }
+.grads__stage.is-live .grads__track { position: relative; display: block; height: calc(var(--ch) + 64px + 2 * var(--lift)); overflow: visible; padding: 0; column-gap: clamp(40px, 9vw, 240px); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.grads__stage.is-dragging .grads__track { cursor: grabbing; }
+.grads__stage.is-live .gcard { position: absolute; top: calc(28px + 2 * var(--lift)); left: 0; will-change: transform; }
+.grads__stage.is-live .gcard:nth-child(2n) { top: 28px; }
+.grads__ctrl { display: flex; gap: 10px; }
+.grads__ctrl[hidden] { display: none; }
+.grads__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(244, 239, 230, .38); border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--ivory); cursor: pointer;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s, color .25s, border-color .25s; }
+.grads__btn:hover { border-color: var(--ivory); background: var(--ivory); color: var(--midnight); }
+.grads__btn .ic { width: 18px; height: 18px; }
+@media (max-width: 640px) {
+  .grads__stage { --cw: min(86vw, 380px); --ch: 316px; }
+  .gcard { grid-template-columns: 40% 60%; }
+  .gcard__face img { top: 6%; height: 112%; }
+  .gcard__info { padding: 18px 16px 16px; }
+  .gcard__logo { height: 30px; }
+  .gcard__name { margin-top: 14px; font-size: .96rem; }
+  .gcard__pkg { font-size: 1.5rem; }
+}
+
+/* ==========================================================================
    Student Life
    ========================================================================== */
 /* Hero, after a reference: the photo fills the screen, its right side melting into a soft warm blur that holds the
@@ -3459,4 +3549,152 @@ ul.nb__facts { display: grid; gap: 10px; margin: 0; padding: 22px 0 0; border-to
   .intern__media::after { z-index: 2; background: linear-gradient(180deg, rgba(var(--wash), 0) 0, rgba(var(--wash), 0) 38cqw, rgba(var(--wash), .54) 60cqw, rgba(var(--wash), .62) 100%); }
   .intern__panel { padding: 60cqw 0 clamp(26px, 6vw, 40px) clamp(22px, 5vw, 40px); }
   .intern__title, .intern__p, .intern__label { margin-right: clamp(22px, 5vw, 40px); }
+}
+
+/* ==========================================================================
+   Corporate MBA (/programmes/corporate-mba/)
+   ========================================================================== */
+/* Hero: Student Life's (.slh, above) turned round: the photo sits against the right edge and its left side melts into
+   the blur that holds the heading. The digital board starts 48.75% across the photo, so --edge is where that falls on
+   the screen: the blur runs up to it and the photo is sharp from there on. The hero is never taller than 66% of its
+   width, so there is always room for the copy beside the board. */
+.slh.slh--corp { --wash: 247, 242, 234; background: linear-gradient(180deg, #C9BFB2 0%, #BDB3A6 55%, #D9CFC3 100%); }
+@media (min-width: 1001px) {
+  .slh.slh--corp { --h: max(560px, min(100svh, 66vw)); --pw: max(100vw, calc(var(--h) * 1.7778)); --edge: calc(100vw - var(--pw) * .5125); justify-items: start; padding: var(--hdr-under) 0 0; }
+  .slh--corp .slh__media img { left: auto; right: 0; width: max(100%, calc(var(--h) * 1.7778)); aspect-ratio: auto; object-fit: cover; object-position: 50% 40%; }
+  .slh--corp .slh__img { -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 48.5%); mask-image: linear-gradient(90deg, transparent 38%, #000 48.5%); }
+  .slh--corp .slh__blur { filter: blur(52px) saturate(1.05); scale: 1.08; transform-origin: 100% 50%; -webkit-mask-image: linear-gradient(90deg, #000 46%, transparent 54%); mask-image: linear-gradient(90deg, #000 46%, transparent 54%); }
+  .slh--corp .slh__media::after { background: linear-gradient(90deg, rgba(var(--wash), .84) 0, rgba(var(--wash), .78) calc(var(--edge) - 16vw), rgba(var(--wash), .42) calc(var(--edge) - 5vw), rgba(var(--wash), 0) var(--edge)); }
+  .slh--corp .slh__copy { width: calc(var(--edge) - clamp(24px, 3.4vw, 64px) - 3.5vw); margin-left: clamp(24px, 3.4vw, 64px); }
+  .slh--corp .slh__title { font-size: clamp(2.7rem, 4.3vw, 5.4rem); white-space: nowrap; }
+}
+.slh__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 28px); margin: clamp(30px, 4.6vh, 52px) 0 0; }
+.slh__stats dt { width: fit-content; margin-inline: auto; padding-bottom: 6px; border-bottom: 2px solid #A8843F; font-size: clamp(.78rem, .86vw, .92rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6B4E1C; }
+.slh__stats dd { margin-top: 12px; font-size: clamp(1rem, 1.16vw, 1.28rem); font-weight: 600; line-height: 1.4; color: var(--ink); }
+.slh__stats .ic-sm { display: inline-block; vertical-align: -.1em; stroke-width: 2.6; color: var(--ok); }
+@media (max-width: 1000px) {
+  .slh.slh--corp { --h: auto; --img: min(104vw, 56svh); height: auto; align-items: start; justify-items: center; padding: calc(var(--img) * .9) var(--gutter) clamp(48px, 9vw, 80px); background: linear-gradient(180deg, #C9BFB2 0%, #CFC5B8 50%, #E4DBCE 100%); }
+  .slh--corp .slh__media img { left: auto; right: 0; translate: 0 0; height: var(--img); width: max(100%, calc(var(--img) * 1.7778)); aspect-ratio: auto; object-fit: cover; object-position: 100% 40%; }
+  .slh--corp .slh__img { -webkit-mask-image: linear-gradient(180deg, #000 0 68%, transparent 92%); mask-image: linear-gradient(180deg, #000 0 68%, transparent 92%); }
+  .slh--corp .slh__blur { -webkit-mask-image: linear-gradient(180deg, transparent 56%, #000 74%, #000 86%, transparent 99%); mask-image: linear-gradient(180deg, transparent 56%, #000 74%, #000 86%, transparent 99%); }
+  .slh--corp .slh__media::after { background: linear-gradient(180deg, rgba(var(--wash), 0) 0, rgba(var(--wash), 0) calc(var(--img) * .55), rgba(var(--wash), .5) calc(var(--img) * .95), rgba(var(--wash), .72) 100%); }
+  .slh--corp .slh__copy { width: 100%; max-width: 34rem; margin: 0; }
+  .slh--corp .slh__title { font-size: clamp(2.5rem, 10.6vw, 4rem); }
+  .slh--corp .slh__scroll { display: none; }
+}
+
+/* The four stats, on 21st.dev's gradient cards: blue light in the top-right corner falling to black, joined by a line. */
+.cmba-snap { padding-block: clamp(36px, 4.5vw, 64px) 0; }
+.gcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.gcards__card { position: relative; padding: clamp(22px, 2.2vw, 32px); border-radius: 28px; color: #fff; background: radial-gradient(120% 165% at 100% 0, #5677A8 0, #3C5782 22%, #23395E 42%, #101B2E 64%, #060A13 82%, #010204 100%); }
+.gcards__card + .gcards__card::before { content: ''; position: absolute; right: 100%; top: 50%; width: 20px; height: 1px; background: #8FA3BF; }
+.gcards__n { display: block; font-size: .95rem; font-weight: 500; letter-spacing: .04em; }
+.gcards__t { margin: 20px 0 0; font-size: clamp(1.3rem, 1.75vw, 1.6rem); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.gcards__v { margin-top: 10px; font-size: clamp(1rem, 1.15vw, 1.1rem); line-height: 1.5; color: rgba(255, 255, 255, .88); font-variant-numeric: tabular-nums; }
+
+/* In brief: photo and copy, then four cards read down the columns (1, 2 on the left; 3, 4 on the right). */
+.cmba-brief__top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.cmba-brief__img { width: 100%; border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+.cmba-brief__txt { display: grid; gap: 1.1em; font-size: clamp(1.02rem, 1.3vw, 1.16rem); line-height: 1.75; color: var(--ink-2); }
+.hcards { display: grid; grid-template: repeat(2, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 24px; margin: clamp(32px, 4.5vw, 56px) 0 0; }
+.hcards__card { padding: clamp(24px, 2.4vw, 32px); background: #fff; border: 1px solid #E8E4DA; font-family: 'Jost', var(--sans); }
+.hcards__top { display: flex; align-items: center; justify-content: space-between; color: #7D6230; }
+.hcards__top .ic { width: 40px; height: 40px; stroke-width: 1.4; }
+.hcards__top span { font: italic 500 1.7rem/1 'Cormorant Garamond', Georgia, serif; }
+.hcards__t { margin: 22px 0 0; font-size: clamp(1.2rem, 1.5vw, 1.36rem); font-weight: 500; line-height: 1.32; color: #0E1A2B; }
+.hcards__d { margin-top: 20px; padding-top: 18px; border-top: 1px dashed #BDB391; font-size: 1.02rem; line-height: 1.5; color: #76592A; }
+
+/* Specialisation Explorer: the heading sits higher, and the eight buttons are two columns of four beside the panel. */
+.cmba-specs { padding-top: clamp(36px, 4vw, 56px); }
+.cmba-specs .shead { margin-bottom: clamp(24px, 3vw, 36px); }
+.specs--two { grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); align-items: stretch; }
+.specs--two .specs__list { grid-template: repeat(4, 1fr) / minmax(0, 1fr) minmax(0, 1.18fr); grid-auto-flow: column; }
+.specs--two .spec-btn { padding: 12px 14px; font-size: .95rem; line-height: 1.3; }
+.specs--two .specs__panels { display: grid; }
+.specs--two .spec-panel { min-height: 470px; }
+
+/* Semester panel: its name, underlined, over its credits on the left; subjects with their credits on the right. */
+.semp { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 3.5vw, 48px); align-items: start; }
+.semp__name { font-family: var(--accent); font-weight: 400; font-size: clamp(1.7rem, 2.5vw, 2.25rem); line-height: 1.5; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.semp__name span { text-decoration: underline; text-decoration-color: var(--champagne); text-decoration-thickness: 3px; text-underline-offset: .24em; }
+.semp__cr { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 24px; padding: 18px 26px; border: 1px solid #E6D3AC; border-radius: var(--r); background: #F8F0DF; font-size: 1.05rem; font-weight: 600; color: var(--brand-2); }
+.semp__cr b { font-size: 2.6rem; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
+.semp__list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-top: 12px; }
+.semp__list--one { grid-template-columns: 1fr; }
+.semp__list li { display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .95rem; line-height: 1.45; }
+.semp__list .ic-sm { width: 14px; height: 14px; margin-top: 4px; color: var(--cyan); }
+.semp__list small { display: block; font-size: .8rem; color: var(--muted); }
+.semp__list b { margin-left: auto; flex: none; font-size: .84rem; font-weight: 600; line-height: 1.7; color: var(--brand); white-space: nowrap; }
+@media (min-width: 1001px) { .semp { min-height: 352px; } }
+
+/* Programme structure, copied from the user's reference: Cormorant Garamond heading, Jost table. */
+.ctable__h { margin: 0 0 clamp(20px, 2.4vw, 32px); font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1.15; color: #0E1A2B; }
+.ctable__h em { white-space: nowrap; font-style: italic; color: #7D5F2E; }
+.ctable { overflow-x: auto; border: 1px solid #E3E1DB; background: #fff; }
+.ctable table { min-width: 720px; font-family: 'Jost', var(--sans); font-size: 1.06rem; color: #0E1A2B; font-variant-numeric: lining-nums; }
+.ctable :is(th, td) { width: 12%; padding: 16px 20px; text-align: center; font-weight: 400; border-bottom: 1px solid #E8E8E6; }
+.ctable :is(th, td):first-child { width: 40%; text-align: left; }
+.ctable thead th { padding-block: 18px; background: #08203A; color: #fff; font-size: .95rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-bottom: 0; }
+.ctable thead th + th { border-left: 1px solid #2B405A; }
+.ctable thead th:last-child { color: #C9A45C; }
+.ctable tbody td:last-child { font-weight: 600; }
+.ctable tfoot :is(th, td) { background: #F3EFE6; font-weight: 600; border-top: 1px solid #C9C7C1; border-bottom: 0; }
+.ctable tfoot td:last-child { color: #7D5F2E; }
+
+/* Examinations: three boxes, and the student cut out and standing free on the page, with Student Life's faint disc of
+   light and soft shadow (.sw__people). The photo cuts his desk off below and on the right, so he sits right down on the
+   section's bottom edge and runs to the edge of the screen: those two cuts never show. */
+.cmba-exams { overflow: clip; }
+.exams { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: stretch; }
+.exams__list { display: grid; gap: 16px; }
+.exams__box { display: flex; align-items: center; gap: 22px; padding: clamp(22px, 2.2vw, 28px); background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.exams__big { min-width: 1.9em; font-size: clamp(2.7rem, 3.8vw, 3.4rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; color: var(--ink); }
+.exams__t { font-size: 1.16rem; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+.exams__box--marks { display: block; }
+.exams__bar { display: grid; grid-template-columns: 70fr 30fr; gap: 3px; height: 14px; margin: 16px 0 14px; border-radius: 99px; overflow: hidden; }
+.exams__bar span { background: var(--midnight); }
+.exams__bar span + span { background: var(--champagne); }
+.exams__split { display: grid; grid-template-columns: 70fr 30fr; gap: 3px; }
+.exams__split b { display: block; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.03em; color: var(--ink); }
+.exams__fig { position: relative; z-index: 0; align-self: end; justify-self: end; width: min(100% + max(var(--gutter), (100vw - var(--container)) / 2), 790px); margin: 0 calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2)) calc(-1 * var(--section)) 0; }
+.exams__fig::before { content: ''; position: absolute; left: 50%; top: 52%; z-index: -1; width: 112%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 255, 255, .85) 0, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, 0) 100%); }
+.exams__fig img { width: 100%; filter: drop-shadow(0 26px 28px rgba(14, 26, 43, .24)); }
+
+/* Why choose, after Sage Thread's "Boutique Services" cards. */
+.svc__h span { white-space: nowrap; }
+.svc__h { text-align: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
+.svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.4rem); margin-top: clamp(2.4rem, 4vw, 3.6rem); }
+.svc__card { position: relative; margin-top: 30px; padding: 3.4rem 1.5rem 2.4rem; border: 1px solid #E6DDCD; border-radius: 20px; background: #FFFDF9; text-align: center; box-shadow: 0 18px 44px rgba(40, 25, 10, .06); }
+.svc__ic { position: absolute; top: -30px; left: 50%; translate: -50% 0; width: 60px; height: 60px; display: grid; place-items: center; border: 1px solid #E6DDCD; border-radius: 14px; background: #FFFDF9; color: var(--brand); box-shadow: 0 10px 22px rgba(40, 25, 10, .08); }
+.svc__ic .ic { width: 26px; height: 26px; }
+.svc__t { margin-top: .3rem; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(1.2rem, 1.6vw, 1.42rem); line-height: 1.22; color: var(--ink); text-wrap: balance; }
+.svc__rule { display: block; width: 48px; height: 2px; margin: 1rem auto 1.3rem; border-radius: 2px; background: var(--ink-2); }
+.svc__d { font-size: .96rem; line-height: 1.65; color: #6F6557; }
+@media (min-width: 1001px) { .svc__card { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; } }
+
+.cmba-dates { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+
+@media (max-width: 1000px) {
+  .gcards, .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gcards__card:nth-child(3)::before { display: none; }
+  .cmba-brief__top, .specs--two, .semp, .exams { grid-template-columns: 1fr; }
+  .specs--two .spec-panel { min-height: 0; }
+  .exams__fig { width: min(100% + var(--gutter), 720px); margin-right: calc(-1 * var(--gutter)); }
+}
+@media (max-width: 600px) {
+  .gcards { gap: 14px; }
+  .gcards__card { padding: 20px 18px; border-radius: 22px; }
+  .gcards__card + .gcards__card::before { display: none; }
+  .hcards { grid-template: none / 1fr; grid-auto-flow: row; gap: 16px; }
+  .semp__list, .svc { grid-template-columns: 1fr; }
+  .ctable table { min-width: 0; font-size: .88rem; }
+  .ctable :is(th, td) { width: auto; padding: 12px 5px; }
+  .ctable :is(th, td):first-child { width: 38%; padding-left: 12px; line-height: 1.35; }
+  .ctable thead th { padding-block: 12px; font-size: .74rem; letter-spacing: .03em; }
+  .cmba .kpi { padding: 20px 16px; }
+  .cmba .kpi::before { left: 16px; }
+  .cmba .kpi b { font-size: 1.75rem; }
+  .cmba .fee__total small { display: block; margin: 10px 0 0; }
+  .specs--two .specs__list { gap: 8px; }
+  .specs--two .spec-btn { gap: 9px; padding: 12px 10px; font-size: .86rem; }
 }

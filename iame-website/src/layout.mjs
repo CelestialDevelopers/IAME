@@ -151,8 +151,9 @@ function headerNote() {
 //   below 1101px      logo ... Apply Now | menu, with the ticker as a strip above it; the menu drops a
 //                     full-width panel down from under the bar.
 // Pages whose header starts see-through over a full-screen hero photo: white text over the home page's dark
-// hero, dark text over Student Life's bright desert sky and over the pale haze at the top of About Us's lawn photo.
-const OVER = { '/': 'dark', '/student-life/': 'light', '/about/': 'light' };
+// hero and the dark office ceiling at the top of Placements, dark text over Student Life's bright desert sky and
+// over the pale haze at the top of About Us's lawn photo and the light wall in the Corporate MBA's.
+const OVER = { '/': 'dark', '/student-life/': 'light', '/about/': 'light', '/placements/': 'dark', '/programmes/corporate-mba/': 'light' };
 
 function header(current) {
   const onApply = current.startsWith('/apply/') || current.startsWith('/application-status/');
@@ -316,7 +317,8 @@ function brochureDialog() {
 // ─── Page shell ──────────────────────────────────────────────────────────────
 // bare: the page's own content only, with no header, ticker, footer, WhatsApp button or mobile action bar (the About Us
 // leaders' pages, which are just a photo, the text and a back link).
-export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true, bare = false }) {
+// fonts: extra Google Fonts families for this page only, as a css2 query (family=…&family=…).
+export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true, bare = false, fonts = '' }) {
   const fullTitle = path === '/' ? title : `${title} | IAME Bengaluru`;
   const orgLd = {
     '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: site.name, alternateName: 'IAME',
@@ -346,7 +348,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@500&family=Manrope:wght@700..800&family=Caveat:wght@500..700&display=swap">
-<link rel="stylesheet" href="${asset('/assets/css/site.css')}">
+${fonts ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap">\n` : ''}<link rel="stylesheet" href="${asset('/assets/css/site.css')}">
 ${lds.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body class="${[bodyClass, bare ? 'is-bare' : '', OVER[path] ? 'hdr-over' : ''].filter(Boolean).join(' ')}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
@@ -491,12 +493,13 @@ export function programmeCard(p, i = 0) {
 </article>`;
 }
 
-export function logoWall(list, { limit, bySector = false } = {}) {
+// sectorIcons: an icon name per sector, shown in a tile before its heading
+export function logoWall(list, { limit, bySector = false, sectorIcons = {} } = {}) {
   const items = limit ? list.slice(0, limit) : list;
   const ul = (arr) => `<ul class="logos">${arr.map(([n, f]) => `<li><img src="/assets/img/logos/${f}" alt="${esc(n)}" loading="lazy" width="200" height="80"></li>`).join('')}</ul>`;
   if (!bySector) return ul(items);
   const sectors = [...new Set(items.map((r) => r[2]))];
-  return sectors.map((sec) => { const arr = items.filter((r) => r[2] === sec); return `<div class="logos-group"><p class="logos-group__h">${esc(sec)} <span>${arr.length}</span></p>${ul(arr)}</div>`; }).join('');
+  return sectors.map((sec) => { const arr = items.filter((r) => r[2] === sec); return `<div class="logos-group"><p class="logos-group__h">${sectorIcons[sec] ? `<i class="logos-group__ic">${icon(sectorIcons[sec])}</i>` : ''}${esc(sec)} <span>${arr.length}</span></p>${ul(arr)}</div>`; }).join('');
 }
 
 export function noteBox(html, kind = 'info') {
