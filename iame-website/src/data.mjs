@@ -484,11 +484,11 @@ export const programmes = [
     ],
     roles: ['Business Analyst', 'Financial Analyst', 'Marketing Manager', 'HR Business Partner', 'Operations Manager', 'Management Consultant'],
     // VERIFIED: names, subjects and credits as the user sent them (Dec 2026). Each subject is [name, credits]; the
-    // credits of a semester must add up to its total and to its column in corporatePage.structure (build checks both).
+    // credits of a semester must add up to its total and to its column in the credit table (`creditTable`; build checks both).
     journey: [
       { sem: 'Semester 1', name: 'Foundations of Business', credits: 26, subjects: [['Organisational Behaviour', 4], ['Economic Analysis for Business Decisions', 4], ['Financial Reporting and Analysis', 4], ['Quantitative Tools for Managerial Decisions', 4], ['Business Regulations', 4], ['Entrepreneurship and Design Thinking', 4], ['Corporate Communication', 2]] },
       { sem: 'Semester 2', name: 'Managing the Enterprise', credits: 26, subjects: [['Marketing Management', 4], ['Human Resource Management', 4], ['Corporate Finance', 4], ['Operations Management', 4], ['Business Analytics', 4], ['Business Research Methods', 4], ['AI for Managers', 2]] },
-      { sem: 'Summer', name: 'Summer Internship', isBreak: true, weeks: 8, subjects: ['8-week internship'] },
+      { sem: 'Summer', name: 'Summer Internship', isBreak: true, time: ['8', 'weeks'], kind: 'Internship', subjects: ['8-week internship'] },
       // CONFIRM: the last two lines. The note for this semester was garbled ("Summer ph specialisation having 4 subjects"); they follow the credit table (specialisation 16, project work 3).
       { sem: 'Semester 3', name: 'Strategy and Specialisation', credits: 27, subjects: [['Strategic Management', 4], ['Open elective: Management Perspectives', 4], ['Four specialisation courses', 16, '4 credits each'], ['Summer project work', 3]] },
       { sem: 'Semester 4', name: 'Global Practice and Industry Immersion', credits: 26, subjects: [['International Business', 4], ['Four specialisation courses', 16, '4 credits each, in the same track or a second one'], ['In-Plant Training or Dissertation', 6, 'At least 45 days in a company']] },
@@ -504,14 +504,17 @@ export const programmes = [
     seats: 60, seatsFilled: 41, // CONFIRM
     nextIntake: 'August 2027',
     eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
-    fees: [ // CONFIRM
-      { label: 'Tuition', amount: 240000 },
+    // ₹3,97,500 a year, ₹7,95,000 in all: VERIFIED (2027–28 brochure p. 5).
+    // CONFIRM the split: only the total is known. The smaller lines are the old placeholders; tuition is the rest.
+    fees: [
+      { label: 'Tuition', amount: 307500 },
       { label: 'University & exam fees', amount: 24000 },
       { label: 'Uniform & kit', amount: 8000 },
       { label: 'Global immersion & certifications', amount: 40000 },
       { label: 'Library, labs & training', amount: 18000 },
     ],
-    specialisations: ['ib', 'finance', 'marketing', 'analytics', 'aidt'],
+    specialisations: ['marketing', 'hr', 'finance', 'analytics', 'aidt', 'innovation', 'logistics', 'healthcare'], // the same eight as the Corporate MBA
+    specNames: { hr: 'HR', aidt: 'AI and Digital Transformation' },
     different: [
       ['plane', 'Overseas immersion', 'Company visits abroad. Our 2023 batch studied in Dubai.'],
       ['globe', 'Foreign language', 'Business-level basics in a second international language.'],
@@ -520,12 +523,14 @@ export const programmes = [
       ['heart', 'Soft skills, EQ & SQ training', 'Cross-cultural communication, built in.'],
     ],
     roles: ['International Business Manager', 'Global Sourcing Analyst', 'Financial Analyst', 'Export–Import Manager', 'Consultant'],
+    // VERIFIED: names, subjects and credits as the user sent them (Dec 2026). Same rules as the Corporate MBA's.
     journey: [
-      { sem: 'Semester 1', subjects: ['Management & Organisational Behaviour', 'Global Business Environment', 'Accounting for Managers', 'Quantitative Methods', 'International Marketing', 'Business Communication'], project: 'Country market study', skill: 'Foreign language I · Excel for managers' },
-      { sem: 'Semester 2', subjects: ['International Financial Management', 'Human Resource Management', 'Global Supply Chain', 'Research Methodology', 'Business Analytics', 'Cross-cultural Management'], project: 'Industrial visit + export project', skill: 'Foreign language II · SAP fundamentals' },
-      { sem: 'Summer', subjects: ['8-week summer internship (India or abroad)'], project: 'Internship report & viva', skill: 'Workplace readiness', isBreak: true },
-      { sem: 'Semester 3', subjects: ['Global Strategic Management', 'Specialisation elective I', 'Specialisation elective II', 'Specialisation elective III', 'Export–Import Management'], project: 'Overseas immersion (1 week)', skill: 'Power BI · Mock GDs & interviews' },
-      { sem: 'Semester 4', subjects: ['Entrepreneurship & Innovation', 'Specialisation elective IV', 'Specialisation elective V', 'Specialisation elective VI'], project: 'Final dissertation', skill: 'Placement bootcamp' },
+      { sem: 'Semester 1', name: 'Foundations of Global Business', credits: 26, subjects: [['Organisational Behaviour', 4], ['Economic Analysis for Business Decisions', 4], ['Financial Reporting and Analysis', 4], ['Quantitative Tools for Managerial Decisions', 4], ['Business Regulations', 4], ['Entrepreneurship and Design Thinking', 4], ['Corporate Communication', 2]] },
+      { sem: 'Semester 2', name: 'Managing the Modern Enterprise', credits: 26, subjects: [['Marketing Management', 4], ['Human Resource Management', 4], ['Corporate Finance', 4], ['Operations Management', 4], ['Business Analytics', 4], ['Business Research Methods', 4], ['AI for Managers', 2]] },
+      { sem: 'Summer', name: 'Summer Project', isBreak: true, time: ['30+', 'days'], kind: 'Project', subjects: ['Summer project of at least 30 days (its 3 credits count in Semester 3)'] },
+      { sem: 'Semester 3', name: 'Strategy and Specialisation', credits: 27, subjects: [['Strategic Management', 4], ['Four specialisation courses', 16, '4 credits each, from one track'], ['Open elective: Management Perspectives', 4], ['Summer project', 3, 'At least 30 days, after Semester 2']] },
+      // CONFIRM the name: none was sent for this semester, so it uses the Corporate MBA's.
+      { sem: 'Semester 4', name: 'Global Practice and Industry Immersion', credits: 26, subjects: [['International Business', 4], ['Four specialisation courses', 16, '4 credits each, in the same track or a second one'], ['In-Plant Training or Dissertation', 6, 'At least 45 days in a company']] },
     ],
   },
   {
@@ -1029,9 +1034,18 @@ export const admissionDocs = {
   registration: ['Transfer certificate and conduct certificate', 'Migration certificate (non-Karnataka boards / universities)', 'Bangalore University eligibility certificate (if applicable)', 'Aadhaar card: needed only now, for university registration', 'Blood group & medical fitness: needed only now, for your campus health record', 'Passport: Global MBA students only, for the overseas immersion', 'Category / caste certificate (if claiming reservation)', '4 passport-size photographs'],
 };
 
-// ─── Corporate MBA page (/programmes/corporate-mba/, redesigned Dec 2026) ────
-// Copy as the user sent it. Its fees, specialisations and semesters are in `programmes` above.
-export const corporatePage = {
+// ─── Corporate and Global MBA pages (redesigned Dec 2026, src/pages/mba.mjs) ─
+// Copy as the user sent it. Their fees, specialisations and semesters are in `programmes` above.
+// Credits by course type, Semesters 1 to 4 (0 prints as a dash). Totals are added up when the page is built.
+const creditTable = [
+  ['Compulsory core courses', 24, 24, 4, 4], ['Soft core courses', 2, 2, 0, 0], ['Specialisation courses', 0, 0, 16, 16],
+  ['Open elective (interdisciplinary)', 0, 0, 4, 0], ['Project work', 0, 0, 3, 0], ['In-plant training or dissertation', 0, 0, 0, 6],
+];
+
+const corporatePage = {
+  hero: { look: 'corp', src: '/assets/img/programmes/corporate/hero-presentation.jpg', alt: 'A presenter explaining a performance dashboard on a digital board to a room of students' },
+  briefTitle: 'MBA Corporate',
+  specNote: 'MBA students choose a dual specialisation (two areas) at the end of semester 2. Each specialisation runs with a minimum batch size.',
   title: 'MBA – Corporate',
   sub: 'A two-year MBA built around how companies actually run',
   about: [
@@ -1045,11 +1059,7 @@ export const corporatePage = {
     ['monitor', 'SAP ERP and digital business applications', 'Hands-on training in the software companies use every day.'],
     ['companyStudy', 'Corporate case studies and live projects', 'Work through real business problems and present your answer.'],
   ],
-  // Credits by course type, Semesters 1 to 4 (0 prints as a dash). Totals are added up when the page is built.
-  structure: [
-    ['Compulsory core courses', 24, 24, 4, 4], ['Soft core courses', 2, 2, 0, 0], ['Specialisation courses', 0, 0, 16, 16],
-    ['Open elective (interdisciplinary)', 0, 0, 4, 0], ['Project work', 0, 0, 3, 0], ['In-plant training or dissertation', 0, 0, 0, 6],
-  ],
+  structure: creditTable,
   why: [
     ['building2', 'Corporate Exposure & Industry Connect', 'Learn business the way it is practised, through industry interaction, corporate guest lectures, internships, live projects and case studies that build practical experience and confidence before you enter the workplace.'],
     ['chartBar', 'Digital & Analytical Skills', 'Build job-ready technical skills with hands-on training in Advanced Excel, business analytics, SAP ERP and digital business applications, preparing you to analyse data, solve problems and make smarter business decisions.'],
@@ -1057,6 +1067,7 @@ export const corporatePage = {
     ['target', 'Placement & Career Support', 'Step into recruitment season fully prepared with mock interviews, group discussions, aptitude training and dedicated career guidance, backed by placement support that helps you find the right role after graduation.'],
   ],
   // CONFIRM: /placements/ still gives ₹14 LPA as the highest and 48 of 55 placed (87%) for the same batch.
+  outcomesScope: ' (all programmes)',
   outcomes: [['₹15 LPA', 'Highest'], ['92%', 'Placement rate'], ['₹5.6 LPA', 'Average'], ['₹4.8 LPA', 'Median']],
   stories: [
     { title: 'Mr.', name: 'Uganna Prasanna Kiran', company: 'Deloitte', role: 'Consultant', pkg: '₹14 LPA', src: '/assets/img/programmes/corporate/uganna-prasanna-kiran.jpg' },
@@ -1064,3 +1075,41 @@ export const corporatePage = {
     { title: 'Mr.', name: 'Ahmed Irshad Khan', company: 'Bajaj Finserv', pkg: '₹10 LPA', src: '/assets/img/programmes/corporate/ahmed-irshad-khan.jpg' }, // role not supplied
   ],
 };
+
+const globalPage = {
+  hero: { look: 'global', src: '/assets/img/programmes/global/hero-dubai.jpg', alt: 'Nine IAME students on the beach in Dubai, with the Atlantis hotel across the water behind them' },
+  title: 'MBA – Global',
+  sub: 'A two-year MBA with an international lens',
+  briefTitle: 'MBA Global',
+  about: [
+    'The Global MBA programme, affiliated to Bangalore University and AICTE approved, focuses on developing globally minded management professionals with strong business fundamentals, specialised expertise and cross-border commercial awareness.',
+    'The programme bridges the gap between classroom learning and the demands of international business by emphasising strategic thinking, data-driven decision-making, AI for managers and applied business research. Students build depth through one or two of eight specialisations, ranging from Finance and Marketing to AI and Digital Transformation and Healthcare Management. They also gain practical exposure through a summer project of at least 30 days and an in-plant training or dissertation of at least 45 days in a company.',
+  ],
+  // The one-line texts replace the reference's "One-line description: IAME to supply". CONFIRM
+  highlights: [
+    ['globe', 'International business and global management exposure', 'See how companies trade, compete and grow across borders.'],
+    ['chat', 'Foreign language and cross-cultural communication training', 'Learn to work with people from other countries and cultures.'],
+    ['plane', 'International study exposure, subject to availability', 'Step outside the classroom and see business in another country.'],
+    ['book', 'Professional certification courses and career development', 'Add recognised skills to your degree before you graduate.'],
+  ],
+  // The brief says "one or two of eight specialisations", so this differs from the Corporate MBA's line.
+  specNote: 'Global MBA students choose one or two specialisations at the end of semester 2. Each specialisation runs with a minimum batch size.',
+  structure: creditTable,
+  why: [
+    ['globe', 'Global Business & Trade Expertise', 'Understand how business works across borders, with exposure to global management, international trade, foreign exchange, global marketing and international financial management that prepares you to work confidently in worldwide markets.'],
+    ['chat', 'Language & Cross-Cultural Exposure', 'Communicate confidently across cultures through foreign language and cross-cultural training, with international study exposure, subject to availability, that broadens your outlook and helps you connect with people around the world.'],
+    ['building2', 'Industry & Practical Experience', 'See how companies operate through industrial visits, corporate interactions, internships and live business study opportunities that turn classroom learning into practical experience and build valuable professional connections before you graduate.'],
+    ['trendingUp', 'Leadership & Career Growth', 'Develop the leadership, entrepreneurship and strategic decision-making skills needed to manage teams or ventures, supported by professional certification courses and career development that strengthen your profile for future opportunities.'],
+  ],
+  // ₹11.5 LPA is Bhavana M's, below. Not "all programmes": the Corporate MBA's highest is ₹15 LPA.
+  outcomesScope: '',
+  outcomes: [['₹11.5 LPA', 'Highest'], ['92%', 'Placement rate'], ['₹5.6 LPA', 'Average'], ['₹4.8 LPA', 'Median']],
+  // As the user's placement cards say; no job roles supplied.
+  stories: [
+    { title: 'Ms.', name: 'Bhavana M', company: 'Capgemini', pkg: '₹11.5 LPA', src: '/assets/img/programmes/global/bhavana-m.jpg' },
+    { title: 'Ms.', name: 'Nandini T', company: 'KPMG', pkg: '₹10 LPA', src: '/assets/img/programmes/global/nandini-t.jpg' },
+    { title: 'Mr.', name: 'Rahul Singh', company: 'Manipal Academy of BFSI', pkg: '₹7.5 LPA', src: '/assets/img/programmes/global/rahul-singh.jpg' },
+  ],
+};
+
+export const mbaPages = { 'corporate-mba': corporatePage, 'global-mba': globalPage };

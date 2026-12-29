@@ -3552,7 +3552,7 @@ ul.nb__facts { display: grid; gap: 10px; margin: 0; padding: 22px 0 0; border-to
 }
 
 /* ==========================================================================
-   Corporate MBA (/programmes/corporate-mba/)
+   Corporate and Global MBA (/programmes/corporate-mba/, /programmes/global-mba/)
    ========================================================================== */
 /* Hero: Student Life's (.slh, above) turned round: the photo sits against the right edge and its left side melts into
    the blur that holds the heading. The digital board starts 48.75% across the photo, so --edge is where that falls on
@@ -3568,6 +3568,22 @@ ul.nb__facts { display: grid; gap: 10px; margin: 0; padding: 22px 0 0; border-to
   .slh--corp .slh__copy { width: calc(var(--edge) - clamp(24px, 3.4vw, 64px) - 3.5vw); margin-left: clamp(24px, 3.4vw, 64px); }
   .slh--corp .slh__title { font-size: clamp(2.7rem, 4.3vw, 5.4rem); white-space: nowrap; }
 }
+/* Global MBA hero: the same shape with the Dubai beach photo. The group starts 25% across the photo, so the photo slides
+   right until they stand clear of the copy, losing only palms off the right edge. The blurred copy is the photo's left
+   strip (sky, sea, sand) stretched across the copy's side, so its bands line up with the sharp photo and nobody ghosts. */
+.slh.slh--global { --wash: 247, 242, 234; background: linear-gradient(180deg, #A9C4E4 0%, #9CC6D6 46%, #DCCBB4 72%, #D9C6AC 100%); }
+@media (min-width: 1001px) {
+  .slh.slh--global { --h: max(560px, min(100svh, 66vw)); --pw: max(100vw, calc(var(--h) * 1.7778)); --edge: 41vw; justify-items: start; padding: var(--hdr-under) 0 0; }
+  .slh--global .slh__media img { height: calc(var(--pw) * .5625); top: calc((var(--h) - var(--pw) * .5625) * .8); aspect-ratio: auto; }
+  .slh--global .slh__img { left: calc(var(--edge) - var(--pw) * .25); width: var(--pw); -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 23%); mask-image: linear-gradient(90deg, transparent 8%, #000 23%); }
+  .slh--global .slh__blur { left: 0; width: 180vw; object-fit: fill; filter: blur(34px) saturate(1.05); -webkit-mask-image: linear-gradient(90deg, #000 21%, transparent 24%); mask-image: linear-gradient(90deg, #000 21%, transparent 24%); }
+  .slh--global .slh__media::after { background: linear-gradient(180deg, rgba(var(--wash), .62) 0, rgba(var(--wash), .5) 100px, rgba(var(--wash), 0) 230px), linear-gradient(90deg, rgba(var(--wash), .84) 0, rgba(var(--wash), .76) calc(var(--edge) - 16vw), rgba(var(--wash), .4) calc(var(--edge) - 5vw), rgba(var(--wash), .12) calc(var(--edge) + 1vw), rgba(var(--wash), 0) calc(var(--edge) + 6vw)); }
+  .slh--global .slh__copy { width: calc(var(--edge) - clamp(24px, 3.4vw, 64px) - 3vw); margin-left: clamp(24px, 3.4vw, 64px); }
+  .slh--global .slh__title { font-size: clamp(2.7rem, 4.3vw, 5.4rem); white-space: nowrap; }
+  /* Under the copy, not in the middle, where it would land on the group's shoes. */
+  .slh--global .slh__scroll, .slh--global .slh__scroll:hover { left: calc((var(--edge) + clamp(24px, 3.4vw, 64px) - 3vw) / 2); color: #6B4E1C; }
+  .slh--global .slh__scroll::after { background: linear-gradient(#6B4E1C, rgba(107, 78, 28, 0)); }
+}
 .slh__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 28px); margin: clamp(30px, 4.6vh, 52px) 0 0; }
 .slh__stats dt { width: fit-content; margin-inline: auto; padding-bottom: 6px; border-bottom: 2px solid #A8843F; font-size: clamp(.78rem, .86vw, .92rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6B4E1C; }
 .slh__stats dd { margin-top: 12px; font-size: clamp(1rem, 1.16vw, 1.28rem); font-weight: 600; line-height: 1.4; color: var(--ink); }
@@ -3581,6 +3597,14 @@ ul.nb__facts { display: grid; gap: 10px; margin: 0; padding: 22px 0 0; border-to
   .slh--corp .slh__copy { width: 100%; max-width: 34rem; margin: 0; }
   .slh--corp .slh__title { font-size: clamp(2.5rem, 10.6vw, 4rem); }
   .slh--corp .slh__scroll { display: none; }
+  .slh.slh--global { --h: auto; --img: min(104vw, 56svh); height: auto; align-items: start; justify-items: center; padding: calc(var(--img) * 1.02) var(--gutter) clamp(48px, 9vw, 80px); background: linear-gradient(180deg, #A9C4E4 0%, #DCCBB4 40%, #E9DFD0 100%); }
+  .slh--global .slh__media img { left: 50%; translate: -48.5% 0; height: var(--img); width: max(104%, calc(var(--img) * 1.7778)); aspect-ratio: auto; object-fit: cover; object-position: 50% 80%; }
+  .slh--global .slh__img { -webkit-mask-image: linear-gradient(180deg, #000 0 84%, transparent 99%); mask-image: linear-gradient(180deg, #000 0 84%, transparent 99%); }
+  .slh--global .slh__blur { display: none; }
+  .slh--global .slh__media::after { background: linear-gradient(180deg, rgba(var(--wash), .62) 0, rgba(var(--wash), .5) 56px, rgba(var(--wash), 0) 130px), linear-gradient(180deg, rgba(var(--wash), 0) 0, rgba(var(--wash), 0) calc(var(--img) * .84), rgba(var(--wash), .6) calc(var(--img) * 1.02), rgba(var(--wash), .72) 100%); }
+  .slh--global .slh__copy { width: 100%; max-width: 34rem; margin: 0; }
+  .slh--global .slh__title { font-size: clamp(2.5rem, 10.6vw, 4rem); }
+  .slh--global .slh__scroll { display: none; }
 }
 
 /* The four stats, on 21st.dev's gradient cards: blue light in the top-right corner falling to black, joined by a line. */

@@ -1,21 +1,22 @@
-// The Corporate MBA page (/programmes/corporate-mba/), redesigned Dec 2026 in ten sections. The other programme pages
-// still use the shared template in programmes.mjs. Its copy is `corporatePage` in data.mjs; the fees, specialisations
-// and semesters come from the programme itself. Styles: "Corporate MBA" in site.css (.cmba, and .slh--corp for the hero).
+// The Corporate MBA and Global MBA pages (/programmes/corporate-mba/, /programmes/global-mba/), redesigned Dec 2026 in
+// ten sections: one layout, different data. The other programme pages still use the shared template in programmes.mjs.
+// Each page's copy (C below) is in `mbaPages` in data.mjs; the fees, specialisations and semesters come from the
+// programme itself (p). Styles: "Corporate and Global MBA" in site.css (.cmba, and .slh--corp / .slh--global for the heroes).
 import { icon } from '../icons.mjs';
-import { site, journey, placementYears, corporatePage as C, inr } from '../data.mjs';
+import { site, journey, placementYears, mbaPages, inr } from '../data.mjs';
 import { esc, head, crumbs, tracker, applyBtn, applyNudge } from '../layout.mjs';
 import { storiesBlock } from './home.mjs';
 import { feeModule } from './programmes.mjs';
 
-const IMG = '/assets/img/programmes/corporate/';
+const IMG = '/assets/img/programmes/corporate/'; // photos both pages share
 const two = (n) => String(n).padStart(2, '0');
 
-function hero() {
+function hero(C) {
   return `
-<section class="slh slh--corp" aria-labelledby="cmba-title">
+<section class="slh slh--${C.hero.look}" aria-labelledby="cmba-title">
   <div class="slh__media">
-    <img class="slh__blur" src="${IMG}hero-presentation.jpg" alt="" aria-hidden="true" width="1600" height="900">
-    <img class="slh__img" src="${IMG}hero-presentation.jpg" alt="A presenter explaining a performance dashboard on a digital board to a room of students" width="1600" height="900" fetchpriority="high">
+    <img class="slh__blur" src="${C.hero.src}" alt="" aria-hidden="true" width="1600" height="900">
+    <img class="slh__img" src="${C.hero.src}" alt="${esc(C.hero.alt)}" width="1600" height="900" fetchpriority="high">
   </div>
   <div class="slh__copy">
     <h1 class="slh__title" id="cmba-title">${esc(C.title)}</h1>
@@ -43,11 +44,11 @@ function snapshot(p) {
 </section>`;
 }
 
-function brief() {
+function brief(C) {
   return `
 <section class="section cmba-brief" id="about">
   <div class="container">
-    ${head({ title: 'MBA Corporate <em>in brief</em>' })}
+    ${head({ title: `${esc(C.briefTitle)} <em>in brief</em>` })}
     <div class="cmba-brief__top">
       <img class="cmba-brief__img" src="${IMG}skills-session.jpg" alt="A student and a faculty member explaining a spreadsheet on a digital board to classmates with laptops" width="1400" height="1076" loading="lazy" decoding="async">
       <div class="cmba-brief__txt">${C.about.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
@@ -59,7 +60,7 @@ function brief() {
 </section>`;
 }
 
-function specialisations(p) {
+function specialisations(p, C) {
   return `
 <section class="section section--alt cmba-specs" id="specialisations">
   <div class="container">
@@ -81,7 +82,7 @@ function specialisations(p) {
         </div>`).join('')}
       </div>
     </div>
-    <p class="xsmall muted mt-16">MBA students choose a dual specialisation (two areas) at the end of semester 2. Each specialisation runs with a minimum batch size.</p>
+    <p class="xsmall muted mt-16">${esc(C.specNote)}</p>
   </div>
 </section>`;
 }
@@ -94,16 +95,16 @@ function semesters(p) {
     ${head({ eyebrow: 'Learning journey', title: `${p.years} years, <em>semester by semester</em>`, lead: 'Tap a semester to see its subjects and credits.' })}
     <div data-tabs>
       <div class="journey__rail" role="tablist" aria-label="Semesters">
-        ${p.journey.map((j, i) => `<button class="journey__btn" role="tab" id="jt-${i}" aria-controls="jp-${i}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''}><span class="jdot">${j.isBreak ? icon('briefcase', 'ic-sm') : num(j)}</span><span class="jl">${esc(j.sem)}</span><span class="js">${j.isBreak ? `${j.weeks} weeks` : `${j.credits} credits`}</span></button>`).join('')}
+        ${p.journey.map((j, i) => `<button class="journey__btn" role="tab" id="jt-${i}" aria-controls="jp-${i}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''}><span class="jdot">${j.isBreak ? icon('briefcase', 'ic-sm') : num(j)}</span><span class="jl">${esc(j.sem)}</span><span class="js">${j.isBreak ? j.time.join(' ') : `${j.credits} credits`}</span></button>`).join('')}
       </div>
       ${p.journey.map((j, i) => `
       <div class="semp" role="tabpanel" id="jp-${i}" aria-labelledby="jt-${i}" ${i ? 'hidden' : ''}>
         <div class="semp__side">
           <h3 class="semp__name"><span>${esc(j.name)}</span></h3>
-          <p class="semp__cr"><b>${j.isBreak ? j.weeks : j.credits}</b> ${j.isBreak ? 'weeks' : 'credits'}</p>
+          <p class="semp__cr"><b>${j.isBreak ? j.time[0] : j.credits}</b> ${j.isBreak ? j.time[1] : 'credits'}</p>
         </div>
         <div class="card">
-          <p class="wsub">${esc(j.sem)} · ${j.isBreak ? 'Internship' : 'Subjects and credits'}</p>
+          <p class="wsub">${esc(j.sem)} · ${j.isBreak ? esc(j.kind) : 'Subjects and credits'}</p>
           <ul class="semp__list${j.subjects.length < 5 ? ' semp__list--one' : ''}">${j.subjects.map((s) => {
             const [name, credits, note] = [].concat(s);
             return `<li>${icon('check', 'ic-sm')}<span>${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</span>${credits ? `<b>${credits} credits</b>` : ''}</li>`;
@@ -119,13 +120,13 @@ function semesters(p) {
 </section>`;
 }
 
-function structure(p) {
+function structure(p, C) {
   const sems = p.journey.filter((j) => j.credits);
   const cols = [1, 2, 3, 4].map((k) => C.structure.reduce((s, r) => s + r[k], 0));
   // The table, each semester's stated credits and its subjects must all agree.
   sems.forEach((j, i) => {
     const listed = j.subjects.reduce((s, x) => s + x[1], 0);
-    if (listed !== j.credits || cols[i] !== j.credits) throw new Error(`Corporate MBA ${j.sem}: ${j.credits} credits stated, subjects add up to ${listed}, table says ${cols[i]}`);
+    if (listed !== j.credits || cols[i] !== j.credits) throw new Error(`${p.name} ${j.sem}: ${j.credits} credits stated, subjects add up to ${listed}, table says ${cols[i]}`);
   });
   const total = cols.reduce((a, b) => a + b, 0);
   const row = (r) => r.map((n) => `<td>${n || '–'}</td>`).join('');
@@ -164,7 +165,7 @@ function exams() {
 }
 
 // After "Boutique Services" on sage-thread-botique-website.vercel.app/furniture: same card, icon tile and divider.
-function why() {
+function why(C) {
   return `
 <section class="section cmba-why" id="why">
   <div class="container">
@@ -187,7 +188,7 @@ function fees(p) {
 </section>`;
 }
 
-function careers(p) {
+function careers(p, C) {
   return `
 <section class="section section--tint" id="careers">
   <div class="container">
@@ -198,7 +199,7 @@ function careers(p) {
         <ul class="list-check mt-16">${p.roles.map((r) => `<li>${icon('check')}${esc(r)}</li>`).join('')}</ul>
       </div>
       <div>
-        <h3 class="h4">Placement figures · ${placementYears[0].year} batch (all programmes)</h3>
+        <h3 class="h4">Placement figures · ${placementYears[0].year} batch${esc(C.outcomesScope)}</h3>
         <div class="kpis kpis--2 mt-16">${C.outcomes.map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
       </div>
     </div>
@@ -225,19 +226,20 @@ function admission(p) {
 </section>`;
 }
 
-export default function corporateMbaPage(p) {
+export default function mbaPage(p) {
+  const C = mbaPages[p.slug];
   const c = crumbs([['Home', '/'], ['Programs', '/programmes/'], [p.name, `/programmes/${p.slug}/`]]);
   const body = `<div class="cmba">
-${hero()}
+${hero(C)}
 ${snapshot(p)}
-${brief()}
-${specialisations(p)}
+${brief(C)}
+${specialisations(p, C)}
 ${semesters(p)}
-${structure(p)}
+${structure(p, C)}
 ${exams()}
-${why()}
+${why(C)}
 ${fees(p)}
-${careers(p)}
+${careers(p, C)}
 ${admission(p)}
 </div>
 
@@ -258,7 +260,7 @@ ${admission(p)}
     path: `/programmes/${p.slug}/`, applyProgramme: p.slug, bodyClass: 'has-papply',
     title: `${p.name}: Fees, Eligibility, Syllabus & Placements`,
     description: `${p.name} at IAME Bengaluru (${p.affiliation}, AICTE approved). ${p.duration}, ₹${inr(p.feePerYear)} per year, ${p.seats} seats. See the semesters, credits, specialisations, fees and placements.`,
-    body, scripts: ['programme.js'], jsonld: [c.ld, courseLd], ogImage: `${IMG}hero-presentation.jpg`,
+    body, scripts: ['programme.js'], jsonld: [c.ld, courseLd], ogImage: C.hero.src,
     fonts: 'family=Jost:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500',
   };
 }

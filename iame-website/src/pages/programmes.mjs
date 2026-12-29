@@ -1,8 +1,8 @@
 import { icon } from '../icons.mjs';
-import { site, programmes, journey, keyDates, placementYears, placementStories, recruiters, addOns, scholarships, inr } from '../data.mjs';
+import { site, programmes, journey, keyDates, placementYears, placementStories, recruiters, addOns, scholarships, mbaPages, inr } from '../data.mjs';
 import { esc, head, pageHero, crumbs, tracker, faq, faqLd, programmeCard, logoWall, noteBox, fmtDate, BUILD_DATE, applyBtn, applyNudge, waLink } from '../layout.mjs';
 import { storiesBlock } from './home.mjs';
-import corporateMbaPage from './corporate.mjs';
+import mbaPage from './mba.mjs';
 
 // Light-theme fee palette (kept in step with programme.js)
 const feeColors = ['#0E1A2B', '#C8A96A', '#7F6226', '#5C6B82', '#D9CBB0'];
@@ -437,5 +437,5 @@ ${pageHero({ crumbs: c, eyebrow: `Programs · ${site.intakeYear}`, title: 'Find 
 }
 
 export default function programmesPages() {
-  return [overviewPage(), ...programmes.map((p) => (p.slug === 'corporate-mba' ? corporateMbaPage(p) : programmePage(p)))];
+  return [overviewPage(), ...programmes.map((p) => (mbaPages[p.slug] ? mbaPage(p) : programmePage(p)))];
 }
