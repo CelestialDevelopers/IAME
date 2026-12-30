@@ -66,8 +66,8 @@ export const quickStats = [
 ];
 
 // ─── Home page "Built on recognised foundations" (between the quick stats and Our Programmes) ─
-// `status` is the blue card on the left. Its copy is PLACEHOLDER text carried over from the design reference
-// (IAME is affiliated to Bangalore University, not autonomous): replace it before launch. // CONFIRM
+// `status` is the blue card on the left. Copy from IAME's "Academic Status" Word document (Dec 28, 2026), lightly edited.
+// NAAC A+ is Bangalore University's grade, not IAME's: keep the word "University" with it.
 // `bodies` are the three approval cards; logos live in /assets/img/accreditations/.
 export const accreditations = {
   eyebrow: 'Approvals & affiliations',
@@ -75,14 +75,14 @@ export const accreditations = {
   lead: 'IAME is approved by AICTE, recognised by the Government of Karnataka and affiliated to Bangalore University, so the degree you earn here counts for jobs, government exams and higher studies, in India and abroad.',
   status: {
     tag: 'Academic status',
-    title: 'Autonomous', titleEm: 'Institute.',
-    text: 'Autonomy lets us update curricula with the industry — faster, sharper and more relevant than a fixed syllabus.',
+    title: 'Affiliated Institution', titleEm: 'Bangalore University.',
+    text: 'Structured across major faculties on semester and credit-based frameworks, including NEP/SEP-aligned models, with a mix of core theory, electives, skill and value-added courses, and internships.',
     points: [
-      ['Own curriculum', 'designed with industry and revised as it changes'],
-      ['Own examinations & evaluation', 'continuous, skill-based assessment'],
-      ['New electives & certifications', 'introduced without waiting for a syllabus cycle'],
+      ['Curriculum', 'updated, industry-ready concepts covered in the curriculum'],
+      ['Examination & evaluation', 'standard benchmark set by Bangalore University, with continuous internal assessment and semester-end exams'],
+      ['Electives & certifications', 'a wide area of specialisations that increases scope and employability for all students'],
     ],
-    stats: [['A+++', 'Rated B-school'], ['20+', 'Years of excellence'], ['6', 'Institutions']],
+    stats: [['NAAC A+', 'University'], ['19 Years', 'of academic excellence'], ['Management & Commerce', 'Discipline']], // the third box spans the full row
   },
   bodies: [
     { name: 'AICTE', full: 'All India Council for Technical Education, Govt. of India', status: 'Approved', tone: 'ok', logo: 'aicte.webp', w: 360, h: 360 }, // VERIFIED (see site.approvals)
