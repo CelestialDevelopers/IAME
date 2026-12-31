@@ -133,15 +133,8 @@ const isCurrent = (g, current) => {
   return (g.match || []).some((m) => current.startsWith(m));
 };
 
-// The one-line note in the header's second row (after the MIT Sloan header): a link to the newest programme,
-// or with none marked new, to the application form.
-function headerNote() {
-  const fresh = programmes.find((p) => p.isNew);
-  const link = fresh
-    ? { href: `/programmes/${fresh.slug}/`, label: `Explore the new ${fresh.name}.` }
-    : { href: '/apply/', label: `Admissions for ${site.intakeYear} are open.` };
-  return `<p class="hdr__note"><a href="${link.href}">${esc(link.label)}</a></p>`;
-}
+// The one-line note in the header's second row (after the MIT Sloan header).
+const headerNote = () => '<p class="hdr__note"><a href="/programmes/">Explore our three MBA programmes.</a></p>';
 
 // Header layout, after mitsloan.mit.edu:
 //   top of the page   logo | row 1: Announcements, then the main links, small capitals, right-aligned

@@ -101,6 +101,11 @@
       "permanent": true
     },
     {
+      "source": "/programmes/mba-ai-digital-transformation/",
+      "destination": "/programmes/",
+      "permanent": true
+    },
+    {
       "source": "/contact/",
       "destination": "/apply/#contact",
       "permanent": true

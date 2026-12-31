@@ -70,6 +70,7 @@ const redirects = [
   ['/subject/:slug', '/:slug'], ['/placements/overview', '/about/'], ['/pre-placements', '/placements/#training'],
   ['/training-and-support', '/placements/#training'], ['/gallery', '/events/'], ['/tm_pg_album/:slug', '/events/'],
   ['/global-mba', '/programmes/global-mba/'], ['/corporate-mba', '/programmes/corporate-mba/'], ['/professional-mba', '/programmes/professional-mba/'], ['/bba', '/programmes/bba/'], ['/bcom', '/programmes/bcom/'],
+  ['/programmes/mba-ai-digital-transformation/', '/programmes/'], // a specialisation, not a programme: page removed Dec 2026
   ['/contact', '/apply/#contact'], ['/contact-us', '/apply/#contact'], ['/faculty', '/about/#faculty'],
   // Pages of the first trial build that moved under the Navigation brief
   ['/admissions/', '/apply/'], ['/contact/', '/apply/#contact'], ['/faculty/', '/about/#faculty'], ['/alumni/', '/student-life/#voices'],

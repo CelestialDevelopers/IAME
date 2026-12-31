@@ -373,13 +373,13 @@ ${pageHero({
 
 function overviewPage() {
   const c = crumbs([['Home', '/'], PROGS]);
-  const defaults = ['corporate-mba', 'global-mba', 'mba-ai-digital-transformation'];
+  const defaults = ['corporate-mba', 'global-mba', 'professional-mba'];
   const body = `
-${pageHero({ crumbs: c, eyebrow: `Programs · ${site.intakeYear}`, title: 'Find the programme <em>that fits you</em>', lead: 'Four MBAs, a BBA and a B.Com, all affiliated to Bangalore University. Compare them side by side, or take the 4-question quiz.', actions: `${applyBtn({ where: 'programs_hero' })}<a class="btn btn--outline" href="#compare">${icon('layers')} Compare programmes</a><a class="link" href="#quiz">${icon('compass', 'ic-sm')} Which programme suits me?</a>` })}
+${pageHero({ crumbs: c, eyebrow: `Programs · ${site.intakeYear}`, title: 'Find the programme <em>that fits you</em>', lead: 'Three MBAs, a BBA and a B.Com, all affiliated to Bangalore University. Compare them side by side, or take the 4-question quiz.', actions: `${applyBtn({ where: 'programs_hero' })}<a class="btn btn--outline" href="#compare">${icon('layers')} Compare programmes</a><a class="link" href="#quiz">${icon('compass', 'ic-sm')} Which programme suits me?</a>` })}
 
 <section class="section" style="padding-top:0">
   <div class="container">
-    <div class="pcards">${programmes.map(programmeCard).join('')}</div>
+    <div class="pcards pcards--5">${programmes.map(programmeCard).join('')}</div>
   </div>
 </section>
 
@@ -433,7 +433,7 @@ ${pageHero({ crumbs: c, eyebrow: `Programs · ${site.intakeYear}`, title: 'Find 
   </div>
 </section>
 `;
-  return { path: '/programmes/', title: 'Programs: Compare MBA, BBA & B.Com', description: 'Compare IAME’s Corporate MBA, Global MBA, Professional MBA, MBA in AI & Digital Transformation, BBA and B.Com: duration, eligibility, fees, seats, specialisations and careers. Take the programme quiz.', body, scripts: ['compare.js'], jsonld: [c.ld] };
+  return { path: '/programmes/', title: 'Programs: Compare MBA, BBA & B.Com', description: 'Compare IAME’s Corporate MBA, Global MBA, Professional MBA, BBA and B.Com: duration, eligibility, fees, seats, specialisations and careers. Take the programme quiz.', body, scripts: ['compare.js'], jsonld: [c.ld] };
 }
 
 export default function programmesPages() {

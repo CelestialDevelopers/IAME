@@ -486,6 +486,9 @@ a.card:hover { border-color: var(--line-2); box-shadow: var(--glow); }
 .pcard__more { margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; color: var(--ink); font-size: .9rem; }
 .pcard__more .ic-sm { width: 34px; height: 34px; padding: 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--brand); transition: background-color .25s, color .25s, border-color .25s; }
 .pcard:hover .pcard__more .ic-sm { background: var(--brand-bg); border-color: var(--brand-bg); color: #fff; }
+.pcards--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pcards--5 > .pcard { grid-column: span 2; }
+.pcards--5 > .pcard:nth-child(4) { grid-column: 2 / span 2; }
 
 /* Expandable tiles (bento) */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -1034,7 +1037,8 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
   .brand__txt b { font-size: 1.3rem; }
   .brand__txt small { font-size: .54rem; }
   .split, .split--even, .cta-grid, .phero__grid--aside, .fee, .journey__panel, .specs, .tool { grid-template-columns: 1fr; }
-  .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pcards, .pcards--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pcards--5 > .pcard, .pcards--5 > .pcard:nth-child(4) { grid-column: auto; }
   .tiles, .quotes, .stories, .events, .tiles--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ctiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tracker { grid-template-columns: 1fr; }
@@ -1065,7 +1069,7 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
   .hero__media::after { background: linear-gradient(180deg, rgba(14, 26, 43, .78) 0%, rgba(14, 26, 43, .72) 60%, var(--hero) 100%); }
 }
 @media (max-width: 640px) {
-  .pcards, .tiles, .quotes, .stories, .events, .grid-2, .grid-3, .grid-4, .schol, .people, .banks, .steps-h, .tiles--5, .steps-h--2, .facts--3 { grid-template-columns: 1fr; }
+  .pcards, .pcards--5, .tiles, .quotes, .stories, .events, .grid-2, .grid-3, .grid-4, .schol, .people, .banks, .steps-h, .tiles--5, .steps-h--2, .facts--3 { grid-template-columns: 1fr; }
   .form-grid, .elig__grid, .subjects, .cta-points { grid-template-columns: 1fr; }
   .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .logos li { height: 62px; padding: 10px; }

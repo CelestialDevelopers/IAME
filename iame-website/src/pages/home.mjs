@@ -466,7 +466,7 @@ export default function home() {
   <div class="container hero__in">
     <p class="hero__kicker"><i class="live-dot" aria-hidden="true"></i>Admissions open · ${site.intakeYear} intake</p>
     <h1 class="hero__title" id="hero-title">Learn business<br>for <em>what’s next.</em></h1>
-    <p class="hero__lead">MBA (now with AI &amp; Digital Transformation), BBA and B.Com, affiliated to Bangalore University and taught by people from industry. On a green campus off Kanakapura Road since ${site.established}.</p>
+    <p class="hero__lead">MBA, BBA and B.Com, affiliated to Bangalore University and taught by people from industry. On a green campus off Kanakapura Road since ${site.established}.</p>
     <div class="btn-row">
       ${applyBtn({ where: 'home_hero' })}
       <a class="btn btn--glass" href="/programmes/">Explore Programmes</a>
@@ -535,7 +535,7 @@ ${guestsSection()}
   return [{
     path: '/',
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
-    description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, Professional MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
+    description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, Professional MBA, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
     bodyClass: 'is-home',
     scripts: ['morph-card.js', 'campus-ring.js', 'iimb.js', 'guests.js'],

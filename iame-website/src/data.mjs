@@ -453,6 +453,7 @@ const ugFaq = (p) => [
 export function sumFee(fees) { return fees.reduce((s, f) => s + f.amount, 0); }
 export function inr(n) { return Math.round(n).toLocaleString('en-IN'); }
 
+// AI & Digital Transformation is a specialisation of the MBAs, not a programme of its own (the user, Dec 2026).
 export const programmes = [
   {
     slug: 'corporate-mba', name: 'Corporate MBA', level: 'PG', img: 'students-group.webp',
@@ -560,40 +561,6 @@ export const programmes = [
       { sem: 'Summer', name: 'Summer Project', isBreak: true, time: ['30+', 'days'], kind: 'Project', subjects: ['Summer project of at least 30 days (its 3 credits count in Semester 3)'] },
       { sem: 'Semester 3', name: 'Strategy and Domain Expertise', credits: 27, subjects: [['Strategic Management', 4], ['Four specialisation courses', 16, '4 credits each, from one of the electives'], ['Open elective: Management Perspectives', 4], ['Summer project', 3, 'At least 30 days, after Semester 2']] },
       { sem: 'Semester 4', name: 'Advanced Expertise and Professional Immersion', credits: 26, subjects: [['International Business', 4], ['Four specialisation courses', 16, '4 credits each, in the same track or a second one'], ['In-Plant Training or Dissertation', 6, 'At least 45 days in a company']] },
-    ],
-  },
-  {
-    slug: 'mba-ai-digital-transformation', name: 'MBA in AI & Digital Transformation', short: 'MBA (AI & DT)', level: 'PG', isNew: true, img: 'computer-lab.webp',
-    card: 'Our newest MBA specialisation, for leading AI-driven change.',
-    tagline: 'Our newest MBA specialisation. Learn to lead AI-driven change: strategy, data, automation and responsible AI.',
-    degree: 'MBA with specialisation in AI & Digital Transformation',
-    affiliation: 'Bangalore University', approvals: ['AICTE'], // CONFIRM approvals for the new specialisation
-    years: 2, semesters: 4, duration: '2 years · 4 semesters',
-    seats: 30, seatsFilled: 12, // CONFIRM
-    nextIntake: 'August 2027',
-    eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
-    fees: [ // CONFIRM
-      { label: 'Tuition', amount: 210000 },
-      { label: 'University & exam fees', amount: 24000 },
-      { label: 'Uniform & kit', amount: 8000 },
-      { label: 'AI lab & cloud credits', amount: 25000 },
-      { label: 'Library, labs & training', amount: 18000 },
-    ],
-    specialisations: ['aidt', 'analytics', 'finance', 'marketing'],
-    different: [
-      ['cpu', 'Hands-on AI lab', 'Build real automations and AI tools, no coding background needed.'],
-      ['target', 'Industry capstone', 'A semester-long transformation project with a partner company.'],
-      ['shield', 'Responsible AI', 'Ethics, governance and India’s data-protection rules.'],
-      ['sparkles', 'CREST pedagogy', 'Our five-part method for confident, job-ready managers.'],
-      ['briefcase', 'Practitioner faculty', 'Taught alongside consultants who deliver AI programmes.'],
-    ],
-    roles: ['AI Product Analyst', 'Digital Transformation Consultant', 'Business Technology Analyst', 'Data-driven Marketing Manager', 'Automation Lead'],
-    journey: [
-      { sem: 'Semester 1', subjects: ['Management & Organisational Behaviour', 'Managerial Economics', 'Accounting for Managers', 'Statistics for Decision-making', 'Marketing Management', 'Introduction to AI for Business'], project: 'AI use-case audit of a local business', skill: 'Excel · No-code automation' },
-      { sem: 'Semester 2', subjects: ['Financial Management', 'Human Resource Management', 'Operations & Supply Chain', 'Python for Managers', 'Data Visualisation & Storytelling', 'Digital Business Models'], project: 'Dashboard project', skill: 'Power BI · Prompting & GenAI tools' },
-      { sem: 'Summer', subjects: ['8-week internship in a digital or analytics role'], project: 'Internship report & viva', skill: 'Workplace readiness', isBreak: true },
-      { sem: 'Semester 3', subjects: ['Digital Transformation Strategy', 'Machine Learning for Managers', 'Generative AI in Business', 'AI Ethics, Governance & Data Privacy', 'Strategic Management'], project: 'Industry capstone begins', skill: 'Cloud fundamentals · Mock interviews' },
-      { sem: 'Semester 4', subjects: ['Change Management', 'AI Product Management', 'Elective (Finance / Marketing analytics)', 'Entrepreneurship & Innovation'], project: 'Capstone presentation to industry panel', skill: 'Placement bootcamp' },
     ],
   },
   {
@@ -1016,7 +983,7 @@ export const announcements = [
   { id: 'a1', text: 'Admissions open for 2027–28: MBA, BBA and B.Com', link: '/apply/', label: 'New', start: '2026-11-15', end: '2027-07-15', pinned: true, critical: false },
   { id: 'a2', text: 'Admissions Open House on campus, Sun 13 Dec, 10 AM. Meet faculty and tour the campus', link: '/events/', label: 'Event', start: '2026-11-25', end: '2026-12-13', pinned: false, critical: true },
   { id: 'a3', text: 'Round 1 applications close on 31 January 2027', link: '/apply/#key-dates', label: 'Last date', start: '2026-11-20', end: '2027-01-31', pinned: false, critical: false },
-  { id: 'a4', text: 'New MBA specialisation: AI & Digital Transformation, 30 seats', link: '/programmes/mba-ai-digital-transformation/', label: 'New', start: '2026-11-01', end: '2027-06-30', pinned: false, critical: false },
+  { id: 'a4', text: 'Professional MBA: see the semesters, fees and specialisations', link: '/programmes/professional-mba/', label: 'New', start: '2026-11-01', end: '2027-06-30', pinned: false, critical: false },
   { id: 'a5', text: 'Merit Scholarship Test on 14 Feb 2027. Register by 7 Feb', link: '/scholarships/#key-dates', label: 'Event', start: '2026-12-01', end: '2027-02-14', pinned: false, critical: false },
   { id: 'a6', text: 'Download the 2027–28 brochure: programmes, fees and scholarships', link: '/assets/docs/iame-brochure-2027-28.pdf', label: 'Notice', start: '2026-11-15', end: '2027-07-31', pinned: false, critical: false },
   // Expired items: these appear only on the archive page
