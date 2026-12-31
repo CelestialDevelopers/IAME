@@ -79,10 +79,11 @@
       track_.classList.add('is-running');
       return true;
     }
-    if (!fill() && 'ResizeObserver' in window) {
+    // The observer reports once the page has been laid out, so measuring here does not force an extra layout at startup.
+    if ('ResizeObserver' in window) {
       var ro = new ResizeObserver(function () { if (fill()) ro.disconnect(); });
       ro.observe(viewport);
-    }
+    } else fill();
     var paused = false;
     // It stops while the pointer or keyboard focus is on it (CSS). A tap anywhere but a link stops or restarts it.
     viewport.addEventListener('click', function (e) {
@@ -194,7 +195,7 @@
       if (!s && hdr.classList.contains('is-menu')) setInline(false);
       requestAnimationFrame(function () { requestAnimationFrame(function () { hdr.classList.remove('no-anim'); }); });
     }
-    window.addEventListener('scroll', check, { passive: true }); check();
+    window.addEventListener('scroll', check, { passive: true }); requestAnimationFrame(check);
   }
 
   // ── Tabs (generic, ARIA, arrow keys) ───────────────────────────────────────

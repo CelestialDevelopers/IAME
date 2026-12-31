@@ -180,10 +180,10 @@ const deckPlace = (k, n) => (k === 0 ? 'is-front' : k === 1 ? 'is-back1' : k ===
 function sportsDeck() {
   const n = SPORTS.length;
   const cards = SPORTS.map(([f, t, alt], i) => `
-      <figure class="sw__card ${deckPlace(i, n)}" role="group" aria-roledescription="slide" aria-label="${esc(t)}, ${i + 1} of ${n}"${i ? ' aria-hidden="true"' : ''}>
+      <div class="sw__card ${deckPlace(i, n)}" role="group" aria-roledescription="slide" aria-label="${esc(t)}, ${i + 1} of ${n}"${i ? ' aria-hidden="true"' : ''}>
         <img src="/assets/img/student-life/sports/${f}.jpg" alt="${esc(alt)}" width="800" height="840" loading="lazy" decoding="async" draggable="false">
-        <figcaption class="sw__cap"><span class="sw__name">${esc(t)}</span><a class="sw__go" href="/student-life/sports/"${i ? ' tabindex="-1"' : ''} data-track="sports_card" data-where="student_life_sports">Explore<span class="sr"> sports and fitness at IAME</span>${icon('arrowRight')}</a></figcaption>
-      </figure>`).join('');
+        <div class="sw__cap"><span class="sw__name">${esc(t)}</span><a class="sw__go" href="/student-life/sports/"${i ? ' tabindex="-1"' : ''} data-track="sports_card" data-where="student_life_sports">Explore<span class="sr"> sports and fitness at IAME</span>${icon('arrowRight')}</a></div>
+      </div>`).join('');
   return `
 <div class="sw__show" data-sw>
   <figure class="sw__people"><img src="/assets/img/student-life/students-walking.png" alt="Two IAME students in sportswear, walking and laughing together" width="814" height="1254" loading="lazy" decoding="async"></figure>

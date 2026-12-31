@@ -87,7 +87,9 @@ for (const [from, to] of redirects) {
   if (prev && prev.destination !== destination) throw new Error(`Conflicting redirects for ${source}`);
   if (!prev) vercelRedirects.push({ source, destination, permanent: true });
 }
-const vercelRouting = { trailingSlash: true, redirects: vercelRedirects };
+// Font files carry a hash of their contents in their names, so browsers can keep them for good.
+const headers = [{ source: '/assets/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
+const vercelRouting = { trailingSlash: true, redirects: vercelRedirects, headers };
 // site/vercel.json serves a Vercel project whose Root Directory is iame-website/site.
 writeFileSync(join(OUT, 'vercel.json'), JSON.stringify(vercelRouting, null, 2) + '\n');
 // Vercel reads vercel.json only from the project root, never from the output folder. If the repository root has

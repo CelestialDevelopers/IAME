@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { icon } from './icons.mjs';
+import { pageCss, preloadFonts } from './css.mjs';
 import { site, addressOneLine, programmes, announcements, campusPages, inr } from './data.mjs';
 
 // Cache-busting: stamp each CSS/JS link with a short hash of the file, so browsers fetch it again whenever it
@@ -166,9 +167,9 @@ ${ticker('top')}
 <header class="hdr${over ? ' hdr--over' : ''}${over === 'light' ? ' hdr--light' : ''}" data-header>
   <div class="hdr__bar">
     <div class="hdr__in">
-      <a class="brand hdr__logo" href="/" aria-label="IAME home">
+      <a class="brand hdr__logo" href="/">
         <img src="/assets/img/iame-logo.png" alt="" width="46" height="43">
-        <span class="brand__txt"><b>IAME</b><small>Bengaluru · Est. ${site.established}</small></span>
+        <span class="brand__txt"><b>IAME</b> <small>Bengaluru · Est. ${site.established}</small></span>
       </a>
       <div class="hdr__main">
         <nav class="nav" id="hdr-nav" aria-label="Main">
@@ -318,8 +319,7 @@ function brochureDialog() {
 // ─── Page shell ──────────────────────────────────────────────────────────────
 // bare: the page's own content only, with no header, ticker, footer, WhatsApp button or mobile action bar (the About Us
 // leaders' pages, which are just a photo, the text and a back link).
-// fonts: extra Google Fonts families for this page only, as a css2 query (family=…&family=…).
-export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true, bare = false, fonts = '' }) {
+export function page({ path, title, description, body, scripts = [], jsonld = [], noindex = false, ogImage = '/assets/img/students-group.webp', bodyClass = '', applyProgramme = '', endCta = true, bare = false }) {
   const fullTitle = path === '/' ? title : `${title} | IAME Bengaluru`;
   const orgLd = {
     '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: site.name, alternateName: 'IAME',
@@ -329,7 +329,7 @@ export function page({ path, title, description, body, scripts = [], jsonld = []
     sameAs: Object.values(site.social),
   };
   const lds = (path === '/' || path === '/apply/' ? [orgLd] : []).concat(jsonld);
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
@@ -346,10 +346,8 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <meta property="og:image" content="${site.url}${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/iame-logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@500&family=Manrope:wght@700..800&family=Caveat:wght@500..700&display=swap">
-${fonts ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap">\n` : ''}<link rel="stylesheet" href="${asset('/assets/css/site.css')}">
+${preloadFonts.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<style>/*page-css*/</style>
 ${lds.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body class="${[bodyClass, bare ? 'is-bare' : '', OVER[path] ? 'hdr-over' : ''].filter(Boolean).join(' ')}"${applyProgramme ? ` data-apply-programme="${applyProgramme}"` : ''}>
@@ -363,6 +361,8 @@ ${bare ? '' : footer({ endCta })}
 ${scripts.map((s) => `<script src="${asset('/assets/js/' + s)}"></script>`).join('\n')}
 </body>
 </html>`;
+  // only the CSS this page uses, inline (see css.mjs)
+  return html.replace('/*page-css*/', () => pageCss(html, ['site.js', ...scripts]));
 }
 
 // ─── Shared components ──────────────────────────────────────────────────────

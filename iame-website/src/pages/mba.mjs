@@ -15,7 +15,9 @@ function hero(C) {
   return `
 <section class="slh slh--${C.hero.look}" aria-labelledby="cmba-title">
   <div class="slh__media">
-    <img class="slh__blur" src="${C.hero.src}" alt="" aria-hidden="true" width="1600" height="900">
+    ${C.hero.look === 'global' /* stretched on purpose, so a background rather than an <img> with the wrong proportions */
+      ? `<span class="slh__blur" style="background-image:url(${C.hero.src})" aria-hidden="true"></span>`
+      : `<img class="slh__blur" src="${C.hero.src}" alt="" aria-hidden="true" width="1600" height="900">`}
     <img class="slh__img" src="${C.hero.src}" alt="${esc(C.hero.alt)}" width="1600" height="900" fetchpriority="high">
   </div>
   <div class="slh__copy">
@@ -261,6 +263,5 @@ ${admission(p)}
     title: `${p.name}: Fees, Eligibility, Syllabus & Placements`,
     description: `${p.name} at IAME Bengaluru (${p.affiliation}, AICTE approved). ${p.duration}, ₹${inr(p.feePerYear)} per year, ${p.seats} seats. See the semesters, credits, specialisations, fees and placements.`,
     body, scripts: ['programme.js'], jsonld: [c.ld, courseLd], ogImage: C.hero.src,
-    fonts: 'family=Jost:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:wght@500',
   };
 }

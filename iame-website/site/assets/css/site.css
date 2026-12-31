@@ -8,6 +8,11 @@
    Subtle motion only: fade-ins, counters and hover reveals, all off for reduced motion.
    ========================================================================== */
 
+/* Stand-ins sized like Geist and Literata, so the text keeps its place when those fonts arrive */
+@font-face { font-family: 'Geist Fallback'; font-weight: 300 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 104.65%; ascent-override: 96.03%; descent-override: 28.19%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027; }
+@font-face { font-family: 'Geist Fallback'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 101.16%; ascent-override: 99.35%; descent-override: 29.16%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027; }
+@font-face { font-family: 'Literata Fallback'; src: local('Georgia'); size-adjust: 106.71%; ascent-override: 110.29%; descent-override: 28.86%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027; }
+
 :root {
   /* palette: Midnight #0E1A2B (trust, heritage), Champagne #C8A96A (prestige), Ivory #F4EFE6 (warmth) */
   /* surfaces */
@@ -52,10 +57,10 @@
   --warn: #B45309; --warn-bg: #FFF7E6;
   --bad: #DC2626; --bad-bg: #FEF2F2;
   /* type */
-  --display: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --serif: var(--display);
-  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --accent: 'Literata', Georgia, 'Times New Roman', serif; /* heading accent words only */
+  --sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --accent: 'Literata', 'Literata Fallback', Georgia, 'Times New Roman', serif; /* heading accent words only */
   --mono: var(--sans);
   /* shape */
   --r-sm: 10px; --r: 16px; --r-lg: 20px;
@@ -198,6 +203,11 @@ main:focus { outline: none; }
 .ticker.is-static .ticker__item { white-space: normal; }
 .ticker.is-static .ticker__item[aria-hidden="true"] { display: none; }
 .ticker.is-static .ticker__viewport { -webkit-mask-image: none; mask-image: none; }
+@media (prefers-reduced-motion: reduce) { /* the strip above the header takes that shape before the script runs, so the page below it does not jump */
+  .ticker--top .ticker__in { height: auto; padding-block: 10px; align-items: flex-start; }
+  .ticker--top .ticker__track { flex-direction: column; gap: 6px; width: auto; }
+  .ticker--top .ticker__item { white-space: normal; }
+}
 .tag { --tag: #4A5568; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 5px; background: var(--tag); color: #fff; font-family: var(--mono); font-size: .6rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; flex: none; }
 .tag--new { --tag: #7F6226; }
 .tag--last-date { --tag: #A63A3A; }
@@ -247,7 +257,7 @@ main:focus { outline: none; }
 .nav__link.is-current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: currentColor; }
 /* a link that is also a menu (About Us): the label opens the page, the chevron beside it opens the list;
    hovering either shows the list, and the pair lights up together */
-.nav__caret { display: inline-flex; align-items: center; justify-content: flex-end; width: 20px; color: var(--hc); transition: color .2s; }
+.nav__caret { position: relative; display: inline-flex; align-items: center; justify-content: flex-end; width: 24px; margin-left: -4px; color: var(--hc); transition: color .2s; }
 .nav__caret .ic-sm { width: 14px; height: 14px; transition: rotate .2s; }
 .nav__item--split.is-open > .nav__caret .ic-sm { rotate: 180deg; }
 .nav__item--split:not(.is-hushed):hover > :is(.nav__link, .nav__caret), .nav__item--split.is-open > .nav__caret { color: var(--brand); }
@@ -2369,7 +2379,7 @@ body.is-bare { padding-bottom: 0; }
 .iimb__slides { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; }
 .iimb__slide { margin: 0; scroll-snap-align: start; }
 .iimb__pic { display: block; aspect-ratio: 4 / 5; }
-.iimb__slide figcaption { display: grid; gap: .3rem; padding-top: 1.1rem; }
+.iimb__cap { display: grid; gap: .3rem; padding-top: 1.1rem; }
 .iimb__fn { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); }
 .iimb__fr { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
 .iimb__fx { font-size: .9rem; line-height: 1.45; color: var(--muted); }
@@ -2381,8 +2391,8 @@ body.is-bare { padding-bottom: 0; }
 .iimb__fac.is-ready .iimb__slide.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
 .iimb__fac.is-ready .iimb__pic img { transform: scale(1.04); transition: transform 1.2s var(--ease); }
 .iimb__fac.is-ready .is-on .iimb__pic img { transform: none; }
-.iimb__fac.is-ready figcaption { padding-right: 116px; opacity: 0; transition: opacity .25s ease; }
-.iimb__fac.is-ready .is-on figcaption { opacity: 1; transition: opacity .45s ease .25s; }
+.iimb__fac.is-ready .iimb__cap { padding-right: 116px; opacity: 0; transition: opacity .25s ease; }
+.iimb__fac.is-ready .is-on .iimb__cap { opacity: 1; transition: opacity .45s ease .25s; }
 .iimb__fac.is-ready .iimb__ctl { position: absolute; right: 0; top: calc(125cqi + 1.1rem); display: flex; gap: .6rem; } /* 125cqi: the 4:5 portrait's height */
 .iimb__arrow { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--hair); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
   transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
@@ -2394,7 +2404,7 @@ body.is-bare { padding-bottom: 0; }
 .iimb__arrow:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
 /* a narrow portrait column (tablets): the arrows drop under the caption so the name keeps one line */
 @container (max-width: 320px) {
-  .iimb__fac.is-ready figcaption { padding-right: 0; }
+  .iimb__fac.is-ready .iimb__cap { padding-right: 0; }
   .iimb__fac.is-ready .iimb__ctl { position: static; margin-top: 1.1rem; }
 }
 
@@ -3576,7 +3586,7 @@ ul.nb__facts { display: grid; gap: 10px; margin: 0; padding: 22px 0 0; border-to
   .slh.slh--global { --h: max(560px, min(100svh, 66vw)); --pw: max(100vw, calc(var(--h) * 1.7778)); --edge: 41vw; justify-items: start; padding: var(--hdr-under) 0 0; }
   .slh--global .slh__media img { height: calc(var(--pw) * .5625); top: calc((var(--h) - var(--pw) * .5625) * .8); aspect-ratio: auto; }
   .slh--global .slh__img { left: calc(var(--edge) - var(--pw) * .25); width: var(--pw); -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 23%); mask-image: linear-gradient(90deg, transparent 8%, #000 23%); }
-  .slh--global .slh__blur { left: 0; width: 180vw; object-fit: fill; filter: blur(34px) saturate(1.05); -webkit-mask-image: linear-gradient(90deg, #000 21%, transparent 24%); mask-image: linear-gradient(90deg, #000 21%, transparent 24%); }
+  .slh--global .slh__blur { position: absolute; top: calc((var(--h) - var(--pw) * .5625) * .8); left: 0; width: 180vw; height: calc(var(--pw) * .5625); background-size: 100% 100%; filter: blur(34px) saturate(1.05); -webkit-mask-image: linear-gradient(90deg, #000 21%, transparent 24%); mask-image: linear-gradient(90deg, #000 21%, transparent 24%); }
   .slh--global .slh__media::after { background: linear-gradient(180deg, rgba(var(--wash), .62) 0, rgba(var(--wash), .5) 100px, rgba(var(--wash), 0) 230px), linear-gradient(90deg, rgba(var(--wash), .84) 0, rgba(var(--wash), .76) calc(var(--edge) - 16vw), rgba(var(--wash), .4) calc(var(--edge) - 5vw), rgba(var(--wash), .12) calc(var(--edge) + 1vw), rgba(var(--wash), 0) calc(var(--edge) + 6vw)); }
   .slh--global .slh__copy { width: calc(var(--edge) - clamp(24px, 3.4vw, 64px) - 3vw); margin-left: clamp(24px, 3.4vw, 64px); }
   .slh--global .slh__title { font-size: clamp(2.7rem, 4.3vw, 5.4rem); white-space: nowrap; }
@@ -3722,3 +3732,21 @@ ul.nb__facts { display: grid; gap: 10px; margin: 0; padding: 22px 0 0; border-to
   .specs--two .specs__list { gap: 8px; }
   .specs--two .spec-btn { gap: 9px; padding: 12px 10px; font-size: .86rem; }
 }
+
+/* ---------- Home: sections below the first screen are laid out only as the reader nears them ----------
+   --cv-*: each section's height, less its padding, on phones, tablets and wide screens. It holds the section's place until then, so keep
+   it roughly right when a section changes size. */
+@media screen {
+  .is-home #main > .progs { --cv-s: 3840px; --cv-m: 2311px; --cv-l: 1836px; }
+  .is-home #main > .ctour { --cv-s: 1266px; --cv-m: 1088px; --cv-l: 698px; }
+  .is-home #main > .whyiame { --cv-s: 1782px; --cv-m: 1451px; --cv-l: 1158px; }
+  .is-home #main > .pspot { --cv-s: 1312px; --cv-m: 1183px; --cv-l: 595px; }
+  .is-home #main > .vis { --cv-s: 1862px; --cv-m: 1076px; --cv-l: 670px; }
+  .is-home #main > .iimb { --cv-s: 2013px; --cv-m: 2081px; --cv-l: 1552px; }
+  .is-home #main > .section--tint { --cv-s: 1504px; --cv-m: 901px; --cv-l: 602px; }
+  .is-home #main > .voices { --cv-s: 1163px; --cv-m: 854px; --cv-l: 451px; }
+  .is-home #main > .gst { --cv-s: 1247px; --cv-m: 1975px; --cv-l: 770px; }
+  .is-home #main > :is(.progs, .ctour, .whyiame, .pspot, .vis, .iimb, .section--tint, .voices, .gst) { content-visibility: auto; contain-intrinsic-size: auto var(--cv-s); }
+}
+@media screen and (min-width: 641px) { .is-home #main > :is(.progs, .ctour, .whyiame, .pspot, .vis, .iimb, .section--tint, .voices, .gst) { contain-intrinsic-size: auto var(--cv-m); } }
+@media screen and (min-width: 1101px) { .is-home #main > :is(.progs, .ctour, .whyiame, .pspot, .vis, .iimb, .section--tint, .voices, .gst) { contain-intrinsic-size: auto var(--cv-l); } }

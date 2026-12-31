@@ -311,7 +311,7 @@ function brochureSection() {
         <a class="bk__discover" href="/brochure/"><span class="bk__discoverIcon">${icon('arrowRight')}</span>Discover</a>
         <div class="bk__apply">${applyBtn({ where: 'home_brochure' })}</div>
       </div>
-      <a class="bk__bookLink" href="/brochure/" aria-label="Open the IAME brochure">
+      <a class="bk__bookLink" href="/brochure/" aria-label="Tap to explore the IAME brochure">
         <span class="bk__book">
           <span class="bk__layer bk__layer--behind" aria-hidden="true">${img('')}</span>
           <span class="bk__layer bk__layer--front">${img(c.alt)}<span class="bk__sheen" aria-hidden="true"></span></span>
@@ -402,10 +402,10 @@ function iimbSection() {
       </div>
       <div class="iimb__fac reveal" data-fac role="group" aria-roledescription="carousel" aria-label="IIM Bangalore faculty who lecture at IAME">
         <div class="iimb__slides" aria-live="polite">${gl.faculty.map((f, i) => `
-          <figure class="iimb__slide${i ? '' : ' is-on'}" data-fac-slide role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+          <div class="iimb__slide${i ? '' : ' is-on'}" data-fac-slide role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
             <span class="iimb__pic"><img src="/assets/img/iimb/${f.img}" alt="" width="720" height="900" loading="lazy" decoding="async"></span>
-            <figcaption><b class="iimb__fn">${esc(f.name)}</b><span class="iimb__fr">${esc(f.role)}</span><span class="iimb__fx">${esc(f.note)}</span></figcaption>
-          </figure>`).join('')}
+            <div class="iimb__cap"><b class="iimb__fn">${esc(f.name)}</b><span class="iimb__fr">${esc(f.role)}</span><span class="iimb__fx">${esc(f.note)}</span></div>
+          </div>`).join('')}
         </div>
         <div class="iimb__ctl">
           <button type="button" class="iimb__arrow iimb__arrow--prev" data-fac-prev aria-label="Previous professor">${icon('arrowRight')}</button>
@@ -456,7 +456,11 @@ export default function home() {
   const body = `
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
-    <img src="/assets/img/hero-banner.webp" alt="" width="1600" height="1048" fetchpriority="high">
+    <picture>
+      <source media="(max-width: 480px)" type="image/avif" srcset="/assets/img/hero-banner-m.avif" width="780" height="908">
+      <source media="(max-width: 480px)" srcset="/assets/img/hero-banner-m.webp" width="780" height="908">
+      <img src="/assets/img/hero-banner.webp" alt="" width="1600" height="1048" fetchpriority="high">
+    </picture>
     <span class="hero__blur"></span>
   </div>
   <div class="container hero__in">
@@ -533,6 +537,7 @@ ${guestsSection()}
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
     description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
+    bodyClass: 'is-home',
     scripts: ['morph-card.js', 'campus-ring.js', 'iimb.js', 'guests.js'],
     endCta: false, // the page ends with its own admissions section (brochureSection), so no apply band above the footer
   }];
