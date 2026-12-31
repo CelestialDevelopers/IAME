@@ -154,8 +154,8 @@ function headerNote() {
 // Pages whose header starts see-through over a full-screen hero photo: white text over the home page's dark
 // hero and the dark office ceiling at the top of Placements, dark text over Student Life's bright desert sky and
 // over the pale haze at the top of About Us's lawn photo and the light wall in the Corporate MBA's
-// and the pale wash over the Global MBA's Dubai sky.
-const OVER = { '/': 'dark', '/student-life/': 'light', '/about/': 'light', '/placements/': 'dark', '/programmes/corporate-mba/': 'light', '/programmes/global-mba/': 'light' };
+// and the pale wash over the Global MBA's Dubai sky and the Professional MBA's corridor.
+const OVER = { '/': 'dark', '/student-life/': 'light', '/about/': 'light', '/placements/': 'dark', '/programmes/corporate-mba/': 'light', '/programmes/global-mba/': 'light', '/programmes/professional-mba/': 'light' };
 
 function header(current) {
   const onApply = current.startsWith('/apply/') || current.startsWith('/application-status/');

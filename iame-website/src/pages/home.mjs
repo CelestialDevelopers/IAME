@@ -535,7 +535,7 @@ ${guestsSection()}
   return [{
     path: '/',
     title: 'IAME Bengaluru | MBA, BBA & B.Com College on Kanakapura Road',
-    description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
+    description: `IAME Bengaluru: Bangalore University-affiliated, AICTE-approved business school offering Corporate MBA, Global MBA, Professional MBA, MBA in AI & Digital Transformation, BBA and B.Com. Admissions ${site.intakeYear} open.`,
     body,
     bodyClass: 'is-home',
     scripts: ['morph-card.js', 'campus-ring.js', 'iimb.js', 'guests.js'],

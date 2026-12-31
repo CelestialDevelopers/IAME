@@ -1,24 +1,24 @@
-// The Corporate MBA and Global MBA pages (/programmes/corporate-mba/, /programmes/global-mba/), redesigned Dec 2026 in
-// ten sections: one layout, different data. The other programme pages still use the shared template in programmes.mjs.
+// The Corporate, Global and Professional MBA pages (/programmes/corporate-mba/, /global-mba/, /professional-mba/),
+// redesigned Dec 2026 in ten sections: one layout, different data. The other programme pages still use the shared template in programmes.mjs.
 // Each page's copy (C below) is in `mbaPages` in data.mjs; the fees, specialisations and semesters come from the
-// programme itself (p). Styles: "Corporate and Global MBA" in site.css (.cmba, and .slh--corp / .slh--global for the heroes).
+// programme itself (p). Styles: "Corporate, Global and Professional MBA" in site.css (.cmba, and .slh--corp / --global / --pro for the heroes).
 import { icon } from '../icons.mjs';
 import { site, journey, placementYears, mbaPages, inr } from '../data.mjs';
 import { esc, head, crumbs, tracker, applyBtn, applyNudge } from '../layout.mjs';
 import { storiesBlock } from './home.mjs';
 import { feeModule } from './programmes.mjs';
 
-const IMG = '/assets/img/programmes/corporate/'; // photos both pages share
+const IMG = '/assets/img/programmes/corporate/'; // photos the pages share
 const two = (n) => String(n).padStart(2, '0');
 
 function hero(C) {
   return `
 <section class="slh slh--${C.hero.look}" aria-labelledby="cmba-title">
   <div class="slh__media">
-    ${C.hero.look === 'global' /* stretched on purpose, so a background rather than an <img> with the wrong proportions */
+    ${C.hero.look !== 'corp' /* stretched on purpose, so a background rather than an <img> with the wrong proportions */
       ? `<span class="slh__blur" style="background-image:url(${C.hero.src})" aria-hidden="true"></span>`
       : `<img class="slh__blur" src="${C.hero.src}" alt="" aria-hidden="true" width="1600" height="900">`}
-    <img class="slh__img" src="${C.hero.src}" alt="${esc(C.hero.alt)}" width="1600" height="900" fetchpriority="high">
+    <img class="slh__img" src="${C.hero.src}" alt="${esc(C.hero.alt)}" width="1600" height="${C.hero.h || 900}" fetchpriority="high">
   </div>
   <div class="slh__copy">
     <h1 class="slh__title" id="cmba-title">${esc(C.title)}</h1>

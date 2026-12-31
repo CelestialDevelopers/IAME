@@ -86,6 +86,11 @@
       "permanent": true
     },
     {
+      "source": "/professional-mba/",
+      "destination": "/programmes/professional-mba/",
+      "permanent": true
+    },
+    {
       "source": "/bba/",
       "destination": "/programmes/bba/",
       "permanent": true

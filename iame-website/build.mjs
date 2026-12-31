@@ -69,7 +69,7 @@ const redirects = [
   ['/overview', '/about/'], ['/about-iame', '/about/'], ['/leadership', '/about/#leadership'], ['/subject/about-iame', '/about/'],
   ['/subject/:slug', '/:slug'], ['/placements/overview', '/about/'], ['/pre-placements', '/placements/#training'],
   ['/training-and-support', '/placements/#training'], ['/gallery', '/events/'], ['/tm_pg_album/:slug', '/events/'],
-  ['/global-mba', '/programmes/global-mba/'], ['/corporate-mba', '/programmes/corporate-mba/'], ['/bba', '/programmes/bba/'], ['/bcom', '/programmes/bcom/'],
+  ['/global-mba', '/programmes/global-mba/'], ['/corporate-mba', '/programmes/corporate-mba/'], ['/professional-mba', '/programmes/professional-mba/'], ['/bba', '/programmes/bba/'], ['/bcom', '/programmes/bcom/'],
   ['/contact', '/apply/#contact'], ['/contact-us', '/apply/#contact'], ['/faculty', '/about/#faculty'],
   // Pages of the first trial build that moved under the Navigation brief
   ['/admissions/', '/apply/'], ['/contact/', '/apply/#contact'], ['/faculty/', '/about/#faculty'], ['/alumni/', '/student-life/#voices'],

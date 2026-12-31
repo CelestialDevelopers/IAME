@@ -120,8 +120,7 @@ export const programmeShowcase = [
       { slug: 'global-mba', name: 'Global MBA', sub: 'MBA + PGPM', icon: 'globe', href: '/programmes/global-mba/',
         summary: PG_LONG, features: ['Additional certifications', 'Foreign language', 'Foreign study trip', 'IIM immersion programme'], stats: pgStats,
         scenes: [shot('global-mba', 'IAME Global MBA students on the beach in Dubai, with the Atlantis hotel behind them')] },
-      // CONFIRM: there is no Professional MBA page yet, so this card links to the programmes overview.
-      { slug: 'professional-mba', name: 'Professional MBA', sub: 'MBA + PGPM', icon: 'briefcaseBiz', href: '/programmes/',
+      { slug: 'professional-mba', name: 'Professional MBA', sub: 'MBA + PGPM', icon: 'briefcaseBiz', href: '/programmes/professional-mba/',
         summary: PG_LONG, features: ['IIM immersion programme'], stats: pgStats,
         scenes: [shot('professional-mba', 'Three students in business suits reading IAME brochures in a campus corridor')] },
     ],
@@ -531,6 +530,36 @@ export const programmes = [
       { sem: 'Semester 3', name: 'Strategy and Specialisation', credits: 27, subjects: [['Strategic Management', 4], ['Four specialisation courses', 16, '4 credits each, from one track'], ['Open elective: Management Perspectives', 4], ['Summer project', 3, 'At least 30 days, after Semester 2']] },
       // CONFIRM the name: none was sent for this semester, so it uses the Corporate MBA's.
       { sem: 'Semester 4', name: 'Global Practice and Industry Immersion', credits: 26, subjects: [['International Business', 4], ['Four specialisation courses', 16, '4 credits each, in the same track or a second one'], ['In-Plant Training or Dissertation', 6, 'At least 45 days in a company']] },
+    ],
+  },
+  {
+    slug: 'professional-mba', name: 'Professional MBA', level: 'PG', img: 'programmes/professional-mba.webp',
+    card: 'A two-year MBA that turns business skills into career readiness.',
+    tagline: 'A two-year MBA that sharpens managerial expertise, professional skills and career readiness, with special weight on business analytics and digital marketing.',
+    degree: 'Master of Business Administration (MBA)',
+    affiliation: 'Bangalore University', approvals: ['AICTE'], // VERIFIED (the user, Dec 2026)
+    years: 2, semesters: 4, duration: '2 years · 4 semesters',
+    seats: 60, seatsFilled: 0, // CONFIRM: seats were not supplied; 60 is copied from the other two MBAs
+    nextIntake: 'August 2027',
+    eligibility: { short: 'Bachelor’s degree, 50%', min: 50, minReserved: 45, entrance: mbaEntrance },
+    // ₹1,50,000 a year, ₹3,00,000 in all: VERIFIED (2027–28 brochure p. 5).
+    // CONFIRM the split: only the total is known. The smaller lines are the Corporate MBA's; tuition is the rest.
+    fees: [
+      { label: 'Tuition', amount: 100000 },
+      { label: 'University & exam fees', amount: 24000 },
+      { label: 'Uniform & kit', amount: 8000 },
+      { label: 'Library, labs & training', amount: 18000 },
+    ],
+    specialisations: ['marketing', 'hr', 'finance', 'analytics', 'aidt', 'innovation', 'logistics', 'healthcare'], // the same eight as the Corporate MBA
+    specNames: { hr: 'HR', aidt: 'AI and Digital Transformation' },
+    roles: ['Business Analyst', 'Finance Executive', 'HR Manager', 'Digital Marketing Manager', 'Operations Executive'],
+    // VERIFIED: names, subjects and credits as the user sent them (Dec 2026). Same rules as the Corporate MBA's.
+    journey: [
+      { sem: 'Semester 1', name: 'Professional Foundations', credits: 26, subjects: [['Organisational Behaviour', 4], ['Economic Analysis for Business Decisions', 4], ['Financial Reporting and Analysis', 4], ['Quantitative Tools for Managerial Decisions', 4], ['Business Regulations', 4], ['Entrepreneurship and Design Thinking', 4], ['Corporate Communication', 2]] },
+      { sem: 'Semester 2', name: 'Core Management Practice', credits: 26, subjects: [['Marketing Management', 4], ['Human Resource Management', 4], ['Corporate Finance', 4], ['Operations Management', 4], ['Business Analytics', 4], ['Business Research Methods', 4], ['AI for Managers', 2]] },
+      { sem: 'Summer', name: 'Summer Project', isBreak: true, time: ['30+', 'days'], kind: 'Project', subjects: ['Summer project of at least 30 days (its 3 credits count in Semester 3)'] },
+      { sem: 'Semester 3', name: 'Strategy and Domain Expertise', credits: 27, subjects: [['Strategic Management', 4], ['Four specialisation courses', 16, '4 credits each, from one of the electives'], ['Open elective: Management Perspectives', 4], ['Summer project', 3, 'At least 30 days, after Semester 2']] },
+      { sem: 'Semester 4', name: 'Advanced Expertise and Professional Immersion', credits: 26, subjects: [['International Business', 4], ['Four specialisation courses', 16, '4 credits each, in the same track or a second one'], ['In-Plant Training or Dissertation', 6, 'At least 45 days in a company']] },
     ],
   },
   {
@@ -1034,7 +1063,7 @@ export const admissionDocs = {
   registration: ['Transfer certificate and conduct certificate', 'Migration certificate (non-Karnataka boards / universities)', 'Bangalore University eligibility certificate (if applicable)', 'Aadhaar card: needed only now, for university registration', 'Blood group & medical fitness: needed only now, for your campus health record', 'Passport: Global MBA students only, for the overseas immersion', 'Category / caste certificate (if claiming reservation)', '4 passport-size photographs'],
 };
 
-// ─── Corporate and Global MBA pages (redesigned Dec 2026, src/pages/mba.mjs) ─
+// ─── Corporate, Global and Professional MBA pages (redesigned Dec 2026, src/pages/mba.mjs) ─
 // Copy as the user sent it. Their fees, specialisations and semesters are in `programmes` above.
 // Credits by course type, Semesters 1 to 4 (0 prints as a dash). Totals are added up when the page is built.
 const creditTable = [
@@ -1112,4 +1141,39 @@ const globalPage = {
   ],
 };
 
-export const mbaPages = { 'corporate-mba': corporatePage, 'global-mba': globalPage };
+const professionalPage = {
+  hero: { look: 'pro', src: '/assets/img/programmes/professional/hero-students.jpg', h: 1066, alt: 'Three IAME students in business wear reading the college brochure together in a campus corridor' },
+  title: 'MBA – Professional',
+  sub: 'A two-year MBA built for career readiness',
+  briefTitle: 'MBA Professional',
+  about: [
+    'The Professional MBA at IAME is a two-year, AICTE-approved programme affiliated to Bangalore University, built to sharpen managerial expertise, professional skills and career readiness. Across four semesters and 105 credits, students build a strong base in finance, marketing, human resources and operations, then specialise in one or two of eight tracks, from Finance and Business Analytics to AI and Digital Transformation. The programme places special weight on business analytics, data-driven decision-making, digital marketing and modern business technology.',
+    'Workshops, industrial visits, a summer project and a 45-day in-plant training turn classroom learning into real workplace experience, while dedicated soft skills, communication and placement preparation sessions get students ready for interviews. Graduates step into roles such as Business Analyst, Finance Executive, HR Manager, Digital Marketing Manager and Operations Executive, or go on to start ventures of their own.',
+  ],
+  // The one-line texts replace the reference's "One-line description: IAME to supply". CONFIRM
+  highlights: [
+    ['chartBar', 'Business analytics and data-driven decision-making', 'Learn to read the numbers and back every decision with data.'],
+    ['monitor', 'Digital marketing and business technology', 'Work with the channels and tools modern companies run on.'],
+    ['briefcaseBand', 'Internship, workshops and industrial visits', 'Take what you learn in class into real workplaces.'],
+    ['lightbulb', 'Entrepreneurship and innovation development', 'Test new ideas and learn what it takes to start up.'],
+  ],
+  specNote: 'Professional MBA students choose one or two specialisations at the end of semester 2. Each specialisation runs with a minimum batch size.',
+  structure: creditTable,
+  why: [
+    ['briefcase', 'Management & Leadership Foundation', 'Build a management foundation across finance, marketing and human resources while developing the leadership skills to guide teams, handle responsibility and make sound decisions in any business environment you enter.'],
+    ['chartBar', 'Analytics & Digital Business', 'Learn to turn data into clear, confident decisions through business analytics, while gaining practical knowledge of digital marketing and the business technology that modern companies rely on every single day.'],
+    ['lightbulb', 'Practical Exposure & Entrepreneurship', 'Apply what you learn through internships, workshops and industrial visits, while entrepreneurship and innovation development encourages you to think creatively, test promising new ideas and explore starting your own business.'],
+    // The brief read "help you present , perform confidently"; "well" fills the gap.
+    ['graduationCap', 'Communication & Career Readiness', 'Prepare for your future with professional communication and soft skills training, career counselling and placement preparation that help you present well, perform confidently in interviews and choose the right path.'],
+  ],
+  outcomesScope: '',
+  outcomes: [['₹14 LPA', 'Highest'], ['92%', 'Placement rate'], ['₹5.6 LPA', 'Average'], ['₹4.8 LPA', 'Median']],
+  // Madeeha's surname is spelled as on /placements/ (the brief had "Jahgirdar"). CONFIRM. No job role supplied for Pooja AL.
+  stories: [
+    { title: 'Ms.', name: 'Madeeha Jahagirdar', company: 'Intertrust', role: 'Operations Analyst', pkg: '₹14 LPA', src: '/assets/img/programmes/professional/madeeha-jahagirdar.jpg' },
+    { title: 'Ms.', name: 'Sneha R', company: 'Bosch', role: 'Consultant', pkg: '₹10.5 LPA', src: '/assets/img/programmes/professional/sneha-r.jpg' },
+    { title: 'Ms.', name: 'Pooja AL', company: 'Deluxe', pkg: '₹10 LPA', src: '/assets/img/programmes/professional/pooja-al.jpg' },
+  ],
+};
+
+export const mbaPages = { 'corporate-mba': corporatePage, 'global-mba': globalPage, 'professional-mba': professionalPage };

@@ -61,13 +61,14 @@
       ['high', 'Above ₹2.5 lakh', ''] ] },
   ];
   var W = { // score weights per answer
-    interest: { money: { bcom: 3, 'corporate-mba': 2, bba: 1 }, people: { bba: 3, 'corporate-mba': 3 }, tech: { 'mba-ai-digital-transformation': 4, bba: 1 }, global: { 'global-mba': 4, bba: 1 } },
-    goal: { corp: { 'corporate-mba': 3, bba: 2 }, abroad: { 'global-mba': 3, bba: 1 }, digital: { 'mba-ai-digital-transformation': 3, bba: 1 }, finance: { bcom: 3, 'corporate-mba': 1 }, own: { bba: 3, 'corporate-mba': 2 } },
-    budget: { low: { bcom: 2, bba: 1, 'corporate-mba': 0 }, mid: { bba: 1, 'corporate-mba': 2 }, high: { 'global-mba': 1, 'mba-ai-digital-transformation': 1 } },
+    interest: { money: { bcom: 3, 'corporate-mba': 2, bba: 1 }, people: { bba: 3, 'corporate-mba': 3 }, tech: { 'mba-ai-digital-transformation': 4, 'professional-mba': 2, bba: 1 }, global: { 'global-mba': 4, bba: 1 } },
+    goal: { corp: { 'corporate-mba': 3, bba: 2 }, abroad: { 'global-mba': 3, bba: 1 }, digital: { 'mba-ai-digital-transformation': 3, 'professional-mba': 2, bba: 1 }, finance: { bcom: 3, 'corporate-mba': 1 }, own: { bba: 3, 'professional-mba': 3, 'corporate-mba': 2 } },
+    budget: { low: { bcom: 2, bba: 1, 'professional-mba': 2, 'corporate-mba': 0 }, mid: { bba: 1, 'professional-mba': 3, 'corporate-mba': 2 }, high: { 'global-mba': 1, 'mba-ai-digital-transformation': 1 } },
   };
   var WHY = {
     'corporate-mba': 'You want to lead in a large organisation. The Corporate MBA builds exactly that, with live projects and a dual specialisation.',
     'global-mba': 'You’re drawn to international business. The Global MBA adds global modules, a foreign language and an overseas immersion.',
+    'professional-mba': 'You want practical skills and a career-ready profile at a comfortable fee. The Professional MBA focuses on analytics, digital marketing and placement preparation.',
     'mba-ai-digital-transformation': 'You’re excited by technology. This MBA teaches you to lead AI and digital change, and no coding background is needed.',
     bba: 'You want a broad business foundation with lots of exposure. The BBA builds management basics, soft skills and leadership early.',
     bcom: 'You enjoy numbers and want a finance or accounting career. The B.Com is the classic route to banking, tax, CA/CMA or an MBA.',

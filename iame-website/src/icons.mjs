@@ -85,6 +85,7 @@ const P = {
   lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   // Corporate MBA page. companyStudy (a building under a magnifying glass) is redrawn from the icon the user sent.
+  briefcaseBand: '<rect width="20" height="14" x="2" y="7"/><path d="M8 7V4h8v3"/><path d="M2 13h20"/>',
   monitor: '<rect width="20" height="14" x="2" y="3" rx="1"/><path d="M12 17v4"/><path d="M8 21h8"/>',
   companyStudy: '<path d="M3 21h8.5"/><path d="M4.5 21V4.5A1.5 1.5 0 0 1 6 3h8a1.5 1.5 0 0 1 1.5 1.5V10"/><path d="M8 7.25h.75M11.25 7.25H12M8 10.75h.75M11.25 10.75H12M8 14.25h.75"/><circle cx="16.75" cy="15.5" r="3.75"/><path d="m19.5 18.25 2.25 2.25"/>',
   truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
