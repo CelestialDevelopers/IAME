@@ -281,6 +281,26 @@
     }
   }
 
-  function init() { Array.prototype.forEach.call(document.querySelectorAll('[data-rmc]'), initCard); }
+  // A card starts up as it nears the screen: measuring it any earlier would make the browser lay out the whole section
+  // while the page is still loading. Until then CSS alone shows its dark face.
+  function init() {
+    var waiting = Array.prototype.slice.call(document.querySelectorAll('[data-rmc]'));
+    function wake(card) {
+      var i = waiting.indexOf(card);
+      if (i < 0) return;
+      waiting.splice(i, 1);
+      initCard(card);
+    }
+    if (!('IntersectionObserver' in window)) { waiting.slice().forEach(wake); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); wake(en.target); } });
+    }, { rootMargin: '600px 200%' });
+    waiting.forEach(function (card) { io.observe(card); });
+    // Keyboard focus can reach a card first. The capture phase wakes it before its own focusin listener is due.
+    document.addEventListener('focusin', function (e) {
+      var card = e.target.closest && e.target.closest('[data-rmc]');
+      if (card) wake(card);
+    }, true);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
