@@ -89,7 +89,14 @@ for (const [from, to] of redirects) {
   if (!prev) vercelRedirects.push({ source, destination, permanent: true });
 }
 // Font files carry a hash of their contents in their names, so browsers can keep them for good.
-const headers = [{ source: '/assets/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
+// Pictures, CSS and scripts asked for with ?v=hash are safe to keep as well; a picture asked for without one is kept for a
+// day, then shown from the cache while a fresh copy is fetched. Nothing on a repeat visit then waits for the network.
+const cache = (value) => [{ key: 'Cache-Control', value }], forGood = cache('public, max-age=31536000, immutable');
+const headers = [
+  { source: '/assets/img/(.*)', headers: cache('public, max-age=86400, stale-while-revalidate=2592000') },
+  { source: '/assets/(img|css|js)/(.*)', has: [{ type: 'query', key: 'v' }], headers: forGood },
+  { source: '/assets/fonts/(.*)', headers: forGood },
+];
 const vercelRouting = { trailingSlash: true, redirects: vercelRedirects, headers };
 // site/vercel.json serves a Vercel project whose Root Directory is iame-website/site.
 writeFileSync(join(OUT, 'vercel.json'), JSON.stringify(vercelRouting, null, 2) + '\n');

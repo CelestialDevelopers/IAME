@@ -390,7 +390,77 @@
     });
   }
 
+  // ── Everything ready before the reader scrolls to it ───────────────────────
+  // Pictures are marked lazy so the first screen comes up fast. Once it has, fetch all the others straight away, in page
+  // order, rather than one by one as the reader reaches them. Then lay out the sections the browser has been skipping
+  // (content-visibility, see site.css), one per idle moment, so scrolling has no work left to do.
+  // On some networks an open connection to the host goes dead part-way through a visit, and every later request hangs.
+  // So if pictures are waiting and none has arrived for a while, ask for them again from the site's other address, which
+  // makes the browser open a new connection.
+  function initWarmUp() {
+    var net = navigator.connection || {};
+    if (net.saveData || /2g/.test(net.effectiveType || '')) return; // leave these to load as they are reached
+    var AT_ONCE = 8, QUIET = 4000;
+    var backup = /(^|\.)iame\.edu\.in$/.test(location.hostname) ? 'https://iame-blond.vercel.app' : '';
+    var started = false, waiting = [], loading = [], lastNews = 0, timer = 0;
+
+    function settled(img) { return img.complete; }
+    function next() {
+      loading = loading.filter(function (img) { return !settled(img); });
+      while (loading.length < AT_ONCE && waiting.length) {
+        var img = waiting.shift();
+        img.loading = 'eager';
+        if (!settled(img)) { watch(img); loading.push(img); }
+      }
+      if (!loading.length) { clearInterval(timer); timer = 0; }
+    }
+    function watch(img) {
+      function done() { img.removeEventListener('load', done); img.removeEventListener('error', failed); lastNews = Date.now(); next(); }
+      function failed() { if (!rescue(img)) done(); }
+      img.addEventListener('load', done);
+      img.addEventListener('error', failed);
+    }
+    function rescue(img) {
+      var path = (img.currentSrc || img.src).replace(location.origin, '');
+      if (!backup || path.charAt(0) !== '/') return false; // nowhere else to ask, or asked there already
+      if (img.parentNode && img.parentNode.nodeName === 'PICTURE') $$('source', img.parentNode).forEach(function (s) { s.remove(); });
+      img.src = backup + path;
+      return true;
+    }
+    function start() {
+      if (started) return;
+      started = true;
+      lastNews = Date.now();
+      var all = $$('img').filter(function (img) { return img.getAttribute('src') && !settled(img); });
+      // pictures already asked for first, then the lazy ones in page order
+      all.filter(function (img) { return img.loading !== 'lazy'; }).forEach(function (img) { watch(img); loading.push(img); });
+      waiting = all.filter(function (img) { return img.loading === 'lazy'; });
+      timer = setInterval(function () {
+        if (document.hidden) { lastNews = Date.now(); return; }
+        if (Date.now() - lastNews < QUIET) return;
+        lastNews = Date.now();
+        loading.forEach(rescue);
+        // and stop trying the old connection for the rest
+        while (waiting.length) { var img = waiting.shift(); rescue(img); img.loading = 'eager'; watch(img); loading.push(img); }
+      }, 1000);
+      next();
+    }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    setTimeout(start, 4000); // the load event never comes if the connection dies before it
+
+    var sections = null;
+    function layOut() {
+      if (sections) return;
+      sections = $$('#main > *').filter(function (s) { return getComputedStyle(s).contentVisibility === 'auto'; });
+      var idle = window.requestIdleCallback || function (f) { setTimeout(f, 50); };
+      idle(function one() { var s = sections.shift(); if (!s) return; s.style.contentVisibility = 'visible'; idle(one, { timeout: 500 }); }, { timeout: 500 });
+    }
+    ['pointermove', 'touchstart', 'wheel', 'keydown', 'scroll'].forEach(function (e) { window.addEventListener(e, layOut, { passive: true, once: true }); });
+    window.addEventListener('load', function () { setTimeout(layOut, 2500); });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initWarmUp();
     initCountdown(); initTicker(); initCritical(); initNav(); initTabs(); initLeadForms(); initBrochure(); initTracking();
     initProgrammeApply(); initMotion(); initDialogs(); initLightbox();
   });

@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { icon } from './icons.mjs';
 import { pageCss, preloadFonts } from './css.mjs';
+import { withImageUrls } from './images.mjs';
 import { site, addressOneLine, programmes, announcements, campusPages, inr } from './data.mjs';
 
 // Cache-busting: stamp each CSS/JS link with a short hash of the file, so browsers fetch it again whenever it
@@ -355,7 +356,7 @@ ${scripts.map((s) => `<script src="${asset('/assets/js/' + s)}"></script>`).join
 </body>
 </html>`;
   // only the CSS this page uses, inline (see css.mjs)
-  return html.replace('/*page-css*/', () => pageCss(html, ['site.js', ...scripts]));
+  return withImageUrls(html).replace('/*page-css*/', () => pageCss(html, ['site.js', ...scripts]));
 }
 
 // ─── Shared components ──────────────────────────────────────────────────────
